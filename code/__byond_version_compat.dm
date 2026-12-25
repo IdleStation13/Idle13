@@ -1,5 +1,9 @@
 // This file contains defines allowing targeting byond versions newer than the supported
 
+#ifdef DMRUN
+#error DMRUN has been removed from Idle Station. Build with stock BYOND (DMRUN undefined).
+#endif
+
 //Update this whenever you need to take advantage of more recent byond features
 #define MIN_COMPILER_VERSION 516
 #define MIN_COMPILER_BUILD 1659
