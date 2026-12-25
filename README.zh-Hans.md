@@ -114,12 +114,12 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 
 ### v0.1 — 清理 13 核心
 
-- [ ] 移除 `modular_dmrun/` 和 `tgstation.dme` 中的 dmrun include。
-- [ ] 保持原版 BYOND 516.1693 可编译。
+- [x] 移除 `modular_dmrun/` 和 `tgstation.dme` 中的 dmrun include。
+- [x] 保持原版 BYOND 516.1693 可编译。
 - [ ] 移除天关赞助者配装、蓝红球宠物和 TianGuan Star 显示。
 - [ ] 移除天关 logo、标题页 wiki/爱发电链接和指南浏览器链接。
 - [ ] 保留天关13 的玩法改动和修复。
-- [ ] 完成编译、启动和冒烟测试。
+- [x] 完成编译、启动和冒烟测试。
 
 ### v0.2 — 可自托管
 

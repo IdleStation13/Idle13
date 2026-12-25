@@ -107,12 +107,12 @@ No dates. This is a volunteer project, and the order may change. The branch is p
 
 ### v0.1 — clean 13 core
 
-- [ ] Remove `modular_dmrun/` and the dmrun includes from `tgstation.dme`.
-- [ ] Keep a stock BYOND 516.1693 build working.
+- [x] Remove `modular_dmrun/` and the dmrun includes from `tgstation.dme`.
+- [x] Keep a stock BYOND 516.1693 build working.
 - [ ] Remove TianGuan sponsor loadouts, the Lanhongqiu pet, and TianGuan Star display.
 - [ ] Remove TianGuan logo, title-page wiki/Afdian links, and guide-browser links.
 - [ ] Keep TianGuan13's gameplay changes and fixes.
-- [ ] Compile, boot, and smoke-test the resulting server.
+- [x] Compile, boot, and smoke-test the resulting server.
 
 ### v0.2 — self-hostable
 
