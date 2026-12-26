@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-28",
+  "last_audited_date": "2026-11-29",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -7454,6 +7454,51 @@
       "audited_at": "2026-12-26T14:54:27.891616+00:00",
       "batch": 1,
       "diff_truncated": true
+    },
+    "056e4b2cd2a5368d8420fceb0b378d8d65f8d55a": {
+      "sha": "056e4b2cd2a5368d8420fceb0b378d8d65f8d55a",
+      "short_sha": "056e4b2cd2",
+      "author": "sernseek",
+      "committer_date": "2026-11-29T21:31:51+08:00",
+      "audit_date": "2026-11-29",
+      "subject": "Reduce allocations in atmos gas sharing and reactions",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "提交内容为大气气体共享与反应路径的分配优化（gas_mixture.dm 中减少临时 list 分配、改用 XOR 求缺失气体），并新增通用单元测试 atmos_gas_sharing.dm 与中文 changelog 条目，均属通用 SS13 性能优化与测试，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/modules/atmospherics/gasmixtures/gas_mixture.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用大气性能优化，减少 list 分配。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新增单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/atmos_gas_sharing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用大气共享行为测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目，描述通用服务器优化。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:55:36.464634+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -7642,6 +7687,23 @@
         "prompt_tokens": 9592,
         "completion_tokens": 671,
         "total_tokens": 10263
+      }
+    },
+    "2026-11-29": {
+      "total": 1,
+      "decisions": {
+        "KEEP": 1,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-29.md",
+      "audited_at": "2026-12-26T14:55:36.465160+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 3905,
+        "completion_tokens": 305,
+        "total_tokens": 4210
       }
     }
   }
