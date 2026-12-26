@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-05",
+  "last_audited_date": "2026-12-07",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -11984,6 +11984,618 @@
       "audited_at": "2026-12-26T15:02:57.861832+00:00",
       "batch": 1,
       "diff_truncated": true
+    },
+    "650753587396cb8cc70ea5e5c6f531579e49b621": {
+      "sha": "650753587396cb8cc70ea5e5c6f531579e49b621",
+      "short_sha": "6507535873",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T11:22:47+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "对齐变量面板的查看、编辑和资源权限",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.86,
+      "reason": "提交内容是 TianGuan 自研的管理员变量面板（TGUI VV 编辑器）权限对齐与测试，属于管理员工具，不绑定 UAR/Heliostatic 等 lore；但改动同时触及上游 VV 文件（datumvars.dm、modify_variables.dm、topic.dm）并新增 ~tianguan 单元测试，需按 KEEP_FLAG 保留并后续评估。",
+      "keep_flag_reason": "TianGuan 自研管理员工具（变量面板），与 lore 无关，但修改了上游 VV 接线文件。",
+      "suggested_action": "保留 modular_tianguan/modules/admin_vv_editor 与 tgui 界面及测试；上游文件中的 TIANGUAN EDIT 接线（datumvars.dm、modify_variables.dm、topic.dm）需人工确认是否接受，或改为独立扩展点。",
+      "files": [
+        {
+          "path": "code/datums/datumvars.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 TIANGUAN VV 入口扩展点，属管理员工具接线，非 lore。"
+        },
+        {
+          "path": "code/modules/admin/view_variables/modify_variables.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "为 vv_varname_lockcheck 增加 actor 参数，属管理员工具权限修正。"
+        },
+        {
+          "path": "code/modules/admin/view_variables/topic.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 TIANGUAN VV 只读路由，属管理员工具接线。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "引入 ~tianguan/admin_vv_editor.dm 测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/admin_vv_editor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板单元测试，无 lore 内容。"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/code/admin_vv_editor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板核心实现，管理员工具。"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/code/_vv_auto_docs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自动生成的变量中文词条，非 lore。"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块说明文档。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanVVEditor.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板前端界面。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板相关 i18n 条目。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板相关中文翻译。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板 i18n scope 映射。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 label 翻译。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员工具变更日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:21.149131+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "931f22379017947f6c9a34bbf9ba63689a3eb689": {
+      "sha": "931f22379017947f6c9a34bbf9ba63689a3eb689",
+      "short_sha": "931f223790",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T11:22:47+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "修正战斗 BGM 的伤害归因和听众范围",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "提交修正 TianGuan 自研战斗 BGM 组件的伤害归因与听众范围，并新增 COMSIG_MOB_DEALT_COMBAT_DAMAGE 信号及多处上游战斗代码接线。战斗 BGM 是 TianGuan 自研玩法增强，不绑定 lore，但改动横跨上游战斗文件，需标记保留并人工确认接线。",
+      "keep_flag_reason": "TianGuan 自研战斗 BGM 功能（管理员指定曲目），与 lore 无关，但修改了上游战斗伤害路径。",
+      "suggested_action": "保留 modular_tianguan/modules/battle_music 与 ~tianguan/battle_music.dm 测试；上游文件中的 TIANGUAN EDIT 信号发送点（item_attack.dm、living_defense.dm、_species.dm、human_defense.dm）需人工确认是否接受，或改为独立扩展点。",
+      "files": [
+        {
+          "path": "code/__DEFINES/dcs/signals/signals_mob/signals_mob_living.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 COMSIG_MOB_DEALT_COMBAT_DAMAGE 信号定义，属战斗 BGM 接线。"
+        },
+        {
+          "path": "code/_onclick/item_attack.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "在伤害结算后发送战斗 BGM 信号。"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/_species.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "拳脚伤害后发送战斗 BGM 信号。"
+        },
+        {
+          "path": "code/modules/mob/living/living_defense.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "弹道/投掷/近战伤害后发送战斗 BGM 信号。"
+        },
+        {
+          "path": "modular_skyrat/modules/xenos_skyrat_redo/code/human_defense.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "异形攻击伤害后发送战斗 BGM 信号。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "引入 ~tianguan/battle_music.dm 测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/battle_music.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗 BGM 单元测试，无 lore 内容。"
+        },
+        {
+          "path": "modular_tianguan/modules/battle_music/code/battle_music.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗 BGM 组件实现，TianGuan 自研玩法增强。"
+        },
+        {
+          "path": "modular_tianguan/modules/battle_music/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗 BGM 模块说明。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗 BGM 变更日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:21.149151+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "9b17629f9b080a87bbdcd35aab3c6334f0f08355": {
+      "sha": "9b17629f9b080a87bbdcd35aab3c6334f0f08355",
+      "short_sha": "9b17629f9b",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T11:45:30+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "修复医疗记录、邮件箱和角色状态的反馈问题",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "提交内容为通用 bug fix 与 i18n：修复医疗记录空血型崩溃、邮件箱填充、盐糖溶液状态提示本地化、protean 折叠状态、entombed 维生故障解除等，均不绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/screen_objects/screen_objects.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HUD 图标本地化参数修正，通用 i18n。"
+        },
+        {
+          "path": "code/datums/status_effects/drug_effects.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "盐糖溶液状态提示改为 LANG()，通用本地化。"
+        },
+        {
+          "path": "code/game/machinery/computer/records/medical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复空血型选项导致的崩溃，通用 bug fix。"
+        },
+        {
+          "path": "code/modules/shuttle/mobile_port/variants/supply.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "空列表保护，通用 bug fix。"
+        },
+        {
+          "path": "code/modules/unit_tests/~skyrat/proteans.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "protean 折叠行为单元测试，通用测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog，无 lore 内容。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/species/hemophage/hemophage_organs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嗜血症汲血收集供体 DNA 的通用修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/hud_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HUD 图标本地化逻辑修正，通用 i18n。"
+        },
+        {
+          "path": "modular_zubbers/code/datums/quirks/neutral_quirks/entombed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复维生故障无法解除，通用 bug fix。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/proteans/organs/protean_brain.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "protean 折叠状态与强制移出处理，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/items/mail.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "邮件箱填充与提示修复，通用。"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/structures/crates_lockers/closets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗模式下不自动装箱，通用修复。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用文案 key。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用中文翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/MedicalRecords/RecordView.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "过滤空血型选项，通用 UI 修复。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/MedicalRecords/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型修正，通用。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:27.710556+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "2da240d01f6c700726c12282bce49ae1c6f64449": {
+      "sha": "2da240d01f6c700726c12282bce49ae1c6f64449",
+      "short_sha": "2da240d01f",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T11:45:45+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "修复天关「屋主」回血并显示恢复状态",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.75,
+      "reason": "提交修复 TianGuan 自研的嗜血症「屋主」技能回血逻辑并增加 HUD 状态提示，属于 TianGuan 自研 gameplay 增强，未绑定 UAR/Heliostatic 等 lore 内容。",
+      "keep_flag_reason": "TianGuan 自研的嗜血症「屋主」技能平衡与反馈增强，与 lore 无关，暂保留待后续决定。",
+      "suggested_action": "保留，打 KEEP_FLAG 标记；后续若决定移除 TianGuan 自研玩法模块，可连同 approved_feedback 一并处理。",
+      "files": [
+        {
+          "path": "code/modules/unit_tests/~zh/tianguan_approved_feedback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 自研功能测试，随功能保留。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan changelog，描述该功能修复。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/species/hemophage/hemophage_tumor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嗜血症肿瘤回血逻辑调整，通用玩法修复。"
+        },
+        {
+          "path": "modular_tianguan/modules/approved_feedback/code/approved_feedback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 自研「屋主」技能实现与 HUD 提示，非 lore 绑定。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:27.710577+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "0a14fcb3ebe933595907c5a350a007fed1075a01": {
+      "sha": "0a14fcb3ebe933595907c5a350a007fed1075a01",
+      "short_sha": "0a14fcb3eb",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T11:45:59+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "修复医疗记录、邮件箱和角色状态的反馈问题",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交为通用 bug fix 与中文 i18n 修复：医疗记录空血型崩溃、邮件箱填充、盐糖溶液警报本地化、灵质族折叠状态、嗜血症 DNA 收集等，均不绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/screen_objects/screen_objects.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HUD 图标本地化参数修正，通用 i18n。"
+        },
+        {
+          "path": "code/datums/status_effects/drug_effects.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "盐糖溶液状态效果文本改为 LANG，通用修复。"
+        },
+        {
+          "path": "code/game/machinery/computer/records/medical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗记录空血型防护，通用 bug fix。"
+        },
+        {
+          "path": "code/modules/shuttle/mobile_port/variants/supply.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "空列表保护，通用 bug fix。"
+        },
+        {
+          "path": "code/modules/unit_tests/~skyrat/proteans.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "灵质族折叠行为单元测试，通用测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文更新日志，非 lore 内容。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/species/hemophage/hemophage_organs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嗜血症 DNA 收集修复，通用玩法修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/hud_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HUD 图标本地化逻辑修正。"
+        },
+        {
+          "path": "modular_zubbers/code/datums/quirks/neutral_quirks/entombed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "埋葬特质维生故障修复，通用 bug fix。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/proteans/organs/protean_brain.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "灵质族折叠/展开状态修复，通用玩法修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/items/mail.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "邮件箱填充与提示修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/structures/crates_lockers/closets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "货箱装箱逻辑修复，通用。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文文案。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用中文文案。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/MedicalRecords/RecordView.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗记录血型下拉过滤，通用 UI 修复。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/MedicalRecords/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型修正，通用。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:32.267084+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "4cb946db5708521c36df3951c78ca3a7b970064d": {
+      "sha": "4cb946db5708521c36df3951c78ca3a7b970064d",
+      "short_sha": "4cb946db57",
+      "author": "sernseek",
+      "committer_date": "2026-12-07T12:41:56+08:00",
+      "audit_date": "2026-12-07",
+      "subject": "实现天关五项已通过的社区提案",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交标题为“实现天关五项已通过的社区提案”，实际混合了多项通用 gameplay 修复/平衡（spawner 波次逻辑、ore_vent 无人机波次、货运终端权限与公共购买、工资/起始资金、MOD 腰带位、和平主义者特质限制）与天关专属内容（tianguan_secure_bunker 权限、tianguan_starting_funds、tianguan_approved_feedback 单元测试、tianguan changelog、moonstation 地图改动）。diff 被截断，无法确认 modular_tianguan/modules/approved_feedback 与地图改动是否绑定 lore，需人工拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 spawner.dm、ore_vent.dm、orderconsole.dm、expressconsole.dm、account.dm、_job.dm 中通用逻辑、mod_theme/mod_types/modules_supply 的腰带位调整、jobs.dm 的 HEAD_RESTRICTED_QUIRKS 调整；审查并移除/改写 tianguan_secure_bunker 权限、tianguan_starting_funds、tianguan_approved_feedback 测试与 changelog 中的天关条目；确认 moonstation.dmm 与 approved_feedback.dm 的具体改动后再决定。",
+      "files": [
+        {
+          "path": "code/datums/components/spawner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 spawner 波次/预算逻辑修复，与 lore 无关"
+        },
+        {
+          "path": "code/game/objects/structures/lavaland/vent_mining/ore_vent.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "矿石喷泉无人机波次通用修复"
+        },
+        {
+          "path": "code/modules/cargo/orderconsole.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用目录过滤与公共购买逻辑重构"
+        },
+        {
+          "path": "code/modules/cargo/expressconsole.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "通用权限修复，但 can_buy_publicly 白名单为天关提案定制，需确认是否保留"
+        },
+        {
+          "path": "code/modules/economy/account.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用工资/收入逻辑重构"
+        },
+        {
+          "path": "code/modules/jobs/job_types/_job.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "PDA 槽位修复通用，但 tianguan_starting_funds 为天关定制起始资金"
+        },
+        {
+          "path": "code/modules/jobs/job_types/cargo_technician.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用装备槽位调整"
+        },
+        {
+          "path": "code/modules/mod/mod_theme.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "loader MOD 腰带位通用调整"
+        },
+        {
+          "path": "code/modules/mod/mod_types.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "loader MOD 模块替换通用调整"
+        },
+        {
+          "path": "code/modules/mod/modules/modules_supply.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块槽位通用调整"
+        },
+        {
+          "path": "code/__DEFINES/~~~splurt_defines/jobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "和平主义者特质限制通用调整"
+        },
+        {
+          "path": "code/game/machinery/computer/accounting.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "工资管理权限与上限调整，含 TIANGUAN EDIT 标记，需确认是否保留"
+        },
+        {
+          "path": "code/game/objects/structures/crates_lockers/closets/secure/cargo.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "军需官储物柜新增折叠机，天关提案定制"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tianguan_approved_feedback.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "天关专属测试，含 tianguan_secure_bunker 权限测试，需拆分"
+        },
+        {
+          "path": "modular_tianguan/modules/approved_feedback/code/approved_feedback.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "天关提案模块，diff 截断无法确认内容"
+        },
+        {
+          "path": "_maps/map_files/moonstation/moonstation.dmm",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图改动，可能涉及天关安全地堡权限，需人工确认"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "天关 changelog，含天关专属条目"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AccountingConsole/UsersScreen.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "UI 改动，patch 被省略，需确认是否含天关定制"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AccountingConsole/types.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "UI 类型改动，patch 被省略"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Cargo/CargoCatalog.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "UI 改动，patch 被省略"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Cargo/types.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "UI 类型改动，patch 被省略"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:04:39.111526+00:00",
+      "batch": 4,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -12274,6 +12886,23 @@
         "prompt_tokens": 8793,
         "completion_tokens": 665,
         "total_tokens": 9458
+      }
+    },
+    "2026-12-07": {
+      "total": 6,
+      "decisions": {
+        "KEEP": 2,
+        "REMOVE": 0,
+        "KEEP_FLAG": 3,
+        "REVIEW": 1
+      },
+      "report": "docs/upstream-audit/reports/2026-12-07.md",
+      "audited_at": "2026-12-26T15:04:39.112046+00:00",
+      "batches": 4,
+      "usage": {
+        "prompt_tokens": 50203,
+        "completion_tokens": 4811,
+        "total_tokens": 55014
       }
     }
   }
