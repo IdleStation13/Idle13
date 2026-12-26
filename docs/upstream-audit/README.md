@@ -1,0 +1,109 @@
+# Upstream audit
+
+This directory documents the manual, per-day TianGuan upstream audit workflow.
+
+## How it works
+
+The workflow `.github/workflows/upstream-audit.yml` audits **one calendar day at a time** (Asia/Shanghai). A day can contain multiple small batches; each batch is sent to DeepSeek by itself.
+
+The model receives only:
+
+- the fixed audit policy
+- the current batch of commits
+- commit metadata and truncated diffs for those commits
+
+It never receives the daily report, the ledger, other dates, or the whole history. The daily report is only assembled by the script after all batches for that day have returned.
+
+## Running a historical day
+
+Use **Actions → Upstream Audit → Run workflow** and fill in the date:
+
+```text
+2026-11-16
+```
+
+Then repeat one day at a time:
+
+```text
+2026-11-17
+2026-11-18
+...
+```
+
+Leaving the date empty audits **yesterday** in Asia/Shanghai. It does not walk the whole history.
+
+`force` re-audits commits that are already in the ledger. Without it, commits that already have a stored decision are skipped.
+
+`dry_run` generates the report and uploads it as an artifact, but does not push the ledger branch or create the issue.
+
+## Output
+
+The workflow maintains a separate automation branch:
+
+```text
+automation/upstream-audit
+```
+
+On that branch:
+
+```text
+docs/upstream-audit/ledger.json
+docs/upstream-audit/reports/2026-11-16.md
+```
+
+It also creates or updates one daily GitHub issue:
+
+```text
+[上游审计] 2026-11-16
+```
+
+The issue has the summary table and links to the full report and ledger. The full report can be larger than the issue body; the model never reads it. Repository Issues must be enabled for issue creation; if they are disabled, the report still lands on the automation branch and the workflow does not fail.
+
+This workflow is manual-only. It does not run on a schedule yet; an empty date audits yesterday, so a scheduled `upstream-audit.yml` invocation can be enabled later if daily incremental auditing is wanted.
+
+## Candidate scope
+
+The script fetches recent history of:
+
+- `TianguanStation/Tianguan13` (`main`)
+- `SPLURT-Station/S.P.L.U.R.T-tg` (`master`)
+- `IdleStation13/Idle13` (`main`)
+
+The candidate set is:
+
+```text
+TianGuan main - SPLURT master
+```
+
+then:
+
+- keep only non-merge commits
+- keep only commits on or after 2026-11-16
+- group by committer date in Asia/Shanghai
+
+This includes direct `sernseek` commits, merged PR commits, and commits from non-upstream PR authors. Upstream-only commits and pure merge commits are excluded. Commits already in IdleStation are **not** excluded; they are marked with a history status.
+
+History status uses a best-effort file-presence heuristic:
+
+- `NOT_APPLIED`: not reachable from IdleStation main
+- `ALREADY_APPLIED`: in history and all changed paths still exist
+- `PARTIAL`: some changed paths still exist
+- `REMOVED`: none of the changed paths exist
+- `UNKNOWN`: insufficient information
+
+This is not a proof that the exact patch still exists. The ledger records the method so reviewers know.
+
+## Decisions
+
+- `KEEP`: generic upstream content, fixes, balance, performance, translations, QoL
+- `REMOVE`: TianGuan lore / lore-bound gameplay, sponsor features, branding, dmrun / 13.5
+- `KEEP_FLAG`: TianGuan functionality unrelated to lore; marked and temporarily kept
+- `REVIEW`: mixed or uncertain
+
+The classification policy is in `tools/upstream-audit/POLICY.md`. The JSON schema is in `tools/upstream-audit/SCHEMA.json`.
+
+## Why direct OpenAI-compatible calls instead of Pullfrog
+
+Pullfrog's custom action requires its GitHub App/OIDC installation and runs one agent call as one action step. This audit needs many independently isolated batches per day and needs to control exactly what enters each model context. The script therefore calls the same OpenAI-compatible endpoint directly (`deepseek-v4.1-flash`) for each batch. The model key is stored as the `DASHSCOPE_API_KEY` secret; no copies are written to the repository.
+
+Pullfrog can be used later for a separate interactive review workflow, but it is not part of this batch audit.
