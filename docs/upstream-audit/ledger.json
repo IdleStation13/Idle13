@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-07",
+  "last_audited_date": "2026-12-11",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -12596,6 +12596,207 @@
       "audited_at": "2026-12-26T15:04:39.111526+00:00",
       "batch": 4,
       "diff_truncated": true
+    },
+    "38cc74cf56a30857007bcdb8fe396a21bee2e979": {
+      "sha": "38cc74cf56a30857007bcdb8fe396a21bee2e979",
+      "short_sha": "38cc74cf56",
+      "author": "sernseek",
+      "committer_date": "2026-12-11T19:56:32+08:00",
+      "audit_date": "2026-12-11",
+      "subject": "Fix bitrunning safehouse async load race and maintsafe connector",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "提交修复 bitrunning safehouse 异步加载竞态、modular_map_root 与 turf_reservation 生命周期、landmark 归属过滤及 maintsafe 连接器，属于 TianGuan 自研的通用 gameplay/稳定性修复，不涉及 UAR、Heliostatic、天关世界观或赞助内容；但改动集中在 modular_zh 与 ZH EDIT 标记的引擎路径，需标记后继续观察。",
+      "keep_flag_reason": "TianGuan 自研的 bitrunning/地图加载稳定性修复，与 lore 无关。",
+      "suggested_action": "整体保留；后续若清理 modular_zh 命名空间，可将 bitrunning_cleanup 模块与 lazy_template/modular_map_loader/space_reservation 的 ZH EDIT 一并迁移或重命名。",
+      "files": [
+        {
+          "path": "_maps/safehouses/maintsafe.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充 /obj/modular_map_connector，属于地图加载修复。"
+        },
+        {
+          "path": "code/datums/lazy_template.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "等待 reservation 内 modular_map_root 完成初始化，通用加载竞态修复。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/map_handling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "按 reservation 过滤 landmark 并登记 goal turf 信号，通用 bitrunning 修复。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/obj_generation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "过滤非本 reservation 的 mob segment landmark。"
+        },
+        {
+          "path": "code/modules/mapping/modular_map_loader/modular_map_loader.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "modular_map_root 生命周期与异步加载保护，通用地图加载修复。"
+        },
+        {
+          "path": "code/modules/mapping/space_management/space_reservation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Release 时取消 pending modular roots，通用资源清理修复。"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bitrunning 清理与 goal turf 信号管理，非 lore 功能。"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup_test.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应单元测试，非 lore 内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:06:08.286291+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "88222438b1fa56a16a06550d1a63d3b76b9adc10": {
+      "sha": "88222438b1fa56a16a06550d1a63d3b76b9adc10",
+      "short_sha": "88222438b1",
+      "author": "sernseek",
+      "committer_date": "2026-12-11T20:52:05+08:00",
+      "audit_date": "2026-12-11",
+      "subject": "Fix anime eye heterochromia, riding minigame arrows, and map-edge superconduction",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交包含三项通用修复：anime eye 异色瞳叠加与刷新、riding minigame 箭头图标、地图边缘 superconduction 空邻居保护，并附单元测试；均不涉及 TianGuan lore、赞助或 dmrun/13.5。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/datums/quirks/neutral_quirks/heretochromatic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "异色瞳 quirk 刷新逻辑修复。"
+        },
+        {
+          "path": "code/modules/atmospherics/environmental/LINDA_turf_tile.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图边缘空邻居保护，通用 atmos 修复。"
+        },
+        {
+          "path": "code/modules/client/preferences/heterochromatic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "偏好设置刷新眼睛外观。"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/human_update_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "anime 虹膜叠加不应用面部偏移。"
+        },
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "异色瞳时抑制未拆分 anime_inner 标记。"
+        },
+        {
+          "path": "code/modules/surgery/bodyparts/head.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "头部异色瞳 anime eyes 判定。"
+        },
+        {
+          "path": "code/modules/surgery/organs/internal/eyes/_eyes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "拆分上下 anime 虹膜叠加，通用外观修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新增单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/anime_eyes_heterochromia.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "异色瞳单元测试，非 lore。"
+        },
+        {
+          "path": "icons/effects/riding_minigame.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "QTE 箭头图标修复。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "limb icon cache key 同步抑制 anime_inner。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:06:08.286310+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "757fe03f02231976bae654ed67a4abcc3cf4e90f": {
+      "sha": "757fe03f02231976bae654ed67a4abcc3cf4e90f",
+      "short_sha": "757fe03f02",
+      "author": "sernseek",
+      "committer_date": "2026-12-11T20:55:16+08:00",
+      "audit_date": "2026-12-11",
+      "subject": "Inline anime eye heterochromia check for live hot-reload compatibility",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "reason": "将 anime eye 异色瞳判定内联，移除新增 proc 覆盖链以兼容 DMRun 热重载；属于通用代码修复，不涉及 TianGuan lore、赞助或 13.5。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "内联异色瞳判定，移除 proc 覆盖。"
+        },
+        {
+          "path": "code/modules/surgery/bodyparts/head.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除 uses_heterochromatic_anime_eyes 覆盖。"
+        },
+        {
+          "path": "code/modules/surgery/organs/internal/eyes/_eyes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "内联异色瞳判定。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "内联异色瞳判定以保持缓存键一致。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:06:08.286316+00:00",
+      "batch": 1,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -12903,6 +13104,23 @@
         "prompt_tokens": 50203,
         "completion_tokens": 4811,
         "total_tokens": 55014
+      }
+    },
+    "2026-12-11": {
+      "total": 3,
+      "decisions": {
+        "KEEP": 2,
+        "REMOVE": 0,
+        "KEEP_FLAG": 1,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-12-11.md",
+      "audited_at": "2026-12-26T15:06:08.286853+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 12258,
+        "completion_tokens": 1438,
+        "total_tokens": 13696
       }
     }
   }
