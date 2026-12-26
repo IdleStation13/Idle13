@@ -134,6 +134,10 @@ jobs:
             echo "No audit issue to create"
             exit 0
           fi
+          if ! gh repo view "$GITHUB_REPOSITORY" --json hasIssuesEnabled --jq .hasIssuesEnabled | grep -qx true; then
+            echo "Issues are disabled; report remains on the automation branch"
+            exit 0
+          fi
           title=$(cat /tmp/upstream-audit-data/issue-title.txt)
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 200 --json number,title \
             | jq -r --arg t "$title" '.[] | select(.title == $t) | .number' | head -n 1)
