@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-01",
+  "last_audited_date": "2026-12-03",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -11678,6 +11678,93 @@
       "audited_at": "2026-12-26T15:00:06.706136+00:00",
       "batch": 17,
       "diff_truncated": true
+    },
+    "758e0591e9f14457d70d522b738e8b89e7bb8d76": {
+      "sha": "758e0591e9f14457d70d522b738e8b89e7bb8d76",
+      "short_sha": "758e0591e9",
+      "author": "PoorVK123",
+      "committer_date": "2026-12-03T22:34:37+08:00",
+      "audit_date": "2026-12-03",
+      "subject": "Add files via upload",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "新增管理员可用的战斗 BGM 组件（/datum/component/battle_music）与两个管理动词，属于 TianGuan 自研的 QoL/趣味功能，未绑定 UAR、Heliostatic、天关大星云等 lore；曲目列表引用的是通用 boss 音乐资源。diff 被截断，无法确认文件后半部分是否含 lore 文本或赞助内容。",
+      "keep_flag_reason": "TianGuan 自研的管理员趣味/音乐功能，与 lore 无关，暂保留待后续决定。",
+      "suggested_action": "保留 modular_tianguan/modules/battle_music/code/battle_music.dm 与 readme.md，打 KEEP_FLAG 标记；人工复核被截断的后半部分是否含 lore 曲目名或赞助内容。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/battle_music/code/battle_music.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增战斗 BGM 组件与管理动词，diff 截断，需确认后半部分无 lore/赞助内容"
+        },
+        {
+          "path": "modular_tianguan/modules/battle_music/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "功能说明文档，无 lore 绑定"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:01:09.467885+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "489e2c8dc4cce444d7bc3fed41eebca9dd6425bd": {
+      "sha": "489e2c8dc4cce444d7bc3fed41eebca9dd6425bd",
+      "short_sha": "489e2c8dc4",
+      "author": "PoorVK123",
+      "committer_date": "2026-12-03T22:46:06+08:00",
+      "audit_date": "2026-12-03",
+      "subject": "Include battle_music module in tgstation.dme",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.8,
+      "reason": "仅在 tgstation.dme 中新增一行 #include 引入 battle_music 模块，属于对上一提交功能的构建接入，本身不含 lore 内容。",
+      "keep_flag_reason": "为 TianGuan 自研 battle_music 模块的构建接入，随该模块一并标记。",
+      "suggested_action": "保留该 include 行；若后续决定移除 battle_music 模块，则同步删除此行。",
+      "files": [
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 battle_music 模块 include，无 lore 内容"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:01:09.467909+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "85747ed03e2abe2b34aeb687959f264506ce63e0": {
+      "sha": "85747ed03e2abe2b34aeb687959f264506ce63e0",
+      "short_sha": "85747ed03e",
+      "author": "PoorVK123",
+      "committer_date": "2026-12-03T23:14:47+08:00",
+      "audit_date": "2026-12-03",
+      "subject": "Add battle BGM settings and sound effects",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.75,
+      "reason": "仅修改 html/changelogs/tianguan/archive/2026-12.yml，为 battle_music 功能添加 changelog 条目，文案描述的是管理员战斗 BGM 功能，未涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "TianGuan 自研功能的 changelog 记录，与 lore 无关。",
+      "suggested_action": "保留该 changelog 条目；若 battle_music 模块最终移除，则一并删除对应条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "battle_music 功能的 changelog 条目，无 lore 文本"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:01:09.467913+00:00",
+      "batch": 1,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -11917,6 +12004,23 @@
         "prompt_tokens": 242105,
         "completion_tokens": 24720,
         "total_tokens": 266825
+      }
+    },
+    "2026-12-03": {
+      "total": 3,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 0,
+        "KEEP_FLAG": 3,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-12-03.md",
+      "audited_at": "2026-12-26T15:01:09.468418+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 4482,
+        "completion_tokens": 703,
+        "total_tokens": 5185
       }
     }
   }
