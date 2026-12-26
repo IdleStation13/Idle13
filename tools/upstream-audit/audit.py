@@ -835,6 +835,13 @@ def audit_day(
         raise RuntimeError("ledger is missing an entry for a current candidate")
     day_entries_final = [entry for entry in day_entries if entry is not None]
     counts = decision_counts(day_entries_final)
+    previous_day = ledger["audited_dates"].get(date_text, {})
+    if new_meta:
+        day_batches = batch_count
+        day_usage = dict(usage_total)
+    else:
+        day_batches = previous_day.get("batches", 0)
+        day_usage = previous_day.get("usage", {})
 
     report_dir = data_dir / "docs" / "upstream-audit" / "reports"
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -849,8 +856,8 @@ def audit_day(
         "decisions": counts,
         "report": f"docs/upstream-audit/reports/{date_text}.md",
         "audited_at": dt.datetime.now(UTC).isoformat(),
-        "batches": batch_count,
-        "usage": dict(usage_total),
+        "batches": day_batches,
+        "usage": day_usage,
     }
     ledger["last_audited_date"] = max(ledger["audited_dates"].keys())
     save_ledger(data_dir, ledger)
