@@ -1,0 +1,144 @@
+name: Upstream Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "单日 YYYY-MM-DD（Asia/Shanghai）；留空则审计昨天"
+        required: false
+        default: ""
+        type: string
+      force:
+        description: "重新审计已经处理过的提交"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "只生成报告，不推送审计分支、不创建 Issue"
+        required: false
+        default: false
+        type: boolean
+  workflow_call:
+    inputs:
+      date:
+        required: false
+        default: ""
+        type: string
+      force:
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: upstream-audit-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit one day in isolated batches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout IdleStation main
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Prepare audit data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA_DIR=/tmp/upstream-audit-data
+          rm -rf "$DATA_DIR"
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" "$DATA_BRANCH" >/dev/null 2>&1; then
+            git clone --depth 1 --branch "$DATA_BRANCH" "$AUTH_URL" "$DATA_DIR"
+          else
+            git clone --depth 1 --branch main "$AUTH_URL" "$DATA_DIR"
+            git -C "$DATA_DIR" switch -c "$DATA_BRANCH"
+          fi
+
+      - name: Audit and classify
+        env:
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          AUDIT_BASE_URL: https://ws-vn4yxfnniura6wvx.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+          AUDIT_MODEL: deepseek-v4.1-flash
+          AUDIT_DATA_BRANCH: automation/upstream-audit
+          AUDIT_DATE: ${{ inputs.date }}
+          AUDIT_FORCE: ${{ inputs.force }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--data-dir /tmp/upstream-audit-data)
+          if [ -n "$AUDIT_DATE" ]; then
+            args+=(--date "$AUDIT_DATE")
+          fi
+          if [ "$AUDIT_FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          python3 tools/upstream-audit/audit.py "${args[@]}"
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-audit-${{ inputs.date || 'yesterday' }}-${{ github.run_attempt }}
+          path: |
+            /tmp/upstream-audit-data/docs/upstream-audit/ledger.json
+            /tmp/upstream-audit-data/docs/upstream-audit/reports
+            /tmp/upstream-audit-data/issue-body.md
+            /tmp/upstream-audit-data/issue-title.txt
+          if-no-files-found: warn
+
+      - name: Commit audit ledger to automation branch
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+          AUDIT_DATE: ${{ inputs.date }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/upstream-audit-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/upstream-audit
+          if git diff --cached --quiet; then
+            echo "No audit data changes"
+            exit 0
+          fi
+          git commit -m "audit: ${AUDIT_DATE:-yesterday} upstream commits"
+          git push origin HEAD:"$DATA_BRANCH"
+
+      - name: Create or update daily audit issue
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/upstream-audit-data/issue-title.txt ]; then
+            echo "No audit issue to create"
+            exit 0
+          fi
+          title=$(cat /tmp/upstream-audit-data/issue-title.txt)
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 200 --json number,title \
+            | jq -r --arg t "$title" '.[] | select(.title == $t) | .number' | head -n 1)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body-file /tmp/upstream-audit-data/issue-body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file /tmp/upstream-audit-data/issue-body.md
+          fi
