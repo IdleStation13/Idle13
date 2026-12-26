@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "start_date": "2026-11-16",
+  "last_audited_date": "2026-11-16",
+  "commits": {
+    "ce22bb8866f8218300f948db68a56198ba737f77": {
+      "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
+      "short_sha": "ce22bb8866",
+      "author": "sernseek",
+      "committer_date": "2026-11-16T16:14:39+08:00",
+      "audit_date": "2026-11-16",
+      "subject": "i18n: localize HUD icons and fix theme palettes/borders/hooks",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯中文 i18n：为 HUD 图标增加 lang_hud_icon() 换图助手与中文变体 dmi，英文 locale 下恒等，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；确认 modular_zh/modules/i18n/icons/hud/ 下变体 dmi 与 tools/i18n/hud-icons/ 生成器一并保留。",
+      "files": [
+        {
+          "path": "modular_zh/modules/i18n/code/hud_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 换图注册表与 lang_hud_icon() 助手"
+        },
+        {
+          "path": "code/_onclick/hud/hud.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HUD 图标路径经 lang_hud_icon() 换中文变体"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/alert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "告警图标本地化"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/radial.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "径向菜单图标本地化"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/screen_objects.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "screen 初始化图标本地化"
+        },
+        {
+          "path": "code/_onclick/hud/voidwalker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "voidwalker HUD 图标本地化"
+        },
+        {
+          "path": "code/datums/actions/action.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "action 按钮图标本地化"
+        },
+        {
+          "path": "code/datums/storage/storage_interface.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "存储界面图标本地化"
+        },
+        {
+          "path": "code/game/machinery/suit_storage_unit.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改为 image() 以经 extract_image 本地化"
+        },
+        {
+          "path": "code/game/objects/items/cosmetics.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "口红径向菜单图标本地化"
+        },
+        {
+          "path": "code/game/objects/structures/mirror.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "镜子径向菜单图标本地化"
+        },
+        {
+          "path": "code/modules/asset_cache/assets/body_zones.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 区域选择器底图本地化"
+        },
+        {
+          "path": "code/modules/client/preferences/ui_style.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 样式预览图标本地化"
+        },
+        {
+          "path": "code/modules/vending/mail.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "邮件径向菜单图标本地化"
+        },
+        {
+          "path": "modular_skyrat/modules/borgs/code/robot.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "borg 手部图标本地化"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 hud_icons.dm include"
+        },
+        {
+          "path": "tools/i18n/hud-icons/gen_hud_dmi.py",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 图标生成工具"
+        },
+        {
+          "path": "tools/i18n/hud-icons/labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文标签配置"
+        },
+        {
+          "path": "tools/i18n/hud-icons/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "工具说明"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T13:41:19.375832+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "3ce47fdd5628eca5153428db366551434f68fa97": {
+      "sha": "3ce47fdd5628eca5153428db366551434f68fa97",
+      "short_sha": "3ce47fdd56",
+      "author": "sernseek",
+      "committer_date": "2026-11-16T16:55:47+08:00",
+      "audit_date": "2026-11-16",
+      "subject": "i18n: widen maskrect for screen_ghost dnr icon",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "仅调整 i18n 生成配置中 screen_ghost 的 maskrect 范围并重新生成中文 dmi，属纯翻译资源修正。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "tools/i18n/hud-icons/labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调整 dnr 图标文字遮罩范围"
+        },
+        {
+          "path": "modular_zh/modules/i18n/icons/hud/screen_ghost.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "重新生成的中文 HUD 图标变体"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T13:41:19.375856+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    }
+  },
+  "audited_dates": {
+    "2026-11-16": {
+      "total": 2,
+      "decisions": {
+        "KEEP": 2,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-16.md",
+      "audited_at": "2026-12-26T13:41:19.378548+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 13831,
+        "completion_tokens": 1016,
+        "total_tokens": 14847
+      }
+    }
+  }
+}
