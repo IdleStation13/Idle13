@@ -1,10 +1,13 @@
 name: Upstream Audit
 
 on:
+  schedule:
+    # GitHub Actions cron is UTC. 00:00 UTC = 08:00 Asia/Shanghai.
+    - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
       date:
-        description: "单日 YYYY-MM-DD（Asia/Shanghai）；留空则审计昨天"
+        description: "单日 YYYY-MM-DD（UTC）；留空则审计昨天"
         required: false
         default: ""
         type: string

@@ -22,13 +22,8 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 AUDIT_START = dt.date(2026, 11, 16)
-try:
-    SHANGHAI = ZoneInfo("Asia/Shanghai")
-except Exception:  # noqa: BLE001 - Windows Python may not have tzdata installed
-    SHANGHAI = dt.timezone(dt.timedelta(hours=8), name="Asia/Shanghai")
 UTC = dt.timezone.utc
 
 DEFAULT_BASE_URL = "https://ws-vn4yxfnniura6wvx.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
@@ -157,7 +152,7 @@ def candidate_commits(work_dir: Path) -> list[dict]:
         committed = dt.datetime.fromisoformat(committer_iso)
         if committed.tzinfo is None:
             committed = committed.replace(tzinfo=UTC)
-        audit_date = committed.astimezone(SHANGHAI).date()
+        audit_date = committed.astimezone(UTC).date()
         if audit_date < AUDIT_START:
             continue
         commits.append(
@@ -869,7 +864,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--date",
-        help="Audit one date (YYYY-MM-DD, Asia/Shanghai). Default: yesterday.",
+        help="Audit one UTC date (YYYY-MM-DD). Default: yesterday in UTC.",
     )
     parser.add_argument(
         "--data-dir",
@@ -897,8 +892,8 @@ def main(argv: list[str]) -> int:
         except ValueError as exc:
             raise SystemExit(f"invalid --date: {args.date}: {exc}")
     else:
-        audit_date = (dt.datetime.now(SHANGHAI).date() - dt.timedelta(days=1))
-    today = dt.datetime.now(SHANGHAI).date()
+        audit_date = (dt.datetime.now(UTC).date() - dt.timedelta(days=1))
+    today = dt.datetime.now(UTC).date()
     if audit_date < AUDIT_START:
         raise SystemExit(f"date {audit_date} is before audit start {AUDIT_START}")
     if audit_date > today:
@@ -912,7 +907,7 @@ def main(argv: list[str]) -> int:
         else Path(tempfile.mkdtemp(prefix="upstream-audit-git-"))
     )
 
-    print(f"Audit date: {audit_date} (Asia/Shanghai)")
+    print(f"Audit date: {audit_date} (UTC)")
     ensure_work_repo(work_dir)
     commits = candidate_commits(work_dir)
     print(f"TianGuan-only non-merge candidates since {AUDIT_START}: {len(commits)}")
