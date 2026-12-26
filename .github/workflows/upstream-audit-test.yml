@@ -10,7 +10,7 @@ jobs:
     uses: ./.github/workflows/upstream-audit.yml
     with:
       date: "2026-11-16"
-      dry_run: true
+      dry_run: false
     secrets: inherit
     permissions:
       contents: write
