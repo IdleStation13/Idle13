@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-24",
+  "last_audited_date": "2026-11-25",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -4400,6 +4400,93 @@
       "audited_at": "2026-12-26T14:31:34.019482+00:00",
       "batch": 3,
       "diff_truncated": true
+    },
+    "b7fa2bb9a30cf70fa39a3589948f501f869dc5a7": {
+      "sha": "b7fa2bb9a30cf70fa39a3589948f501f869dc5a7",
+      "short_sha": "b7fa2bb9a3",
+      "author": "mohu19",
+      "committer_date": "2026-11-25T15:55:24+08:00",
+      "audit_date": "2026-11-25",
+      "subject": "lanhongqiu_pet：移植蓝红球宠物与召唤信标，白名单加入 Lv19874900 (#29)",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "该提交整包移植 TianGuan 旧库的玩家宠物「蓝红球」、召唤信标、天武剑与配装条目，并新增 ckey 白名单（lanhongqiu/Lv19874900）与 private_ckey_lock 机制。宠物描述明确绑定 TianGuan 世界观（「世界共和国的公民」「克罗托生物」），属于 TianGuan 特有 lore 与赞助/私人限定内容，应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/lanhongqiu_pet/ 整个模块（代码、图标、readme）、tgstation.dme 中的 include、code/modules/unit_tests/~tianguan/lanhongqiu_pet.dm 及 _unit_tests.dm 中的 include；同时回退 sponsor_loadout_items.dm 中为蓝红球新增的 private_ckey_lock 逻辑与 sponsor_loadout.dm 中对应断言，以及 localization changelog 中的该条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/code/lanhongqiu_pet.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "宠物/信标/天武剑定义，描述绑定 TianGuan 世界观（世界共和国公民、克罗托生物），且为私人 ckey 限定内容。"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/icons/pets.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球宠物图标资源，随模块移除。"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/icons/pets_held_lh.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球手持图标资源，随模块移除。"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/icons/pets_held_rh.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球手持图标资源，随模块移除。"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/readme.md",
+          "lore_related": true,
+          "action": "remove",
+          "note": "模块说明，描述 TianGuan 旧库移植与私人白名单机制。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增的 lanhongqiu_pet include 行应回退。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/lanhongqiu_pet.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "针对蓝红球宠物的单元测试，随模块移除。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增的 ~tianguan\\lanhongqiu_pet.dm include 行应回退。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/sponsor_loadout.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "为蓝红球信标新增的 private_ckey_lock 放行与断言，随模块移除。"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/code/sponsor_loadout_items.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "为蓝红球新增的 private_ckey_lock 变量与 New() 跳过逻辑，随模块移除。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增的蓝红球宠物与信标 changelog 条目应回退。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:50:37.486860+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -4537,6 +4624,23 @@
         "prompt_tokens": 34317,
         "completion_tokens": 4727,
         "total_tokens": 39044
+      }
+    },
+    "2026-11-25": {
+      "total": 1,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 1,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-25.md",
+      "audited_at": "2026-12-26T14:50:37.487162+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 8174,
+        "completion_tokens": 860,
+        "total_tokens": 9034
       }
     }
   }
