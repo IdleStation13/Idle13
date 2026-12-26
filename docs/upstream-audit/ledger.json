@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-11",
+  "last_audited_date": "2026-12-12",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -12797,6 +12797,429 @@
       "audited_at": "2026-12-26T15:06:08.286316+00:00",
       "batch": 1,
       "diff_truncated": false
+    },
+    "a1ce1c6067cdb9d60b0b6a3b5befcccf1912d062": {
+      "sha": "a1ce1c6067cdb9d60b0b6a3b5befcccf1912d062",
+      "short_sha": "a1ce1c6067",
+      "author": "sernseek",
+      "committer_date": "2026-12-12T16:31:58+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(statbrowser): skip closed windows in refresh_tgui and return after reload_statbrowser/reload_tguipanel",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用 TGUI/statbrowser 修复：跳过已关闭窗口、reload 后提前返回并补日志，不涉及 TianGuan lore 或品牌。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "reload_tguipanel/reload_statbrowser 分支补日志并 return，通用修复。"
+        },
+        {
+          "path": "code/modules/tgui_panel/external.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "refresh_tgui 跳过 TGUI_WINDOW_CLOSED 窗口，通用修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:23.785625+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "43da79c690e31904ddc2a8842d8e4c00b5dc265f": {
+      "sha": "43da79c690e31904ddc2a8842d8e4c00b5dc265f",
+      "short_sha": "43da79c690",
+      "author": "sernseek",
+      "committer_date": "2026-12-12T20:18:26+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(uar-modsuit): disable default multiz suit sensor boost on off-station UAR marine MODsuit (#173)",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "修改对象是 TianGuan 自研的 UAR marine MODsuit 模块，属于 UAR 阵营 lore 内容；该提交只是调整其传感器模块。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除该提交；若 UAR marine MODsuit 模块整体已计划删除，则无需单独保留此修复。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/uar_marine_modsuit/code/uar_marine_modsuit.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR marine MODsuit 的 status_readout 改为 operational，绑定 UAR 阵营内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:23.785648+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "e7cde1404b94c1ba415ac309c768abc41a85e966": {
+      "sha": "e7cde1404b94c1ba415ac309c768abc41a85e966",
+      "short_sha": "e7cde1404b",
+      "author": "sernseek",
+      "committer_date": "2026-12-12T20:18:26+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(crew,id,sprites,i18n): fix #173 CrewMonitor BSOD/tracking, #199 moodlet, #202 doctor jumpsuit pixel & #204-C ID card icons",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "混合了多个通用 bug fix：CrewMonitor 崩溃/追踪过滤、ID trim 图标状态、ID 卡 overlay、bitrunning avatar ID、传感器设置、CrewConsole TSX 空值处理，以及删除一条通用 trauma 文本；未发现 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；其中 binary dmi 资源为通用图标修正，一并保留。",
+      "files": [
+        {
+          "path": "code/datums/id_trim/admin.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 highlander trim_state 图标状态。"
+        },
+        {
+          "path": "code/datums/id_trim/centcom.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 ERT janitor trim_state。"
+        },
+        {
+          "path": "code/datums/id_trim/outfits.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 reaper assassin trim_state。"
+        },
+        {
+          "path": "code/game/machinery/computer/crew.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "CrewMonitor 过滤临时身体/虚拟区域并处理空 registered_name。"
+        },
+        {
+          "path": "code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ID overlay 增加 assigned_icon_state 判空。"
+        },
+        {
+          "path": "code/modules/bitrunning/components/avatar_connection.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "avatar ID 查找优先 get_idcard。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/obj_generation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bitrunning avatar 关闭传感器并同步 ID 名称。"
+        },
+        {
+          "path": "modular_skyrat/master_files/icons/mob/clothing/under/medical_digi.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用医疗连体服像素修正资源。"
+        },
+        {
+          "path": "modular_skyrat/modules/blueshield/code/devices/crew.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Blueshield crewmonitor 同步通用过滤与空名处理。"
+        },
+        {
+          "path": "modular_skyrat/modules/goofsec/code/terragov_clothing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正传感器字段为 HAS_SENSORS/SENSOR_COORDS。"
+        },
+        {
+          "path": "modular_skyrat/modules/novaya_ert/code/mod_suit.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "关闭 MODsuit 传感器增强，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/game/machinery/crew_monitor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "CrewMonitor 过滤临时身体/虚拟区域。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/jobs/trims/jobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 security medic trim 图标与状态。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/security/secmed/crew.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Secmed crewmonitor 同步通用过滤与空名处理。"
+        },
+        {
+          "path": "modular_zubbers/maps/offstation/persistence/ID_trims.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 persistence ID trim 图标与状态。"
+        },
+        {
+          "path": "modular_zubbers/maps/offstation/persistence/mob_spawns.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "persistence 生成角色关闭传感器。"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/id_trim/centcom.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 ERT janitor trim_state。"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bloodfledge ID 增加 assigned_icon_state 空值。"
+        },
+        {
+          "path": "modular_zzplurt/icons/obj/card.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ID 卡图标资源修正。"
+        },
+        {
+          "path": "strings/i18n/en/strings.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除一条通用 trauma 文本。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "同步删除对应 i18n scope。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "同步删除对应中文翻译。"
+        },
+        {
+          "path": "strings/traumas.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除一条通用 trauma 文本。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CrewConsoleBubbers.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "CrewConsole 空值/排序修复。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CrewConsoleBubbersSec.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "CrewConsoleSec 空值/排序修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:23.785652+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "e2397867195c7d302003297258e5835d0bf97c5d": {
+      "sha": "e2397867195c7d302003297258e5835d0bf97c5d",
+      "short_sha": "e239786719",
+      "author": "sernseek",
+      "committer_date": "2026-12-12T21:49:09+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(world): keep world.name as SERVERNAME without appending random station name",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用 world.name 行为修复：配置 SERVERNAME 时不再附加随机站名，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "code/__HELPERS/names.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "world.name 直接使用配置的 servername。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:23.785655+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "5f3f5e94c7b97c9131bf933ff9dc93ad9f37bbc5": {
+      "sha": "5f3f5e94c7b97c9131bf933ff9dc93ad9f37bbc5",
+      "short_sha": "5f3f5e94c7",
+      "author": "sernseek",
+      "committer_date": "2026-12-12T22:10:33+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(world): preserve Captain charter station rename in world.name while keeping configured STATIONNAME on holidays",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用站名/服务器名逻辑修复：保留 Captain charter 重命名，同时避免 holiday 覆盖显式 STATIONNAME；不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/__HELPERS/names.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "根据配置站名与当前站名决定 world.name 是否附加站名。"
+        },
+        {
+          "path": "code/controllers/subsystem/events.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "显式配置 STATIONNAME 时 holiday 不重生成站名。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/storyteller/gamemode.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "storyteller gamemode 同步 holiday 站名逻辑。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:23.785658+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "0a86abb1f66d4f9fd1c1cb7246ff12c87f3a2382": {
+      "sha": "0a86abb1f66d4f9fd1c1cb7246ff12c87f3a2382",
+      "short_sha": "0a86abb1f6",
+      "author": "sernseek",
+      "committer_date": "2026-12-13T01:20:23+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(rped): delegate BST bluespace RPED interaction to parent so upgrade beam renders",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用 RPED 交互修复，将 BST bluespace RPED 的交互委托给父类以正确渲染升级光束，不涉及 TianGuan lore 或品牌。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/icspawning/code/standard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 RPED 交互逻辑修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:28.503156+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "0e8c809b183b4b4e88257ca154dfdaad8c08c25f": {
+      "sha": "0e8c809b183b4b4e88257ca154dfdaad8c08c25f",
+      "short_sha": "0e8c809b18",
+      "author": "sernseek",
+      "committer_date": "2026-12-13T03:27:36+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(blood): stop mutating global blood singletons and fix custom blood color preference & quirk (#207)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修复血液类型单例被全局修改的问题，并修正自定义血液颜色偏好与 quirk，属于通用 bug fix；diff 虽被截断，但可见部分均为通用血液系统代码，无 TianGuan lore 迹象。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交；如后续发现截断部分含 lore 内容再单独处理。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/blood.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "get_blood_type 支持传入 datum 实例，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/blood_types.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "避免修改全局血液单例，新增缓存重着色类型，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/quirks/neutral_quirks/unique_blood_color.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复自定义血液颜色 quirk 的添加/移除逻辑。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/client/preferences/colored_blood.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复血液颜色偏好应用逻辑。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:28.503175+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "29bc7bda23e70e85be760d5b303eb5039f249894": {
+      "sha": "29bc7bda23e70e85be760d5b303eb5039f249894",
+      "short_sha": "29bc7bda23",
+      "author": "sernseek",
+      "committer_date": "2026-12-13T03:27:36+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(guns): update ammo HUD whenever self-charge, EMP, or instant recharge changes energy cell charge",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用能量枪弹药 HUD 更新修复，覆盖自充能、EMP 和即时充能路径，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "modular_skyrat/master_files/code/modules/projectiles/guns/energy.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用能量枪 HUD 信号更新修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:28.503179+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "7191a108653a5ee45b9453448fc39a67e75289d3": {
+      "sha": "7191a108653a5ee45b9453448fc39a67e75289d3",
+      "short_sha": "7191a10865",
+      "author": "sernseek",
+      "committer_date": "2026-12-13T03:27:36+08:00",
+      "audit_date": "2026-12-12",
+      "subject": "fix(smartfridge): keep wooden drying racks unpowered and match stripped item keys (#205)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用 smartfridge 修复：木质晾晒架保持无电源状态，并修正物品键名匹配，属于通用 bug fix。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "code/modules/food_and_drinks/machinery/smartfridge.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 smartfridge/晾晒架电源与物品键修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:07:28.503181+00:00",
+      "batch": 2,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -13121,6 +13544,23 @@
         "prompt_tokens": 12258,
         "completion_tokens": 1438,
         "total_tokens": 13696
+      }
+    },
+    "2026-12-12": {
+      "total": 9,
+      "decisions": {
+        "KEEP": 8,
+        "REMOVE": 1,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-12-12.md",
+      "audited_at": "2026-12-26T15:07:28.503662+00:00",
+      "batches": 2,
+      "usage": {
+        "prompt_tokens": 17201,
+        "completion_tokens": 2606,
+        "total_tokens": 19807
       }
     }
   }
