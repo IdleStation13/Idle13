@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-18",
+  "last_audited_date": "2026-11-19",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -1847,6 +1847,237 @@
       "audited_at": "2026-12-26T14:25:03.095921+00:00",
       "batch": 3,
       "diff_truncated": false
+    },
+    "c0e0806b850f3013df5261d02d6729599728dddb": {
+      "sha": "c0e0806b850f3013df5261d02d6729599728dddb",
+      "short_sha": "c0e0806b85",
+      "author": "sernseek",
+      "committer_date": "2026-11-19T13:11:29+08:00",
+      "audit_date": "2026-11-19",
+      "subject": "fix(input): handle IME key releases across map and chat focus changes",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "这是 TianGuan 自研的 IME 输入法捕获模块（modular_zh/modules/ime_keyboard）及其配套的按键释放/焦点处理修复，属于通用输入体验与 QoL 改进，不绑定 UAR、Heliostatic 等 lore；同时包含 tgui 命令栏与 say 框的通用键盘处理修复。",
+      "keep_flag_reason": "TianGuan 自研的 IME 输入法捕获与按键释放机制，属于与 lore 无关的输入/QoL 功能模块，需打标记后保留。",
+      "suggested_action": "整体保留并打 KEEP_FLAG 标记；后续若决定不保留 TianGuan 自研输入模块，可连同 modular_zh/modules/ime_keyboard、tools/zh/ime-capture.test.mjs 及相关 tgui 钩子一并移除。",
+      "files": [
+        {
+          "path": "code/modules/escape_menu/escape_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将重置按键 verb 改为原生即时 verb，通用输入修复。"
+        },
+        {
+          "path": "code/modules/keybindings/bindings_client.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获期间跳过通信键绑定，通用输入处理。"
+        },
+        {
+          "path": "interface/skin.dmf",
+          "lore_related": false,
+          "action": "keep",
+          "note": "输入框获得焦点时重置按住按键，通用 UI 修复。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/code/ime_keyboard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获模块的按键释放宏与焦点处理，TianGuan 自研但非 lore。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/html/ime_capture.html",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获页面逻辑，通用输入体验。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 模块说明文档，非 lore。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/verbs/CommandBar.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "命令栏按键释放测试，通用测试。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/verbs/CommandBar.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "命令栏焦点/失焦时释放方向键并忽略输入法组合事件，通用修复。"
+        },
+        {
+          "path": "tgui/packages/tgui-say/TguiSay.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "say 框忽略输入法组合事件并在聚焦时重置按键，通用修复。"
+        },
+        {
+          "path": "tools/zh/ime-capture.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获页面测试，通用测试工具。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:26:14.859282+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "18260663fa1491a7c3abc5af1d0e1c6bcf95a9f7": {
+      "sha": "18260663fa1491a7c3abc5af1d0e1c6bcf95a9f7",
+      "short_sha": "18260663fa",
+      "author": "sernseek",
+      "committer_date": "2026-11-19T13:12:57+08:00",
+      "audit_date": "2026-11-19",
+      "subject": "fix(input): handle IME key releases across map and chat focus changes",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "与上一提交内容相同，是 TianGuan 自研 IME 输入法捕获模块及通用键盘焦点/按键释放修复，不涉及 lore、赞助或 dmrun/13.5。",
+      "keep_flag_reason": "TianGuan 自研的 IME 输入法捕获与按键释放机制，属于与 lore 无关的输入/QoL 功能模块，需打标记后保留。",
+      "suggested_action": "整体保留并打 KEEP_FLAG 标记；后续若决定不保留 TianGuan 自研输入模块，可连同 modular_zh/modules/ime_keyboard、tools/zh/ime-capture.test.mjs 及相关 tgui 钩子一并移除。",
+      "files": [
+        {
+          "path": "code/modules/escape_menu/escape_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将重置按键 verb 改为原生即时 verb，通用输入修复。"
+        },
+        {
+          "path": "code/modules/keybindings/bindings_client.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获期间跳过通信键绑定，通用输入处理。"
+        },
+        {
+          "path": "interface/skin.dmf",
+          "lore_related": false,
+          "action": "keep",
+          "note": "输入框获得焦点时重置按住按键，通用 UI 修复。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/code/ime_keyboard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获模块的按键释放宏与焦点处理，TianGuan 自研但非 lore。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/html/ime_capture.html",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获页面逻辑，通用输入体验。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 模块说明文档，非 lore。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/verbs/CommandBar.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "命令栏按键释放测试，通用测试。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/verbs/CommandBar.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "命令栏焦点/失焦时释放方向键并忽略输入法组合事件，通用修复。"
+        },
+        {
+          "path": "tgui/packages/tgui-say/TguiSay.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "say 框忽略输入法组合事件并在聚焦时重置按键，通用修复。"
+        },
+        {
+          "path": "tools/zh/ime-capture.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "IME 捕获页面测试，通用测试工具。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:26:14.859306+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "c9567e5da8f3099f355173ad29a7028db8c9b861": {
+      "sha": "c9567e5da8f3099f355173ad29a7028db8c9b861",
+      "short_sha": "c9567e5da8",
+      "author": "sernseek",
+      "committer_date": "2026-11-19T13:20:40+08:00",
+      "audit_date": "2026-11-19",
+      "subject": "chore(icons): refresh generated TianGuan map previews",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交标题明确为刷新 TianGuan 地图预览图标，但 diff 为二进制 .dmi 资源且无内容信息，无法判断这些图标是否绑定 TianGuan 世界观/地图或仅为通用图标更新。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工检查这些 .dmi 图标是否包含 TianGuan 专属地图/服装/物品预览；若绑定 TianGuan 地图或 lore 则移除，否则保留。",
+      "files": [
+        {
+          "path": "icons/map_icons/clothing/_clothing.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/clothing/mask.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/clothing/neck.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/clothing/shoes.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/clothing/under/_under.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/items/_item.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/items/encryptionkey.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "icons/map_icons/items/pda.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标，无法从 diff 判断是否含 TianGuan 专属内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:26:14.859310+00:00",
+      "batch": 1,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -1899,6 +2130,23 @@
         "prompt_tokens": 35451,
         "completion_tokens": 4552,
         "total_tokens": 40003
+      }
+    },
+    "2026-11-19": {
+      "total": 3,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 0,
+        "KEEP_FLAG": 2,
+        "REVIEW": 1
+      },
+      "report": "docs/upstream-audit/reports/2026-11-19.md",
+      "audited_at": "2026-12-26T14:26:14.859734+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 14468,
+        "completion_tokens": 1813,
+        "total_tokens": 16281
       }
     }
   }
