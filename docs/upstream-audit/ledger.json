@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-20",
+  "last_audited_date": "2026-11-21",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -2837,6 +2837,267 @@
       "audited_at": "2026-12-26T14:27:31.034589+00:00",
       "batch": 4,
       "diff_truncated": true
+    },
+    "144160a5fcf9eb583dd054871ffcab93703a5abd": {
+      "sha": "144160a5fcf9eb583dd054871ffcab93703a5abd",
+      "short_sha": "144160a5fc",
+      "author": "sernseek",
+      "committer_date": "2026-11-21T12:20:37+08:00",
+      "audit_date": "2026-11-21",
+      "subject": "fix(tianguan): set the minimum player-selected body size to 0.7",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.78,
+      "reason": "提交内容是通用体型平衡调整：把玩家自选体型下限设为 0.7、修正旧角色/变形预设读取、同步「显微级」特质描述与中英文 i18n。虽然代码放在 modular_tianguan 命名空间并带 tianguan_ 前缀，但功能本身不绑定 UAR/Heliostatic/天关世界观，属于 TianGuan 自研的 balance/QoL 模块。",
+      "keep_flag_reason": "TianGuan 自研的体型下限 balance 模块，与 lore 无关，可暂时保留后续再决定。",
+      "suggested_action": "保留全部改动；在 modular_tianguan/modules/crew_species/body_size.dm 与 tgstation.dme 的 BODY_SIZE_MIN_OVERRIDE 处打 KEEP_FLAG 标记，后续可考虑去 tianguan_ 前缀或迁入通用模块。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/crew_species/body_size.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "体型下限钳制与 deserialize 覆盖，纯 balance 逻辑，无 lore 依赖。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 BODY_SIZE_MIN_OVERRIDE 0.7 与 include，属编译期数值配置。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/carbon/human/species_types/slimepeople.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "把默认体型改为 clamp 到 BODY_SIZE_MIN/MAX，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/carbon/human/species_types/bodymorpher_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变形预设读写时调用 tianguan_chosen_body_size，属同一 balance 模块。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "「显微级」特质描述由 40% 改为 30%，与下限调整一致。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文翻译同步，非 lore 文本。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 条目，描述该 balance 改动。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:28:49.128338+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "f5e92a447071a15c4fd9c079f953c62bd8892aff": {
+      "sha": "f5e92a447071a15c4fd9c079f953c62bd8892aff",
+      "short_sha": "f5e92a4470",
+      "author": "mohu19",
+      "committer_date": "2026-11-21T14:16:58+08:00",
+      "audit_date": "2026-11-21",
+      "subject": "CentCom_splurt: replace with the updated map file",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "仅替换 _maps/map_files/generic/CentCom_splurt.dmm，diff 为 92446 行且 patch 被省略（binary/asset/map patch omitted），无法从本次提交判断新地图是否包含 TianGuan 专属 lore 区域、赞助内容或品牌文本。CentCom_splurt 本身是上游/SPLURT 通用地图，但内容不可见。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工检查新 CentCom_splurt.dmm 是否含 TianGuan lore/赞助/品牌对象；若为纯上游地图更新则保留，否则拆分或回退。",
+      "files": [
+        {
+          "path": "_maps/map_files/generic/CentCom_splurt.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图 patch 被省略，无法确认是否含 TianGuan 专属内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:28:49.128358+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "f36ccb873c6ba8bd09d0b486d6c1a6da26f23bb9": {
+      "sha": "f36ccb873c6ba8bd09d0b486d6c1a6da26f23bb9",
+      "short_sha": "f36ccb873c",
+      "author": "mohu19",
+      "committer_date": "2026-11-21T15:49:08+08:00",
+      "audit_date": "2026-11-21",
+      "subject": "CentCom_splurt: 导出 TGM 并修正门禁与卷帘门遗留问题",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "提交同时包含 CentCom_splurt.dmm 的 TGM 重导出与门禁/卷帘门修正（地图 patch 被省略，无法核实内容），以及 html/changelogs/localization/archive/2026-11.yml 的中文 changelog。changelog 文本本身是通用地图/门禁说明，不涉及 TianGuan lore，但地图改动是否引入 lore 内容无法从 diff 判断。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工核对 CentCom_splurt.dmm 的 TGM 重导出与门禁改动是否纯通用；changelog 条目可保留。若地图含 TianGuan 专属内容则拆分处理。",
+      "files": [
+        {
+          "path": "_maps/map_files/generic/CentCom_splurt.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图 patch 被省略，需人工确认 TGM 重导出与门禁修正是否含 lore 内容。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog，描述通用门禁/卷帘门地图修正，无 lore 文本。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:28:49.128362+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "beceffe1aeb0df10776e0bff58554b2ccb3ff86e": {
+      "sha": "beceffe1aeb0df10776e0bff58554b2ccb3ff86e",
+      "short_sha": "beceffe1ae",
+      "author": "mohu19",
+      "committer_date": "2026-11-21T18:06:03+08:00",
+      "audit_date": "2026-11-21",
+      "subject": "「汉化版更新」按复核意见修正门禁说明",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "仅修改 html/changelogs/localization/archive/2026-11.yml，按复核意见修正门禁说明措辞（安保主管办公室、医疗门权限范围、删除 bugfix 条目）。属于中文 changelog 文案修正，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该 changelog 修改。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "纯中文 changelog 文案修正，无 lore 依赖。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:28:49.128366+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "01cbdcaaee74d09459b87089b92c78481ea4f0b8": {
+      "sha": "01cbdcaaee74d09459b87089b92c78481ea4f0b8",
+      "short_sha": "01cbdcaaee",
+      "author": "sernseek",
+      "committer_date": "2026-11-21T18:21:59+08:00",
+      "audit_date": "2026-11-21",
+      "subject": "fix(tianguan): remove adult mob sprites, artwork and Quick Step",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交标题为 fix(tianguan)，但实际内容是移除成人主题内容（异形海报、蜡笔涂鸦、生殖器/lewd 精灵、deathclaw/werewolf 生物、Quick Step 特质）并同步地图与 i18n。这些内容大多来自 splurt/skyrat/zubbers/zzplurt 模块，并非 TianGuan lore，也不是赞助/品牌内容；是否属于 Idle Station 想保留的通用内容需要人工判断。同时 diff 被截断（diff_truncated=true），且包含 128 个二进制/资源文件，无法确认全部变更范围。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工审查：确认 Idle Station 是否要移除这些成人/lewd 资源与 deathclaw/werewolf/Quick Step 内容；若决定移除，则保留本提交的代码删除（contraband.dm、crayons.dm、quick_step.dm、funclaw.dm、werewolves.dm、pet_capsule.dm、tgstation.dme、traits/declarations.dm）及对应地图/i18n 同步；若决定保留，则整体回退。注意 strings/i18n 与地图文件需与代码删除保持一致。",
+      "files": [
+        {
+          "path": "code/game/objects/effects/posters/contraband.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 lusty_xenomorph 与 busty_backdoor_xeno_babes_6 海报定义，属成人内容而非 TianGuan lore"
+        },
+        {
+          "path": "code/game/objects/items/crayons.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 bdragon/booty/boobs 蜡笔涂鸦选项"
+        },
+        {
+          "path": "code/__DEFINES/~~~splurt_defines/traits/declarations.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 TRAIT_SPEEDY_STEP 定义"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/quirks/positive_quirks/quick_step.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 Quick Step 特质与移速修正"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/funclaw.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 deathclaw 生物定义"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/werewolves.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 werewolf 生物定义，patch 被截断"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/modular_items/misc/pet_capsule.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "移除 pet capsule 中 deathclaw 相关图标项"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "移除 quick_step/funclaw/werewolves 的 include"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 quick_step 等 i18n scope，patch 被截断"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 deathclaw/werewolf/海报类型映射，patch 被截断"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "中文 changelog 记录本次移除，需与最终决定一致"
+        },
+        {
+          "path": "_maps/map_files/CardinalStation/CardinalStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图移除死亡爪等实体，二进制/地图 patch 被省略"
+        },
+        {
+          "path": "modular_skyrat/master_files/icons/mob/sprite_accessory/genitals/penis_onmob.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除成人精灵资源"
+        },
+        {
+          "path": "modular_zzplurt/icons/mob/claws/funclaws.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 deathclaw 精灵资源"
+        },
+        {
+          "path": "modular_zzplurt/icons/mob/weres/werewolf.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除 werewolf 精灵资源"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "50/139 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:28:55.404334+00:00",
+      "batch": 2,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -2923,6 +3184,23 @@
         "prompt_tokens": 48547,
         "completion_tokens": 5655,
         "total_tokens": 54202
+      }
+    },
+    "2026-11-21": {
+      "total": 5,
+      "decisions": {
+        "KEEP": 1,
+        "REMOVE": 0,
+        "KEEP_FLAG": 1,
+        "REVIEW": 3
+      },
+      "report": "docs/upstream-audit/reports/2026-11-21.md",
+      "audited_at": "2026-12-26T14:28:55.404882+00:00",
+      "batches": 2,
+      "usage": {
+        "prompt_tokens": 25905,
+        "completion_tokens": 2292,
+        "total_tokens": 28197
       }
     }
   }
