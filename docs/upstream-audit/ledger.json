@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-21",
+  "last_audited_date": "2026-11-22",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -3098,6 +3098,588 @@
       "audited_at": "2026-12-26T14:28:55.404334+00:00",
       "batch": 2,
       "diff_truncated": true
+    },
+    "a444fa5cfcfe32abadc3d61da2da30763a811217": {
+      "sha": "a444fa5cfcfe32abadc3d61da2da30763a811217",
+      "short_sha": "a444fa5cfc",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T18:41:15+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(polls): keep lobby polls button persistent and add ESC menu entry",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用投票 UI 修复：将投票处理从 new_player 移到 client，使大厅按钮持久化并在 ESC 菜单增加投票入口，属于通用 QoL/bugfix，不绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；changelog 条目可保留。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 viewpoll/votepollref 处理，通用投票功能。"
+        },
+        {
+          "path": "code/modules/escape_menu/escape_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ESC 菜单新增 polls 动作。"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/poll.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "投票 proc 迁移到 client，通用修复。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "大厅投票按钮持久化。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_html.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "POLLS 中文翻译。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/fonts/escape_menu_zh.woff2",
+          "lore_related": false,
+          "action": "keep",
+          "note": "字体资源，配合中文标签。"
+        },
+        {
+          "path": "strings/i18n/escape_menu_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 Polls 翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui-escape-menu/pages/HomePage.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ESC 菜单投票按钮。"
+        },
+        {
+          "path": "tgui/packages/tgui-escape-menu/styles/main.scss",
+          "lore_related": false,
+          "action": "keep",
+          "note": "布局微调。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:00.697955+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "280b4c581ff4dda3a6d1a185accb44489e6e851e": {
+      "sha": "280b4c581ff4dda3a6d1a185accb44489e6e851e",
+      "short_sha": "280b4c581f",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T18:43:55+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "ui(zh): rename poll entry to 治理中心认证 in lobby and ESC menu",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "将投票入口改名为「治理中心认证」，该名称疑似 TianGuan 世界观/治理中心 lore 绑定；但改动本身只是 UI 文案与翻译，需人工确认「治理中心」是否属于 TianGuan 特有设定。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工确认「治理中心认证」是否为 TianGuan lore 术语；若是则移除该改名并恢复「投票」，否则保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_html.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "POLLS 文案改为「治理中心认证」，疑似 lore 术语。"
+        },
+        {
+          "path": "strings/i18n/escape_menu_labels.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "Polls 翻译改为「治理中心认证」。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/fonts/escape_menu_zh.woff2",
+          "lore_related": false,
+          "action": "review",
+          "note": "字体资源，随文案变更。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 提及治理中心验证码。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:00.697976+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "8f2881db509cb7e92dc9342188747deb9eb0d745": {
+      "sha": "8f2881db509cb7e92dc9342188747deb9eb0d745",
+      "short_sha": "8f2881db50",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T20:37:06+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(vote): restore the command used by vote announcements",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复投票公告链接使用的 verb 名称，恢复为 Vote 以匹配公告命令，属于通用 bugfix；测试同步更新。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/vote.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "恢复 vote verb 名称为 Vote。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_html_tag_keys.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试改为校验已注册 verb 名称。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:00.697981+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "3d6c72ffb064ebd882c55778e3b4178945582545": {
+      "sha": "3d6c72ffb064ebd882c55778e3b4178945582545",
+      "short_sha": "3d6c72ffb0",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T20:37:22+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(vote): restore the command used by vote announcements",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "与 8f2881db50 相同的通用投票命令修复 cherry-pick，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/vote.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "恢复 vote verb 名称为 Vote。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_html_tag_keys.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试同步更新。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:00.697984+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "21600ab6aeb8070562b8e1587a68a0989ebb9739": {
+      "sha": "21600ab6aeb8070562b8e1587a68a0989ebb9739",
+      "short_sha": "21600ab6ae",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T21:15:07+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(blackbox): restore crew death logging",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复 blackbox 死亡记录 SQL 列数与参数不匹配的问题，属于通用 bugfix。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/blackbox.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 death 表 INSERT 列/值数量。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:00.697987+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "fa0a7d73dcdf6f5fe6e03da531943074c908513d": {
+      "sha": "fa0a7d73dcdf6f5fe6e03da531943074c908513d",
+      "short_sha": "fa0a7d73dc",
+      "author": "sernseek",
+      "committer_date": "2026-11-22T21:15:26+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(blackbox): restore crew death logging",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复 blackbox 死亡记录 SQL 参数名（:clone 改为 :stamina），属于通用 bug fix；changelog 条目仅为该修复的中文说明，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/blackbox.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SQL 参数名修正，通用 bug fix。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应修复的中文 changelog 条目。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:10.513419+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "313bf000d637499a9143ff6702e6b354c266e02c": {
+      "sha": "313bf000d637499a9143ff6702e6b354c266e02c",
+      "short_sha": "313bf000d6",
+      "author": "tianguanfeedback[bot]",
+      "committer_date": "2026-11-22T22:26:40+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "社区众包汉化校对更新 (#1)",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "主体是社区汉化校对（通用翻译，可保留），但其中把 TerraGov 相关译名统一为「近卫陆战队」、TerraGov 译为「太约」，并涉及「空虚果汁」等译名，可能绑定 TianGuan 世界观命名；同时 Changelog.tsx 新增 PR 链接渲染属于通用 UI 功能。diff 在 obj.json 与 glossary 处被截断，无法确认全部改动是否含 lore 文本。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 Changelog.tsx、BubberChangelog.test.tsx 的通用 PR 链接渲染与大部分通用译名修正；逐条核对「近卫陆战队」「太约」「空虚果汁」等译名是否属于 TianGuan lore 命名，若是则移除或改回上游译名；changelog 条目按最终保留内容调整。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "汉化更新条目，含 PR 链接；需按最终保留内容调整。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TerraGov marine 译名改为「近卫陆战队」，需确认是否 TianGuan 命名。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "含「近卫陆战队」「空虚果汁」等译名改动。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "diff 截断，含 MARSOC 挑战币等文本译名改动，需逐条核对。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TerraGov 陆战队译名改为「近卫陆战队」。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "La Coom Bomb 译名调整，通用翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TGMC 徽章改为「近卫陆战队徽记」，需确认命名归属。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用翻译调整。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用测试更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog PR 链接渲染功能。"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "diff 截断，含 TerraGov/近卫陆战队等术语表改动，需核对。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:10.513436+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "eaa10a126fef2bf0cf20bfc8880edea7979cf8db": {
+      "sha": "eaa10a126fef2bf0cf20bfc8880edea7979cf8db",
+      "short_sha": "eaa10a126f",
+      "author": "tianguanfeedback[bot]",
+      "committer_date": "2026-11-22T22:28:16+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "社区众包汉化校对更新 (#1)",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "为 313bf000d6 的 cherry-pick，内容相同：主体为社区汉化校对，但包含「近卫陆战队」「太约」「空虚果汁」等可能绑定 TianGuan 世界观的译名，且 obj.json 与 glossary 的 diff 被截断，无法完整确认。",
+      "keep_flag_reason": "",
+      "suggested_action": "与 313bf000d6 一并人工拆分：保留 Changelog.tsx、BubberChangelog.test.tsx 及通用译名修正；核对并移除或改回 lore 相关译名；changelog 条目按最终保留内容调整。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "汉化更新条目，含 PR 链接。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TerraGov marine 译名改为「近卫陆战队」。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "含「近卫陆战队」「空虚果汁」等译名改动。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "diff 截断，含 MARSOC 挑战币等文本译名改动。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TerraGov 陆战队译名改为「近卫陆战队」。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用翻译调整。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TGMC 徽章改为「近卫陆战队徽记」。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用翻译调整。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用测试更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 changelog PR 链接渲染功能。"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "diff 截断，含 TerraGov/近卫陆战队等术语表改动。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:10.513449+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "dcfa84c20587e18169976d0dc9fd93ba89d86f38": {
+      "sha": "dcfa84c20587e18169976d0dc9fd93ba89d86f38",
+      "short_sha": "dcfa84c205",
+      "author": "sernseek",
+      "committer_date": "2026-11-23T00:04:48+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(input): restore HUD right-click after releasing Shift",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "修复输入法友好按键模块下松开 Shift 后 HUD 右键菜单失效的问题，属于 TianGuan 自研的 QoL/输入工具修复，不涉及 lore、赞助或 dmrun。",
+      "keep_flag_reason": "TianGuan 自研的输入法友好按键模块（modular_zh/modules/ime_keyboard）的通用输入修复，与世界观无关。",
+      "suggested_action": "保留全部改动；该模块作为 TianGuan 自研 QoL 工具继续打 KEEP_FLAG 标记。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调整 set_right_click_menu_mode 对 Shift/ShiftUp 宏的启用逻辑，通用输入修复。"
+        },
+        {
+          "path": "code/modules/keybindings/setup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "跳过皮肤自有的 Shift/ShiftUp 宏，避免被清除。"
+        },
+        {
+          "path": "interface/skin.dmf",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Shift/ShiftUp 宏改为发送 KeyDown/KeyUp 并本地切换右键模式。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/code/ime_keyboard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "输入法捕获模块的 Shift 处理与右键模式恢复。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/html/ime_capture.html",
+          "lore_related": false,
+          "action": "keep",
+          "note": "捕获页本地切换右键模式并转发 Shift 事件。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块文档更新，无 lore 内容。"
+        },
+        {
+          "path": "tools/zh/ime-capture.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应测试更新。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目，描述通用输入修复，非 lore。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:15.981818+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "2f7bad2d63227592124b7f891151e8af3d9d9bb0": {
+      "sha": "2f7bad2d63227592124b7f891151e8af3d9d9bb0",
+      "short_sha": "2f7bad2d63",
+      "author": "sernseek",
+      "committer_date": "2026-11-23T00:04:54+08:00",
+      "audit_date": "2026-11-22",
+      "subject": "fix(input): restore HUD right-click after releasing Shift",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "与 dcfa84c205 相同的 cherry-pick，修复输入法友好按键模块下松开 Shift 后 HUD 右键菜单失效，属于 TianGuan 自研 QoL 输入工具修复，不涉及 lore、赞助或 dmrun。",
+      "keep_flag_reason": "TianGuan 自研的输入法友好按键模块的通用输入修复，与世界观无关。",
+      "suggested_action": "保留全部改动；与 dcfa84c205 重复，可只保留其一，但内容本身应保留并打 KEEP_FLAG 标记。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调整 set_right_click_menu_mode 对 Shift/ShiftUp 宏的启用逻辑。"
+        },
+        {
+          "path": "code/modules/keybindings/setup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "跳过皮肤自有的 Shift/ShiftUp 宏。"
+        },
+        {
+          "path": "interface/skin.dmf",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Shift/ShiftUp 宏改为发送 KeyDown/KeyUp 并本地切换右键模式。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/code/ime_keyboard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "输入法捕获模块的 Shift 处理与右键模式恢复。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/html/ime_capture.html",
+          "lore_related": false,
+          "action": "keep",
+          "note": "捕获页本地切换右键模式并转发 Shift 事件。"
+        },
+        {
+          "path": "modular_zh/modules/ime_keyboard/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块文档更新，无 lore 内容。"
+        },
+        {
+          "path": "tools/zh/ime-capture.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应测试更新。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目，描述通用输入修复，非 lore。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:30:15.981837+00:00",
+      "batch": 3,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -3201,6 +3783,23 @@
         "prompt_tokens": 25905,
         "completion_tokens": 2292,
         "total_tokens": 28197
+      }
+    },
+    "2026-11-22": {
+      "total": 10,
+      "decisions": {
+        "KEEP": 5,
+        "REMOVE": 0,
+        "KEEP_FLAG": 2,
+        "REVIEW": 3
+      },
+      "report": "docs/upstream-audit/reports/2026-11-22.md",
+      "audited_at": "2026-12-26T14:30:15.982359+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 34257,
+        "completion_tokens": 3879,
+        "total_tokens": 38136
       }
     }
   }
