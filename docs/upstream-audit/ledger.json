@@ -182,13 +182,9 @@
         "REVIEW": 0
       },
       "report": "docs/upstream-audit/reports/2026-11-16.md",
-      "audited_at": "2026-12-26T13:41:19.378548+00:00",
-      "batches": 1,
-      "usage": {
-        "prompt_tokens": 13831,
-        "completion_tokens": 1016,
-        "total_tokens": 14847
-      }
+      "audited_at": "2026-12-26T13:42:52.267258+00:00",
+      "batches": 0,
+      "usage": {}
     }
   }
 }
