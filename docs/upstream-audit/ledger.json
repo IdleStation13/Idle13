@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-22",
+  "last_audited_date": "2026-11-24",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -3680,6 +3680,726 @@
       "audited_at": "2026-12-26T14:30:15.981837+00:00",
       "batch": 3,
       "diff_truncated": true
+    },
+    "fa9285c0f6f36e8d534b5da680f7b443ab596f91": {
+      "sha": "fa9285c0f6f36e8d534b5da680f7b443ab596f91",
+      "short_sha": "fa9285c0f6",
+      "author": "mohu19",
+      "committer_date": "2026-11-24T15:38:50+08:00",
+      "audit_date": "2026-11-24",
+      "subject": "keybind_prefs_repair：修复 null 键位条目导致「设置 → 按键绑定」整页崩溃 (#3)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复键位偏好中 null 条目导致 TGUI 按键绑定页崩溃的通用 bug，属于上游同类修复（tgstation PR #97937）的本地实现，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留：keybindings.dm 的清洗逻辑、preferences_savefile.dm 的读档兜底、单测与汉化日志条目。",
+      "files": [
+        {
+          "path": "code/modules/client/preferences/middleware/keybindings.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用键位偏好清洗与 LAZYCOPY 修复"
+        },
+        {
+          "path": "code/modules/client/preferences_savefile.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "check_keybindings 读档后清洗脏数据"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新单测"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/keybind_prefs_repair.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bug 回归测试，~zh 目录仅为命名空间"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bugfix 汉化日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:31:14.484706+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "5dc11166f5898434f45eb8c8db6f740de2c6626f": {
+      "sha": "5dc11166f5898434f45eb8c8db6f740de2c6626f",
+      "short_sha": "5dc11166f5",
+      "author": "mohu19",
+      "committer_date": "2026-11-24T15:39:03+08:00",
+      "audit_date": "2026-11-24",
+      "subject": "keybind_prefs_repair：修复 null 键位条目导致「设置 → 按键绑定」整页崩溃 (#3)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "与 fa9285c0f6 内容相同的键位偏好 null 条目修复，属通用 bug fix，不绑定 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留；若与 fa9285c0f6 重复，可在合并时去重，但内容本身应保留。",
+      "files": [
+        {
+          "path": "code/modules/client/preferences/middleware/keybindings.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用键位偏好清洗与 LAZYCOPY 修复"
+        },
+        {
+          "path": "code/modules/client/preferences_savefile.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "check_keybindings 读档后清洗脏数据"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新单测"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/keybind_prefs_repair.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bug 回归测试"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bugfix 汉化日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:31:14.484726+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "60eaa369c58039329838bfbf2c0cda43b1879501": {
+      "sha": "60eaa369c58039329838bfbf2c0cda43b1879501",
+      "short_sha": "60eaa369c5",
+      "author": "sernseek",
+      "committer_date": "2026-11-24T19:15:15+08:00",
+      "audit_date": "2026-11-24",
+      "subject": "fix(i18n): resolve systemic localization misses and add scoped job titles",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "reason": "提交主题与可见 diff 均为通用 i18n/本地化修复：职业名作用域翻译、OOC/LOOC 防误译、模板匹配、材料/气闸/结晶机等界面文案翻译，以及回归测试和 changelog；未见 UAR、Heliostatic、TianGuan 世界观或赞助内容。部分文件因 diff 截断无法逐行核对，但整体属于通用翻译与 QoL 修复。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。若后续发现 strings/i18n/job_titles.json 或 _map_names.json 中含 TianGuan 独有 lore 条目，再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/datums/chatmessage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "保护 LOOC 文本不被误译，通用 i18n 修复。"
+        },
+        {
+          "path": "code/datums/materials/material_container/material_container.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "材料显示名走 scoped:materials 翻译。"
+        },
+        {
+          "path": "code/datums/mood.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "情绪/口渴/醉酒提示改为 LANG 模板。"
+        },
+        {
+          "path": "code/datums/wires/airlock.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "气闸无限制通行提示本地化。"
+        },
+        {
+          "path": "code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ID 卡职业名使用 lang_localize_job_title。"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "血型兼容列表本地化。"
+        },
+        {
+          "path": "code/game/turfs/open/_open.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "滑倒提示本地化。"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "结晶机需求文本本地化。"
+        },
+        {
+          "path": "code/modules/cargo/exports.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "货运出口结算消息本地化。"
+        },
+        {
+          "path": "code/modules/client/verbs/ooc.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "OOC 消息跳过 i18n fallback，防止玩家发言被误译。"
+        },
+        {
+          "path": "code/modules/lootpanel/ui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战利品面板显示名本地化。"
+        },
+        {
+          "path": "code/modules/mining/machine_redemption.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "矿石材料名本地化。"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "职业不可用提示使用职业名翻译。"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/examine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "检视中的职业名本地化。"
+        },
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手术检视文本本地化。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回归测试，通用测试工具。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog，无 lore 内容。"
+        },
+        {
+          "path": "modular_skyrat/modules/cryosleep/code/cryopod.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "冷冻舱公告职业名本地化。"
+        },
+        {
+          "path": "modular_skyrat/modules/verbs/code/looc.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "LOOC 消息跳过 i18n fallback。"
+        },
+        {
+          "path": "modular_zh/master_files/code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "伪造 ID 职业名本地化。"
+        },
+        {
+          "path": "modular_zh/master_files/code/modules/modular_computers/computers/item/computer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "PDA 职业名本地化。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 i18n 回退与模板匹配修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏翻日志过滤，通用 i18n 工具。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时辅助，通用。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/template_match.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模板匹配修复，通用。"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/ticker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "回合结束提示本地化。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/examine_tgui/examine_tgui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "检视 TGUI 文本本地化。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/silicon/robot/robot.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机器人相关文本本地化。"
+        },
+        {
+          "path": "strings/i18n/blood_decal_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "血迹贴花名称翻译。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 job_titles 作用域配置。"
+        },
+        {
+          "path": "strings/i18n/en/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传真网络名称翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_templates.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用模板翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 文案翻译。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手册文案翻译。"
+        },
+        {
+          "path": "strings/i18n/job_titles.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "职业名翻译表；需确认无 TianGuan 独有职业 lore 条目。"
+        },
+        {
+          "path": "strings/i18n/policy.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 策略配置。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传真网络中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图区域名中文翻译；需确认无 TianGuan 独有地图 lore。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_state_words.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "状态词中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_templates.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用模板中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "datum 文案中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手册中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/policy.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI i18n 策略配置。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译。"
+        },
+        {
+          "path": "tools/i18n/src/extract.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 提取器补充字段。"
+        },
+        {
+          "path": "tools/i18n/src/labels.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 标签提取工具。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:31:24.038766+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "ab0bf041d456d5c5c9ebd115cec241b47b4b7de3": {
+      "sha": "ab0bf041d456d5c5c9ebd115cec241b47b4b7de3",
+      "short_sha": "ab0bf041d4",
+      "author": "sernseek",
+      "committer_date": "2026-11-24T19:16:27+08:00",
+      "audit_date": "2026-11-24",
+      "subject": "fix(i18n): resolve systemic localization misses and add scoped job titles",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "提交主题为 i18n 本地化修复与职业名作用域翻译，改动集中在通用聊天、ID 卡、PDA、检视、手术、气闸、结晶机、货运等界面文本，以及 i18n 运行时、模板匹配、提取器和回归测试；未见 UAR/Heliostatic/天关世界观、赞助或 dmrun/13.5 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。若后续发现 strings/i18n/job_titles.json 或 _map_names.json 中含 TianGuan 专属 lore 条目，再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/datums/chatmessage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "保护 LOOC 文本不被误翻译，通用 i18n 修复。"
+        },
+        {
+          "path": "code/datums/materials/material_container/material_container.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "材料显示名走 scoped:materials，通用本地化。"
+        },
+        {
+          "path": "code/datums/mood.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "情绪/口渴/醉酒提示改为 LANG 模板，通用翻译。"
+        },
+        {
+          "path": "code/datums/wires/airlock.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "气闸无限制通行提示本地化。"
+        },
+        {
+          "path": "code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ID 卡职业名使用 lang_localize_job_title。"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "血型兼容列表本地化。"
+        },
+        {
+          "path": "code/game/turfs/open/_open.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "滑倒提示本地化。"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "结晶机需求文本本地化。"
+        },
+        {
+          "path": "code/modules/cargo/exports.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "货运出口结算消息本地化。"
+        },
+        {
+          "path": "code/modules/client/verbs/ooc.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "OOC 消息保护与 skip_i18n_fallback，通用聊天修复。"
+        },
+        {
+          "path": "code/modules/lootpanel/ui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战利品面板显示名本地化。"
+        },
+        {
+          "path": "code/modules/mining/machine_redemption.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "矿石兑换材料名本地化。"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "职业不可用提示使用作用域职业名翻译。"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/examine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "检视中的职业名本地化。"
+        },
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手术检视文本本地化。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回归测试，通用测试工具。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志，非 lore 内容。"
+        },
+        {
+          "path": "modular_skyrat/modules/cryosleep/code/cryopod.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "低温舱公告职业名本地化。"
+        },
+        {
+          "path": "modular_skyrat/modules/verbs/code/looc.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "LOOC 消息保护与本地化，通用聊天修复。"
+        },
+        {
+          "path": "modular_zh/master_files/code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "伪造 ID 职业名本地化。"
+        },
+        {
+          "path": "modular_zh/master_files/code/modules/modular_computers/computers/item/computer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "PDA 职业名本地化。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回退与模板匹配逻辑修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏翻日志过滤，通用 i18n 工具。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时支持，通用工具。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/template_match.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模板匹配修复，通用 i18n 工具。"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/ticker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "回合结束提示本地化。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/examine_tgui/examine_tgui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "检视 TGUI 文本本地化。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/silicon/robot/robot.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机器人相关文本本地化。"
+        },
+        {
+          "path": "strings/i18n/blood_decal_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "血迹贴花名称翻译。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 job_titles 作用域配置。"
+        },
+        {
+          "path": "strings/i18n/en/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传真网络名称翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_templates.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模板翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 杂项翻译。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手册文本翻译。"
+        },
+        {
+          "path": "strings/i18n/job_titles.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "职业名翻译表；需确认无 TianGuan 专属职业 lore 条目。"
+        },
+        {
+          "path": "strings/i18n/policy.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 策略配置。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传真网络中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图区域名翻译；需确认无 TianGuan 专属地图 lore。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_state_words.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "状态词翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_templates.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模板中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 杂项中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "datum 文本翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手册中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/policy.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI i18n 策略。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译。"
+        },
+        {
+          "path": "tools/i18n/src/extract.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "提取器 SINK_VARS 更新。"
+        },
+        {
+          "path": "tools/i18n/src/labels.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "提取器标签支持。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:31:34.019482+00:00",
+      "batch": 3,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -3800,6 +4520,23 @@
         "prompt_tokens": 34257,
         "completion_tokens": 3879,
         "total_tokens": 38136
+      }
+    },
+    "2026-11-24": {
+      "total": 4,
+      "decisions": {
+        "KEEP": 4,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-24.md",
+      "audited_at": "2026-12-26T14:31:34.020070+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 34317,
+        "completion_tokens": 4727,
+        "total_tokens": 39044
       }
     }
   }
