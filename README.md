@@ -114,7 +114,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 - [x] Remove `modular_dmrun/` and the dmrun includes from `tgstation.dme`.
 - [x] Keep a stock BYOND 516.1693 build working.
 - [ ] Remove TianGuan sponsor-only loadout restrictions (eligible items become public), remove TianGuan-exclusive plushies, the Lanhongqiu pet, and event prizes, and remove TianGuan Star display.
-- [ ] Remove TianGuan logo, title-page wiki/Afdian links, and guide-browser links.
+- [x] Remove TianGuan logo, title-page wiki/Afdian links, and guide-browser links.
 - [ ] Selectively retain and review TianGuan13-derived gameplay changes and fixes under the retention policy in [AGENTS.md](AGENTS.md).
 - [x] Compile, boot, and smoke-test the resulting server.
 
