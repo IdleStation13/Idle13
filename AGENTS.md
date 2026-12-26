@@ -148,6 +148,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 /AGENTS.md
 /.github/workflows
 /docs/upstream-audit
+/html/changelogs/localization/**
 ```
 
 这意味着：
@@ -212,7 +213,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - PR #3：每日 UTC 00:00 schedule，日期口径改为 UTC。
   - 之前的 `c2c87e61`（删除 `modular_dmrun/`）和 `02ab514b`（README 勾选）仍在历史中。
   - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`tools/upstream-audit/`、`docs/upstream-audit/`。
-  - 本地当前在 `main`；任务 11 文档（`AGENTS.md`、`README.md`、`README.zh-Hans.md`、`NOTICE.md`、`CREDITS.md`）已提交；两份 AGENTS 内容一致，README 中英文同步。
+  - 本地当前在 `release/v1` 集成分支（从 `main` 的 23f300b0 拉出）；任务 11 文档已提交；任务 8 改动进行中、未提交；两份 AGENTS 内容一致，README 中英文同步。
 - 上游审计：
   - 历史回填已完成：2026-11-16 到 2026-12-25 共 31 个有提交的日期，277 个候选提交，31 个审计 Issue。
   - 回填分类汇总：KEEP 128 / REMOVE 47 / KEEP_FLAG 44 / REVIEW 58。
@@ -275,7 +276,7 @@ Todudi 目前有两个项目：
 |---|---|---|---|
 | 6 | v1 | 移除 dmrun 运行时模块与 include | 已完成（仅 runtime；彻底清理见 #43） |
 | 7 | v1 | stock BYOND 编译/启动验证 | 已完成，run 51830026944 |
-| 8 | v1 | 移除赞助者模块与蓝红球宠物 | 未完成，v1 blocker |
+| 8 | v1 | 取消赞助者配装限制、移除天关专属玩偶/蓝红球/活动奖品 | 进行中（release/v1，未提交）；通用配装物品保留并对所有人开放 |
 | 9 | v1 | 去除标题页/logo/天关 wiki/Afdian/guide_browser | 未完成，v1 blocker |
 | 10 | v1 | 清理服务器名单与外部配置 | 未完成，v1 blocker |
 | 11 | v1 | 添加 AGPL NOTICE/CREDITS 并重写 README/AGENTS | 已完成（NOTICE/CREDITS 已创建；README/AGENTS 已更新并提交） |
@@ -316,7 +317,8 @@ Todudi 目前有两个项目：
 - 读目标文件再编辑；遵循“先读后改”。
 - 确认任务/范围，不要顺手扩大到无关品牌、翻译或玩法。
 - 先确认任务属于 v1（project 1）还是中后期（project 2）：v1 只放首版必须做的事，中后期任务不要塞回 v1。
-- 大改动使用分支，不直接污染 `main`。
+- v1 首版任务统一在 `release/v1` 集成分支完成，按任务提交；验证后再合并回 `main`。不要为每个小任务单独开分支。
+- 其他大改动才使用独立分支，不直接污染 `main`。
 - 工作区根 AGENTS 和仓库 AGENTS 修改后保持完全一致。
 - 不要把 `modular_tianguan/` 整个目录当作“全是垃圾”删除。里面同时有玩法修复、QoL、管理工具、兼容补丁和天关 lore；必须按任务 28 审计分类。
 - 不要删除 `strings/i18n`、`modular_zh`、`tools/i18n` 等本地化系统，除非任务明确要求。
@@ -343,6 +345,7 @@ Todudi 目前有两个项目：
 - 当前不把 Idle Station 标记为 18+ 产品；历史来源仍需准确说明。
 - **完全切割**：Idle Station 将拥有自己的 lore 与规则；TianGuan13 的 lore 最终必须完全移除。移除 TianGuan 品牌时保留事实性谱系/署名，但事实性署名不等于保留 TianGuan13 lore、设定或身份。
 - 当前首版优先去除 TianGuan 特征（品牌、赞助、标题页/外链、服务器名单、TianGuan Star 显示/名单）；lore 首版可暂留，任务 28 延后，但最终必须完成，暂缓不等于放弃。
+- 赞助者/捐赠者相关：保留原本仅赞助者/捐赠者可用的通用配装物品，移除 `donator_only`/`donator_tier`/`ckeywhitelist` 限制使其对所有玩家开放；蓝红球相关赞助者专属、天关专属玩偶与活动奖品类天关特殊内容直接移除。
 - 翻译统一（任务 29）先做术语表与审计，不要机械批量替换导致同形异义误伤。
 
 #### TianGuan 内容的选择性保留标准
@@ -486,7 +489,7 @@ Todudi 目前有两个项目：
 - 不使用：**dmrun、13.5、CT124、自动镜像同步、PAT**。
 - 保留：**完整历史、上游署名、SPLURT workflow、旧 Release 归档、经审核选择性保留的玩法/修复/本地化**。
 - 不直接合并：**SPLURT / SPLURT-zh**。
-- 当前首版优先清理：**赞助者物品、蓝红球宠物、标题页/logo/wiki/Afdian/guide_browser、服务器名单、TianGuan Star 显示/名单**。
+- 当前首版优先清理：**赞助者限定配装门槛（保留物品并对所有人开放）、天关专属玩偶、蓝红球专属、活动奖品、标题页/logo/wiki/Afdian/guide_browser、服务器名单、TianGuan Star 显示/名单**。
 - 内容策略：**TianGuan 内容选择性保留（标准见第 6 节），不整体继承**。
 - 完全切割：**Idle Station 将拥有自己的 lore 与规则；TianGuan13 lore 最终必须完全移除。首版暂留 lore、任务 28 延后且不阻塞首版，但暂缓不等于放弃；翻译统一（29）也未设为 blocker**。
 - 发布：**`[#27]`（v1 最终任务），等 `[#8]`/`[#9]`/`[#10]`/`[#15]` 完成，且用户明确要求**。

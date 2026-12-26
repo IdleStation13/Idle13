@@ -85,12 +85,12 @@ The following summarizes the v0.1 cleanup target and the longer-term full split.
 | Runtime | Stock BYOND 13. No dmrun, no 13.5 runtime. |
 | Gameplay and localization | Selectively retain TianGuan13-derived gameplay changes, fixes, and Chinese localization that meet the retention criteria in [AGENTS.md](AGENTS.md). Do not carry over TianGuan13 content wholesale. |
 | Lore and rules | Idle Station will have its own lore and rules. TianGuan13's lore will be removed completely as part of the full split. |
-| Branding and identity | Use Idle Station branding. Remove TianGuan sponsor loadouts, the Lanhongqiu private pet, TianGuan Star display, title-page wiki/Afdian links, TianGuan logo, and guide-browser links. |
+| Branding and identity | Use Idle Station branding. Remove TianGuan sponsor-only loadout restrictions (eligible items become available to everyone), remove TianGuan-exclusive plushies, the Lanhongqiu private pet, and event prizes, and remove TianGuan Star display, title-page wiki/Afdian links, TianGuan logo, and guide-browser links. |
 | Content | Keep the current ERP-free gameplay boundary. Clean up residual upstream code/assets later. |
 | Upstream | Selective, reviewed backports. No direct SPLURT merge. |
 | License | AGPL-3.0 code; CC-BY-SA/CC-BY-NC-SA assets. No relicensing. |
 
-TianGuan13-derived content is retained selectively, not wholesale. The authoritative rules for what is kept, removed, or flagged for review are in [AGENTS.md](AGENTS.md): reviewed gameplay fixes, QoL, compatibility work, and Chinese localization are eligible to remain; TianGuan13 lore, identity, branding, sponsorship, donor perks, external links, server allowlists, and 13.5/dmrun integration are not. Removal of TianGuan13 lore and the creation of Idle Station's own lore and rules are still planned work.
+TianGuan13-derived content is retained selectively, not wholesale. The authoritative rules for what is kept, removed, or flagged for review are in [AGENTS.md](AGENTS.md): reviewed gameplay fixes, QoL, compatibility work, and Chinese localization are eligible to remain; TianGuan13 lore, identity, branding, sponsorship promotion, sponsor-only loadout restrictions, external links, server allowlists, and 13.5/dmrun integration are not. Removal of TianGuan13 lore and the creation of Idle Station's own lore and rules are still planned work.
 
 ## Content notice
 
@@ -113,7 +113,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 
 - [x] Remove `modular_dmrun/` and the dmrun includes from `tgstation.dme`.
 - [x] Keep a stock BYOND 516.1693 build working.
-- [ ] Remove TianGuan sponsor loadouts, the Lanhongqiu pet, and TianGuan Star display.
+- [ ] Remove TianGuan sponsor-only loadout restrictions (eligible items become public), remove TianGuan-exclusive plushies, the Lanhongqiu pet, and event prizes, and remove TianGuan Star display.
 - [ ] Remove TianGuan logo, title-page wiki/Afdian links, and guide-browser links.
 - [ ] Selectively retain and review TianGuan13-derived gameplay changes and fixes under the retention policy in [AGENTS.md](AGENTS.md).
 - [x] Compile, boot, and smoke-test the resulting server.
