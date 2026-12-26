@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-27",
+  "last_audited_date": "2026-11-28",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -7373,6 +7373,87 @@
       "audited_at": "2026-12-26T14:53:15.532219+00:00",
       "batch": 13,
       "diff_truncated": true
+    },
+    "651870e2fa0cf3589fb8ea8a1717bc437b490a09": {
+      "sha": "651870e2fa0cf3589fb8ea8a1717bc437b490a09",
+      "short_sha": "651870e2fa",
+      "author": "sernseek",
+      "committer_date": "2026-11-28T15:26:07+08:00",
+      "audit_date": "2026-11-28",
+      "subject": "Show TianGuan changelogs by source",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "该提交为 TianGuan 自研的更新日志来源选择器（按 /tg/、Bubber、SPLURT 归档分别展示月份），属于 QoL/UI 功能，不涉及 UAR、Heliostatic、世界社会主义共和国等 lore 内容；但其中包含 TianGuan 品牌文案与“天关专属”标签，需后续统一处理品牌文本。",
+      "keep_flag_reason": "TianGuan 自研的更新日志 UI/QoL 功能，与 lore 无关，但含 TianGuan 品牌文案。",
+      "suggested_action": "保留功能代码与测试；后续将用户可见的 TianGuan 品牌文案（如“TianGuan updates”“These archives ship with this TianGuan version.”）替换为 Idle Station 品牌或通用文本。",
+      "files": [
+        {
+          "path": "code/modules/unit_tests/~zh/localization_changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志来源归档的单元测试，通用测试逻辑。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志条目，描述来源选择器 QoL；含 TianGuan 品牌字样，后续可改。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 upstream_dates 数据，供来源选择器使用。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 UI 文案翻译键；含 TianGuan 品牌文本，后续可改。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译作用域映射，随 UI 文案新增。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译；含“天关专属”等品牌文案，后续可改。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文翻译，随 UI 新增。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "来源选择器 UI 实现，QoL 功能。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应 UI 测试。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "默认打开 TianGuan 更新并调整标签顺序，UI 行为。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:54:27.891616+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -7544,6 +7625,23 @@
         "prompt_tokens": 157797,
         "completion_tokens": 19885,
         "total_tokens": 177682
+      }
+    },
+    "2026-11-28": {
+      "total": 1,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 0,
+        "KEEP_FLAG": 1,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-28.md",
+      "audited_at": "2026-12-26T14:54:27.892033+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 9592,
+        "completion_tokens": 671,
+        "total_tokens": 10263
       }
     }
   }
