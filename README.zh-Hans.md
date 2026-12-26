@@ -4,7 +4,7 @@
 
 # Idle Station
 
-**一个由社区独立维护、延续 BYOND 13 线的分支。**
+**一个由社区独立维护、正在建立自身 lore 与规则的 BYOND 13 分支。**
 
 [English](README.md) | **简体中文**
 
@@ -16,25 +16,19 @@
 |---|---|
 | 项目名 | Idle Station（`Idle13`） |
 | 仓库 | [`IdleStation13/Idle13`](https://github.com/IdleStation13/Idle13) |
-| 基础 | 天关13（TianGuan13）的 BYOND 13 线 |
+| 基础 | 天关13（TianGuan13）的 BYOND 13 线（仅代码谱系） |
+| 设定 | Idle Station 自己的 lore 与规则；天关13 的 lore 将被完全移除 |
 | 运行时 | 原版 BYOND 13（目标版本：516.1693）；**不使用 dmrun** |
 | 内容 | **游戏内 ERP-free**；仍有上游代码/资源残留；严格 SFW 清理列入后续待办 |
 | 许可 | 代码 AGPL-3.0；资源 CC-BY-SA 3.0（部分为 CC-BY-NC-SA 3.0） |
-| 隶属 | 独立维护；不是天关官方项目 |
+| 隶属 | 独立维护；与天关13 完全切割；不是天关官方项目 |
 | 状态 | 预发布 / 清理阶段 |
 
 ## Idle Station 是什么？
 
-Idle Station 是一个由社区维护的 Space Station 13 **BYOND 13** 分支。它基于 **天关13（TianGuan13）** 的 13 代码库；天关13 是 SPLURT 的中文下游，并移除了显式 ERP 代码。
+Idle Station 是一个由社区独立维护的 Space Station 13 **BYOND 13** 分支。它从天关13（TianGuan13）的 13 代码库出发；天关13 是 SPLURT 的中文下游，并移除了显式 ERP 代码。成立背景是：天关13 已宣布关闭其 13 服务器，并将开发重心转向 **13.5 / dmrun**。Idle Station 希望在原版 BYOND 上保留一个 13 代码库。
 
-成立背景是：天关13 已宣布关闭其 13 服务器，并将开发重心转向 **13.5 / dmrun**。Idle Station 的目标是让 13 线继续运行在原版 BYOND 上。
-
-这是一个保存和维护性质的分支，不是新游戏。它希望：
-
-- 保留天关13 在 13 线上的玩法改动和修复；
-- 移除只服务于 13.5 的 dmrun 集成；
-- 移除天关专属身份、赞助和品牌元素；
-- 提供一个稳定、可自托管、仍可选择性同步上游修复的 13 代码库。
+Idle Station 与天关13 是**完全切割**的关系，而不是改名后的延续。这不仅仅是移除只服务于 13.5 的 dmrun 集成，以及天关专属身份、赞助和品牌元素：天关13 的 lore 将被完全移除，Idle Station 将拥有自己的 lore 与规则。对于来自天关13 的内容，本项目**选择性保留**，而不是整体继承——玩法改动、修复和中文界面只在与 Idle Station 自身的设计、内容边界和审核规则相符时才保留。权威的保留标准写在 [AGENTS.md](AGENTS.md)。目标是提供一个稳定、可自托管、仍可接受经审核上游修复的 13 代码库。
 
 Idle Station **不是**天关13 的官方继任项目。它由独立维护者维护，与天关团队没有隶属关系，也未获得其背书。
 
@@ -42,7 +36,7 @@ Idle Station **不是**天关13 的官方继任项目。它由独立维护者维
 
 13 线稳定、熟悉，仍有活跃玩家。13.5 / dmrun 正在积极开发中，目前不适合我们的上线需求。这不是对 13.5 的否定：想玩 13.5 的玩家请使用上游项目。本分支明确以原版 BYOND 13 为目标，不支持 dmrun。
 
-感谢天关团队在 13 线上的工作，也祝 13.5 顺利。
+感谢天关团队及其贡献者在 13 线上的工作，也祝 13.5 顺利。这份致谢针对代码及其作者，不代表 Idle Station 延续天关13 的 lore、设定或身份。
 
 ## 独立性说明
 
@@ -73,8 +67,8 @@ Idle Station 独立维护，与以下项目或其维护者**没有隶属、赞�
 | [/tg/station](https://github.com/tgstation/tgstation) | Space Station 13 的原始代码库，本谱系的根。 |
 | [Bubberstation](https://github.com/Bubberstation/Bubberstation) | TG 系代码库，SPLURT 的父代码库。 |
 | [SPLURT-Station/S.P.L.U.R.T-tg](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg) | Bubberstation 的 18+ 下游；天关13 的直接上游，也是许多后续分支代码、内容和系统的来源。 |
-| [TianguanStation/Tianguan13](https://github.com/TianguanStation/Tianguan13) | 天关13，SPLURT 的中文下游；移除显式 ERP，加入天关模块。本仓库的直接基础。 |
-| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | 本仓库：天关13 的 13 线独立延续。 |
+| [TianguanStation/Tianguan13](https://github.com/TianguanStation/Tianguan13) | 天关13，SPLURT 的中文下游；移除显式 ERP，加入天关模块。它是 Idle Station 的直接**代码基础**；其 lore、设定与身份不会被延续。 |
+| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | 本仓库：独立分支；选择性保留经审核的天关13 玩法与本地化工作，同时正在完成与天关13 lore、身份和规则的完全切割。 |
 
 SPLURT 和 SPLURT-zh 是两个不同的项目：**SPLURT 是上游代码库，SPLURT-zh 是天关13 的专门中文翻译分支**。SPLURT-zh 不是天关13 的父项目，也不是 Idle Station 的祖先。SPLURT-zh 同时从 `sernseek/Bubberstation` 移植中文运行时、工具和译文。
 
@@ -84,20 +78,23 @@ SPLURT 是 18+ 代码库，包含显式成人内容。Idle Station **不直接�
 
 ## 本分支的改动
 
-以下是 v0.1 的目标，清理工作仍在进行。
+以下概括 v0.1 的清理目标和更长期的完全切割。清理工作仍在进行。
 
 | 方面 | Idle Station 的决定 |
 |---|---|
-| 运行时 | 原版 BYOND 13；不使用 dmrun、不支持 13.5；移除 `modular_dmrun/` 和 dmrun include。 |
-| 玩法 | 保留天关13 的玩法改动、修复和中文界面。 |
-| 品牌 | 使用 Idle Station 自己的名称和字标；移除天关赞助者配装、蓝红球私人宠物、TianGuan Star 显示、标题页天关 wiki/爱发电链接、天关 logo、指南浏览器外链。 |
-| 内容 | 遵循天关13 的游戏内 ERP-free 边界；残留的上游代码/资源后续清理。 |
+| 运行时 | 原版 BYOND 13；不使用 dmrun、不支持 13.5。 |
+| 玩法与本地化 | 按 [AGENTS.md](AGENTS.md) 中的保留标准，选择性保留天关13 的玩法改动、修复和中文界面；不整体继承天关13 内容。 |
+| Lore 与规则 | Idle Station 将拥有自己的 lore 与规则；天关13 的 lore 将作为完全切割的一部分被完全移除。 |
+| 品牌与身份 | 使用 Idle Station 自己的名称和字标；移除天关赞助者配装、蓝红球私人宠物、TianGuan Star 显示、标题页天关 wiki/爱发电链接、天关 logo、指南浏览器外链。 |
+| 内容 | 保持当前游戏内 ERP-free 边界；残留的上游代码/资源后续清理。 |
 | 上游 | 只做审核后的选择性回移；不直接合并 SPLURT。 |
 | 许可 | 代码 AGPL-3.0；资源 CC-BY-SA/CC-BY-NC-SA；不改许可。 |
 
+来自天关13 的内容是选择性保留，而不是整体继承。哪些内容保留、移除或标记待审，以 [AGENTS.md](AGENTS.md) 中的权威规则为准：经审核的玩法修复、QoL、兼容工作和中文/本地化可以保留；天关13 的 lore、身份、品牌、赞助、赞助者权益、外链、服务器名单和 13.5/dmrun 集成不保留。天关13 lore 的移除以及 Idle Station 自己 lore 与规则的建立，仍属于计划中的工作。
+
 ## 内容提示
 
-Idle Station 遵循 **天关13 的游戏内 ERP-free 边界**。当前代码树中仍留有部分上游成人/恋物代码和资源作为**未启用的残留**，包括 vore、carriers 相关引用。它们在游戏内不是启用的玩家可见系统，只是留在源码树里的遗留内容。
+Idle Station 保持 **游戏内 ERP-free 边界**。当前代码树中仍留有部分上游成人/恋物代码和资源作为**未启用的残留**，包括 vore、carriers 相关引用。它们在游戏内不是启用的玩家可见系统，只是留在源码树里的遗留内容。
 
 Git 历史也包含上游的成人内容提交。历史会保留，我们不计划重写它。严格 SFW 清理是后续独立里程碑；除非另建干净历史的项目，否则它只会作用于维护中的当前代码树。当前源码树尚未完成 SFW 清理。
 
@@ -105,9 +102,9 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 
 ## 路线图
 
-不设日期。这是志愿维护项目，顺序可能变化。本分支以保存和维护为主，不承诺大量新玩法。
+不设日期。这是志愿维护项目，顺序可能变化。Idle Station 以维护和社区工作为主，但完成切割、建立自己的 lore 与规则是其长期方向的一部分。
 
-### Phase 0 — 拆分完成
+### Phase 0 — 仓库与历史
 
 - [x] 创建独立组织和仓库。
 - [x] 基于天关13 的 13 线建立 fork，并保留完整上游历史。
@@ -118,16 +115,16 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 - [x] 保持原版 BYOND 516.1693 可编译。
 - [ ] 移除天关赞助者配装、蓝红球宠物和 TianGuan Star 显示。
 - [ ] 移除天关 logo、标题页 wiki/爱发电链接和指南浏览器链接。
-- [ ] 保留天关13 的玩法改动和修复。
+- [ ] 按 [AGENTS.md](AGENTS.md) 的保留标准，选择性保留并审核天关13 的玩法改动和修复。
 - [x] 完成编译、启动和冒烟测试。
 
 ### v0.2 — 可自托管
 
-- [ ] 发布独立的服务器打包仓库。
-- [ ] 补充 AGPL 声明、CREDITS 和源码提供链接。
+- [x] 发布独立的服务器打包仓库（仅手动构建；尚无正式 Release）。
+- [x] 补充 AGPL 声明、CREDITS 和源码提供链接（[NOTICE.md](NOTICE.md)、[CREDITS.md](CREDITS.md)）。
 - [ ] 增加 CI：原版 BYOND 编译、无 dmrun 检查、单元测试、启动冒烟测试。
-- [ ] 添加 `baseline/` tag 和上游同步台账。
-- [ ] 发布构建与打包文档。
+- [x] 添加 `baseline/` tag 和上游同步台账。
+- [x] 发布构建与打包文档。
 
 ### v0.3 — 社区维护
 
@@ -135,6 +132,12 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 - [ ] 持续更新中文翻译和 i18n 工具。
 - [ ] 发布稳定的服务器配置指南。
 - [ ] 建立 issue / pull request 流程。
+
+### 后续 — 完全切割设定
+
+- [ ] 完全移除天关13 的 lore。
+- [ ] 编写 Idle Station 自己的 lore、设定和服务器规则。
+- [ ] 按 [AGENTS.md](AGENTS.md) 的保留标准审查剩余的带天关13 特征的内容。
 
 ### 待办（Backlog）
 
@@ -145,7 +148,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 ### 不在范围内
 
 - 13.5 / dmrun 运行时或启动器支持。
-- 天关官方品牌或“官方继任者”声明。
+- 延续天关13 的 lore、设定、身份或品牌，或声称自己是其官方继任者。
 - 直接合并 SPLURT 或 SPLURT-zh。
 - 闭源分发或附加更严格许可。
 
@@ -155,7 +158,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 - **入口：** `tgstation.dme`。
 - **构建工具链：** 原版 DreamMaker / 项目构建脚本。不需要也不支持 dmrun。
 - **中文本地化：** 运行时在 `modular_zh/modules/i18n/`，译文在 `strings/i18n/`，工具在 `tools/i18n/`。
-- **暂无生产服务器包。** 构建和打包文档将随 v0.2 发布。
+- **服务器打包：** 使用 [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack) 中的手动 GitHub Actions 构建；尚无正式 Idle Station Release，Artifact 构建用于验证。
 
 服务端默认中文；代码标识符保持英文。翻译改动应遵循现有 i18n 工具和测试流程。
 
@@ -195,7 +198,7 @@ Idle Station 建立在许多上游项目和贡献者的工作之上：
 - 中文翻译、i18n 和工具链贡献者；
 - 所有维护和测试 SS13 分支的人。
 
-上游名称和 logo 归各自所有者所有，本仓库只将其用于事实性署名。v0.2 会补充合并的 `NOTICE` / `CREDITS` 记录。
+上游名称和 logo 归各自所有者所有，本仓库只将其用于事实性署名。许可与源码提供说明见 [NOTICE.md](NOTICE.md)，完整致谢见 [CREDITS.md](CREDITS.md)。
 
 ## 参与贡献
 
@@ -215,6 +218,9 @@ Idle Station 建立在许多上游项目和贡献者的工作之上：
 - [仓库](https://github.com/IdleStation13/Idle13)
 - [Issues](https://github.com/IdleStation13/Idle13/issues)
 - [English README](README.md)
+- [项目指南与保留标准（AGENTS.md）](AGENTS.md)
+- [许可与源码提供说明（NOTICE.md）](NOTICE.md)
+- [致谢（CREDITS.md）](CREDITS.md)
 - [上游：天关13](https://github.com/TianguanStation/Tianguan13)
 - [SPLURT-zh（天关13 的专门中文翻译分支）](https://github.com/sernseek/S.P.L.U.R.T-tg/tree/master)
 - [SPLURT](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg)
