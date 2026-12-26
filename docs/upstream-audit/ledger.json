@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-14",
+  "last_audited_date": "2026-12-15",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -13973,6 +13973,126 @@
       "audited_at": "2026-12-26T15:08:58.546747+00:00",
       "batch": 4,
       "diff_truncated": false
+    },
+    "7ae13a7728dbe7556d32c6ecfad4f39c597b299c": {
+      "sha": "7ae13a7728dbe7556d32c6ecfad4f39c597b299c",
+      "short_sha": "7ae13a7728",
+      "author": "sernseek",
+      "committer_date": "2026-12-15T16:18:11+08:00",
+      "audit_date": "2026-12-15",
+      "subject": "fix(disposals,movement,i18n): restore flipped disposal junction/sorting RPD pipes, zero step offsets on anchor, and fix ashwalker datum i18n",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "混合提交：disposal/RPD 管道朝向修复、portable_atmospherics 断开逻辑和 zh-Hans 翻译修复属于通用 bug fix/i18n，可保留；但 modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm 的 set_anchored 改动位于 dmrun 模块，属于需移除的 dmrun/13.5 路径，且提交说明明确提到 #ifdef DMRUN。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/_globalvars/pipe_info.dm、code/game/objects/items/rcd/RPD.dm、code/modules/atmospherics/machinery/portable/portable_atmospherics.dm、code/modules/recycling/disposal/construction.dm、modular_zh/modules/i18n/code/runtime.dm 和 strings/i18n/zh-Hans/datum.json 的通用修复；移除或重写 modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm 中的 dmrun 相关 hunk。",
+      "files": [
+        {
+          "path": "code/_globalvars/pipe_info.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 disposal 管道 flipped 朝向修复"
+        },
+        {
+          "path": "code/game/objects/items/rcd/RPD.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPD 切换配方时重置 p_flipped，通用修复"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/portable/portable_atmospherics.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "forceMove 离开端口时断开连接，通用修复"
+        },
+        {
+          "path": "code/modules/recycling/disposal/construction.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "post_rotation 增加 is_pipe() 保护，通用修复"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "位于 dmrun_movement 模块，属于需移除的 dmrun/13.5 路径"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行期 datum 参数本地化修复，通用"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补回缺失的“是”，通用翻译修复"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "6/7 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:09:55.833823+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "6644126447f952bb9657036600335771d799d0e1": {
+      "sha": "6644126447f952bb9657036600335771d799d0e1",
+      "short_sha": "6644126447",
+      "author": "sernseek",
+      "committer_date": "2026-12-15T16:42:31+08:00",
+      "audit_date": "2026-12-15",
+      "subject": "i18n(zh-Hans): sync 26 community crowd-translation updates from S.P.L.U.R.T-tg#5",
+      "decision": "REVIEW",
+      "confidence": 0.7,
+      "reason": "大部分是通用 zh-Hans 翻译同步（健康扫描仪、超铌等术语修正），可保留；但 tools/i18n/mt/glossary.zh-Hans.json 同时修改了 Heliostatic Coalition/Compact 的译名（日衡联盟/日衡协议 → 静日联盟国/静日协议），属于 TianGuan 的 Heliostatic lore 术语，需要单独判断是否随 lore 一并移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 strings/i18n/zh-Hans/datum.json、obj.json、tgui.json、turf.json、tgui/packages/tgui/i18n/zh-Hans.json 的通用翻译更新；对 tools/i18n/mt/glossary.zh-Hans.json 中 Heliostatic Coalition/Compact 条目按 lore 移除策略处理，其余术语条目保留。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "健康扫描仪等通用术语翻译修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "超铌/健康扫描仪等通用术语翻译修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tgui 翻译修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "超铌地板通用翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tgui 翻译修正"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "含 Heliostatic Coalition/Compact 的 lore 术语译名变更，需与其余通用术语拆分"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:09:55.833846+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -14331,6 +14451,23 @@
         "prompt_tokens": 46181,
         "completion_tokens": 5196,
         "total_tokens": 51377
+      }
+    },
+    "2026-12-15": {
+      "total": 2,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 2
+      },
+      "report": "docs/upstream-audit/reports/2026-12-15.md",
+      "audited_at": "2026-12-26T15:09:55.834264+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 9727,
+        "completion_tokens": 1068,
+        "total_tokens": 10795
       }
     }
   }
