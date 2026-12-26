@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-20",
+  "last_audited_date": "2026-12-21",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -17410,6 +17410,126 @@
       "audited_at": "2026-12-26T15:17:50.140753+00:00",
       "batch": 6,
       "diff_truncated": false
+    },
+    "e8a0a7dada8c781f173677eb3773fe15999c61f3": {
+      "sha": "e8a0a7dada8c781f173677eb3773fe15999c61f3",
+      "short_sha": "e8a0a7dada",
+      "author": "sernseek",
+      "committer_date": "2026-12-21T17:11:54+08:00",
+      "audit_date": "2026-12-21",
+      "subject": "sponsor_loadout_items：审阅修复（去 HANDS 覆盖、补墨镜手持与 donator_tier 断言）",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交内容全部围绕 TianGuan 赞助者 loadout 解锁与“绘画接龙”活动奖品（donator_tier、ckeywhitelist、private_ckey_lock），属于赞助/奖品功能及其单测，按策略应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除该提交涉及的全部文件改动：赞助 loadout 单测、sponsor_loadout_items 模块注释与 sponsor_paint_chain 奖品服装/墨镜定义。",
+      "files": [
+        {
+          "path": "code/modules/unit_tests/~tianguan/sponsor_loadout.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者解锁与活动奖品断言，属赞助/奖品功能测试"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/code/sponsor_loadout_items.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者解锁清空 ckeywhitelist 的 private_ckey_lock 说明，属赞助功能"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/code/sponsor_paint_chain.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "绘画接龙奖品服装与“天关世家”墨镜，属赞助/奖品与品牌内容"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:19:05.954769+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "dc5ac3e7a5a0d93b4dad8708b132d13878301ad9": {
+      "sha": "dc5ac3e7a5a0d93b4dad8708b132d13878301ad9",
+      "short_sha": "dc5ac3e7a5",
+      "author": "sernseek",
+      "committer_date": "2026-12-21T17:13:32+08:00",
+      "audit_date": "2026-12-21",
+      "subject": "star_jobs：审阅修复（清空训练师部门经验类型、空 client 保护与单测）",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "混合提交：一部分是通用健壮性修复（mentors_only 检查增加空 client 保护，见 job.dm、new_player.dm、preferences/middleware/jobs.dm），另一部分绑定 TianGuan Star 限制与天关之星专属职业（tianguan_stars_only、nanotrasen_consultant/nanotrasen_crew_trainer 单测、star_jobs 模块），需要拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留空 client 保护 hunk（job.dm、new_player.dm、preferences/middleware/jobs.dm 中的 !client 判断）；移除或人工审查 tianguan_stars_only 相关逻辑、star_jobs 单测与 star_jobs 模块改动；JOB_NOT_MENTOR 定义与注释可保留。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/job.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "mentors_only 空 client 保护为通用修复，但同 hunk 上下文含 tianguan_stars_only 逻辑"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/new_player.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "空 client 保护可保留，但相邻 tianguan_stars_only 检查属天关之星限制"
+        },
+        {
+          "path": "code/modules/client/preferences/middleware/jobs.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "is_mentor 空 client 保护可保留，同段含 tianguan_star 数据下发"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/jobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅添加 TIANGUAN EDIT ADDITION 注释，无行为变化"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "引入 star_jobs 单测，测试天关之星专属职业"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/star_jobs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "断言 tianguan_stars_only 与天关之星专属职业配置"
+        },
+        {
+          "path": "modular_skyrat/modules/station_traits/code/station_traits.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "仅加注释，但循环条件含 tianguan_stars_only"
+        },
+        {
+          "path": "modular_tianguan/modules/star_jobs/code/star_jobs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "天关之星专属职业 mentors_only/经验类型配置"
+        },
+        {
+          "path": "modular_zubbers/code/modules/jobs/_job.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "tianguan_stars_only 变量属天关之星限制，mentors_only 注释为标记"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/types.ts",
+          "lore_related": true,
+          "action": "review",
+          "note": "tianguan_star/is_mentor 字段与天关之星限制相关，仅加注释"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:19:05.954791+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -17853,6 +17973,23 @@
         "prompt_tokens": 100901,
         "completion_tokens": 13238,
         "total_tokens": 114139
+      }
+    },
+    "2026-12-21": {
+      "total": 2,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 1,
+        "KEEP_FLAG": 0,
+        "REVIEW": 1
+      },
+      "report": "docs/upstream-audit/reports/2026-12-21.md",
+      "audited_at": "2026-12-26T15:19:05.955273+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 6150,
+        "completion_tokens": 1059,
+        "total_tokens": 7209
       }
     }
   }
