@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-23",
+  "last_audited_date": "2026-12-24",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -19231,6 +19231,642 @@
       "audited_at": "2026-12-26T15:22:23.593663+00:00",
       "batch": 5,
       "diff_truncated": false
+    },
+    "63ea61477b57c75ab84322d97e4754d2d909dd0f": {
+      "sha": "63ea61477b57c75ab84322d97e4754d2d909dd0f",
+      "short_sha": "63ea61477b",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T12:06:24+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(dmrun,gameplay): pixel movement polish, centered beam reflection, SM fulltile, and holosign interaction (FB-282, FB-283, FB-284, FB-285, FB-286, FB-287)",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "提交主题与全部核心改动均围绕 dmrun 像素移动（pixel movement）与 DMRUN 宏路径：reflector.dm 的反射逻辑在 #ifdef DMRUN 下改为 set_angle_centered，projectile.dm 新增 dmrun_apply_ray_impact_coords 与 dmrun_ray_hit_* 坐标，modular_dmrun/code/pixel_movement.dm、pixel_geometry.dm、hooks_movement_elevation.dm 均为 dmrun 专属像素碰撞/推动逻辑。按策略 dmrun 相关代码应移除。holosign_creator.dm 与 holosign.dm 的 ITEM_INTERACT_SUCCESS/clearview 修复是通用小修，但被同一提交捆绑。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除 dmrun 相关文件改动（modular_dmrun/code/pixel_movement.dm、pixel_geometry.dm、hooks_movement_elevation.dm，以及 reflector.dm、projectile.dm 中的 #ifdef DMRUN 分支）；如需保留 holosign_creator.dm 与 holosign.dm 的通用交互修复，需人工拆分后单独 cherry-pick。",
+      "files": [
+        {
+          "path": "code/game/objects/items/holosign_creator.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "通用 clearview 状态重置修复，与 dmrun 无关，可拆分保留"
+        },
+        {
+          "path": "code/game/objects/structures/holosign.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "返回 ITEM_INTERACT_SUCCESS 的通用交互修复，可拆分保留"
+        },
+        {
+          "path": "code/game/objects/structures/reflector.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "改动全部位于 #ifdef DMRUN 分支，属 dmrun 像素移动路径"
+        },
+        {
+          "path": "code/modules/projectiles/projectile.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "新增 dmrun_apply_ray_impact_coords 与 dmrun_ray_hit_* 坐标逻辑，属 dmrun 专属"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_movement_elevation.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素推动/墙体边缘逻辑"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素几何与 supermatter 碰撞表调整"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动碰撞与门/角落处理"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "4/7 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:40.441704+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "87b2165652790f4439994a85997298391307edf4": {
+      "sha": "87b2165652790f4439994a85997298391307edf4",
+      "short_sha": "87b2165652",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T13:41:14+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "feat(dmrun): safe-lane hazard edge guard, zero-leak floor traps, SM footprint fix, and 32x32 danger boundaries (FB-285)",
+      "decision": "REMOVE",
+      "confidence": 0.92,
+      "reason": "提交主题明确为 feat(dmrun)，全部改动为 dmrun 像素移动的危险边界系统：acid.dm、chasm.dm、lava.dm、LINDA_fire.dm、supermatter.dm、atmos_field_gen.dm、holosign.dm 中的新增代码均包裹在 #ifdef DMRUN 内并调用 dmrun_* 过程；modular_dmrun/code/hooks_machinery_world.dm、pixel_geometry.dm、pixel_movement.dm 为 dmrun 专属实现；新增单元测试 feedback_285_hazard_boundaries.dm 也以 #ifdef DMRUN 开头。按策略 dmrun 相关代码应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交：删除 modular_dmrun 下的新增实现与 code/modules/unit_tests/~zh/feedback_285_hazard_boundaries.dm，并回退各通用文件中的 #ifdef DMRUN 新增块（acid.dm、chasm.dm、supermatter_crystal.dm、atmos_field_gen.dm、anomalies_flux.dm、holosign.dm、chasm.dm、lava.dm、LINDA_fire.dm、supermatter.dm、_unit_tests.dm 的 include 行）。",
+      "files": [
+        {
+          "path": "code/datums/components/acid.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "新增代码全部在 #ifdef DMRUN 内，调用 dmrun_notify_acid_neighbors/dmrun_should_defer_acid 等"
+        },
+        {
+          "path": "code/datums/components/chasm.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 dmrun_notify_chasm_neighbors 调用"
+        },
+        {
+          "path": "code/datums/components/supermatter_crystal.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 supermatter 像素碰撞盒逻辑"
+        },
+        {
+          "path": "code/game/machinery/atmos_field_gen.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 dmrun_atmos_shield_boundary_overlays 等"
+        },
+        {
+          "path": "code/game/objects/effects/anomalies/anomalies_flux.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的扫描半径调整"
+        },
+        {
+          "path": "code/game/objects/structures/holosign.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 dmrun_atmos_boundary_overlays 与邻居通知"
+        },
+        {
+          "path": "code/game/turfs/open/chasm.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 chasm 边界 overlay 与邻居刷新"
+        },
+        {
+          "path": "code/game/turfs/open/lava.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 lava 边界 overlay 与信号处理"
+        },
+        {
+          "path": "code/modules/atmospherics/environmental/LINDA_fire.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 fire 边界 overlay 与 defer 逻辑"
+        },
+        {
+          "path": "code/modules/power/supermatter/supermatter.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 dmrun_supermatter_boundary_overlays"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "新增 include feedback_285_hazard_boundaries.dm"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_285_hazard_boundaries.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 专属回归测试，整体 #ifdef DMRUN"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_machinery_world.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 危险边界 overlay 与邻居同步实现"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 危险类型掩码与缓存逻辑"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 安全通道边缘缓冲与角落避让逻辑"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "12/15 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:40.441727+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "9cf03182a90a63ba701e2b21b95bb09ff9bfb6df": {
+      "sha": "9cf03182a90a63ba701e2b21b95bb09ff9bfb6df",
+      "short_sha": "9cf03182a9",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-24T16:00:20+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(zombie)：转化后停止流血并清除出血伤口",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "通用 gameplay bug fix：僵尸转化后清除出血伤口并禁止僵尸流血，涉及 zombies.dm、organs.dm、mutant_component.dm、mutant_species.dm 的通用逻辑，不绑定 TianGuan lore。changelog 位于 html/changelogs/tianguan/archive/2026-12.yml，属 TianGuan 变更日志归档，但内容仅为该通用 balance 条目，不涉及 lore/赞助文本。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留代码改动；changelog 条目可保留或按仓库惯例处理，不影响功能。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/carbon/human/species_types/zombies.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 zombie_refresh_bleed_state 与 can_bleed 覆盖，通用僵尸行为修复"
+        },
+        {
+          "path": "code/modules/zombie/organs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "转化时清除感染阶段效果与伤口，通用修复"
+        },
+        {
+          "path": "modular_skyrat/modules/mutants/code/mutant_component.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "物种切换后刷新流血状态，通用"
+        },
+        {
+          "path": "modular_skyrat/modules/mutants/code/mutant_species.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "获得物种后刷新流血状态，通用"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/zombie_outbreak.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充僵尸不流血的单元测试断言，通用测试"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增一条通用 balance 变更记录，无 lore/赞助内容"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:40.441733+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "e9e1d86eaa749ddaf6759637d96ee9b106e1ae57": {
+      "sha": "e9e1d86eaa749ddaf6759637d96ee9b106e1ae57",
+      "short_sha": "e9e1d86eaa",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-24T16:21:18+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "feat(lobby)：新增回合倒计时与回合已进行时间",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.85,
+      "reason": "大厅回合倒计时/已进行时间属于 TianGuan 自研的 QoL/UI 功能，不绑定 lore；改动位于通用 ticker 与 title_screen 模块。",
+      "keep_flag_reason": "TianGuan 自研大厅 UI 增强，与世界观无关。",
+      "suggested_action": "保留代码；changelog 条目可保留或按需清理。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/ticker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调用 SStitle.update_round_timer_display()，通用 ticker 钩子。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_html.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "大厅倒计时 HTML/CSS，纯 UI。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_subsystem.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "推送倒计时/已进行时间到 lobby 浏览器。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 描述该 UI 功能，非 lore。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:51.324033+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "4511468f85fcd80ed4bd15028fd12ce38077ee2f": {
+      "sha": "4511468f85fcd80ed4bd15028fd12ce38077ee2f",
+      "short_sha": "4511468f85",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-24T16:27:02+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "feat(alert)：新增最高级政府警戒等级",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "新增的「政府」警戒等级绑定 TianGuan 世界观：公告文本明确提到团结联盟共和国、太阳系联邦防御条约、宇宙级蓝空现实崩溃等 lore，并附带专属音频。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 Government.dm、Government.mp3、SEC_LEVEL_GOVERNMENT 定义、tgstation.dme 引入、changelog 条目及 i18n 中 government 词条；latejoin_menu/computer.dm/NtosMain/SCSS 中对该等级的适配可一并回退或保留为通用黑主题支持（需人工确认）。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/Alert_level/Government.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "定义 government 警戒等级及含 UAR/SolFed 条约 lore 的公告文本。"
+        },
+        {
+          "path": "modular_tianguan/sound/security_levels/Government.mp3",
+          "lore_related": true,
+          "action": "remove",
+          "note": "该 lore 警戒等级专属音频。"
+        },
+        {
+          "path": "code/__DEFINES/~skyrat_defines/security_alerts.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 SEC_LEVEL_GOVERNMENT 定义。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "引入 Government.dm。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "changelog 描述政府警戒等级。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "government 中文名映射。"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "government 词条。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_state_words.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "government 状态词。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/mob/dead/new_player/latejoin_menu.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "为 government 等级加黑色主题，依赖被删等级。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/modular_computers/computer.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "SEC_LEVEL_GOVERNMENT 相关性判断，依赖被删定义。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 black 警报配色，可视为通用主题扩展。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/styles/tgchat/chat-light.scss",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 black 警报配色，可视为通用主题扩展。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/NtosMain.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "黑色警报文字颜色适配，可保留为通用修复。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "12/13 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:51.324051+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "4461788dfc892f26210644265a8f049a45e4a0c3": {
+      "sha": "4461788dfc892f26210644265a8f049a45e4a0c3",
+      "short_sha": "4461788dfc",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T17:05:42+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(byond): 统一声明 emit_bump_signals 修复非 DMRUN 构建缩进编译错误",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "修复非 DMRUN 构建下 emit_bump_signals 变量作用域导致的编译错误，属于通用构建/编译修复；DMRUN 分支本身是既有代码，本次只是统一声明。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该修复；后续移除 dmrun 时再清理 #ifdef DMRUN 分支。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/living.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "统一声明 emit_bump_signals，修复非 DMRUN 编译错误。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:51.324056+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "0c33154996c1b85bab3b1d3462a6dec0b5d36d07": {
+      "sha": "0c33154996c1b85bab3b1d3462a6dec0b5d36d07",
+      "short_sha": "0c33154996",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T17:17:33+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(zombie): 补齐治愈后刷新流血状态、HNZ1 转化前清创及单测断言",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.75,
+      "reason": "修复僵尸感染/治愈后的流血状态刷新与 HNZ1 转化前清创，属于 TianGuan 自研僵尸玩法模块的 bug fix，不绑定 lore。",
+      "keep_flag_reason": "TianGuan 自研僵尸玩法模块的通用 bug fix。",
+      "suggested_action": "保留；单测文件位于 ~tianguan 目录，随模块保留。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/carbon/human/species_types/zombies.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "治愈后调用 zombie_refresh_bleed_state。"
+        },
+        {
+          "path": "modular_skyrat/modules/mutants/code/mutant_component.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "HNZ1 转化前 fully_heal(HEAL_WOUNDS)。"
+        },
+        {
+          "path": "modular_skyrat/modules/mutants/code/mutant_species.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "失去物种后刷新流血状态。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/zombie_outbreak.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充单测断言。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:51.324061+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "a39f4930ab4312a8b8ae7e6fe3d53a5b745e2e8f": {
+      "sha": "a39f4930ab4312a8b8ae7e6fe3d53a5b745e2e8f",
+      "short_sha": "a39f4930ab",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T17:17:35+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(lobby): 处理开局延迟状态、移除脆弱的 title_screen_is_ready 过滤并补全小时格式与初始化判空",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.85,
+      "reason": "对上一提交大厅倒计时功能的修复（开局延迟状态、初始化判空、小时格式），属于 TianGuan 自研 UI 功能的 bug fix，不绑定 lore。",
+      "keep_flag_reason": "TianGuan 自研大厅倒计时 UI 的修复。",
+      "suggested_action": "保留；与 e9e1d86eaa 一并保留。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/ticker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "增加 SStitle?.initialized 判空与延迟状态刷新。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_html.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "延迟状态显示与小时格式修复。"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_subsystem.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 title_screen_is_ready 过滤，处理 delayed 状态。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:51.324065+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "5d23de2d182237c03a9e97d20c2bbd78c011fe77": {
+      "sha": "5d23de2d182237c03a9e97d20c2bbd78c011fe77",
+      "short_sha": "5d23de2d18",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T17:17:36+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "chore(alert): 将 Government 警报音频由 4.8MB MP3 转码压缩为 1.9MB OGG",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.6,
+      "reason": "仅将 TianGuan 自研的 Government 警戒等级音频从 MP3 转码为 OGG 并更新引用，属于资源压缩/性能优化，不涉及 lore 文本或赞助内容；但该警戒等级本身是 TianGuan 自研模块，故标记为待定。",
+      "keep_flag_reason": "TianGuan 自研警戒等级音频的资源压缩优化，与 lore 无直接绑定。",
+      "suggested_action": "保留该提交；若后续决定移除 Government 警戒等级模块，则连同此音频一并移除。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/Alert_level/Government.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅将 sound 路径由 .mp3 改为 .ogg"
+        },
+        {
+          "path": "modular_tianguan/sound/security_levels/Government.mp3",
+          "lore_related": false,
+          "action": "keep",
+          "note": "被替换的旧音频资源"
+        },
+        {
+          "path": "modular_tianguan/sound/security_levels/Government.ogg",
+          "lore_related": false,
+          "action": "keep",
+          "note": "压缩后的新音频资源"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "2/3 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:58.248547+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "8448e7f6ef787eafe6ebbc59388c9ffe907ce62a": {
+      "sha": "8448e7f6ef787eafe6ebbc59388c9ffe907ce62a",
+      "short_sha": "8448e7f6ef",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-24T17:20:57+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(changelog)：修复未读哈希遗漏天关与本地化更新日志",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.55,
+      "reason": "修改 code/game/world.dm 的 changelog 哈希计算，使其覆盖 bubber/splurt/localization/tianguan 归档，属于 TianGuan 自研的更新日志未读检测修复，不绑定 lore；但其中硬编码了 tianguan 归档路径，属于 TianGuan 特有功能。",
+      "keep_flag_reason": "TianGuan 自研的 changelog 未读哈希修复，与 lore 无关。",
+      "suggested_action": "保留；后续若移除 tianguan 归档目录，需同步从 changelog_sources 列表中删除该路径。",
+      "files": [
+        {
+          "path": "code/game/world.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "扩展 changelog 哈希来源列表，含 tianguan 归档路径"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅追加一条 bugfix 更新日志条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:58.248568+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "6f87bf5134c2f748fec2ae2a0d8aade298969c5c": {
+      "sha": "6f87bf5134c2f748fec2ae2a0d8aade298969c5c",
+      "short_sha": "6f87bf5134",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T17:44:30+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(changelog): 空月无归档文件时跳过未读提示与已读哈希覆写",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "修复空月无归档文件时 changelog 哈希为 0 导致误判未读并覆写 lastchangelog 的通用 bug，属于通用 QoL/bugfix，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "增加 changelog_hash 非空且非 \"0\" 的判断"
+        },
+        {
+          "path": "interface/interface.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "同样增加哈希有效性判断，避免覆写 lastchangelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:58.248574+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "b06c363c51cfeb350b3dc5fe734332f145783c53": {
+      "sha": "b06c363c51cfeb350b3dc5fe734332f145783c53",
+      "short_sha": "b06c363c51",
+      "author": "sernseek",
+      "committer_date": "2026-12-24T22:44:51+08:00",
+      "audit_date": "2026-12-24",
+      "subject": "fix(tts): restore SStts scheduling on reconnect and auto-recover after warm standby",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "提交同时包含 TTS 子系统调度恢复（通用修复）与 DMRun warm standby 相关逻辑（dmrun 属于需移除范围），且 diff 被截断，无法完整判断边界。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/controllers/subsystem/tts.dm 中与 DMRun 无关的调度恢复部分；移除或重写依赖 DMRun warm standby 的 standby_reconnect_pending/on_warm_standby_promoted 逻辑及 code/game/world.dm 中的 dmrun_on_warm_promote 钩子；单元测试与 changelog 条目需相应调整。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/tts.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "混合了通用 TTS 调度恢复与 DMRun warm standby 重连逻辑，diff 截断"
+        },
+        {
+          "path": "code/game/world.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "新增 dmrun_on_warm_promote 钩子，属于 dmrun 相关代码"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tts_controls.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "测试覆盖 standby 重连逻辑，需随实现拆分调整"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "更新日志条目描述暖备转正自动重连 TTS，需随实现调整"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:23:58.248584+00:00",
+      "batch": 3,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -19725,6 +20361,23 @@
         "prompt_tokens": 75612,
         "completion_tokens": 8466,
         "total_tokens": 84078
+      }
+    },
+    "2026-12-24": {
+      "total": 12,
+      "decisions": {
+        "KEEP": 3,
+        "REMOVE": 3,
+        "KEEP_FLAG": 5,
+        "REVIEW": 1
+      },
+      "report": "docs/upstream-audit/reports/2026-12-24.md",
+      "audited_at": "2026-12-26T15:23:58.249294+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 36771,
+        "completion_tokens": 5032,
+        "total_tokens": 41803
       }
     }
   }
