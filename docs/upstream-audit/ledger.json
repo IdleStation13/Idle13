@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-29",
+  "last_audited_date": "2026-11-30",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -7499,6 +7499,660 @@
       "audited_at": "2026-12-26T14:55:36.464634+00:00",
       "batch": 1,
       "diff_truncated": true
+    },
+    "c5622f13171860ff8bf413866a3fa75b86adf53c": {
+      "sha": "c5622f13171860ff8bf413866a3fa75b86adf53c",
+      "short_sha": "c5622f1317",
+      "author": "mohu19",
+      "committer_date": "2026-11-30T11:10:57+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "uar_officer：修复团结联盟审查官的 secHUD 图标不可见 (#34)",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "该提交修复的是 TianGuan 专属 UAR（团结联盟）审查官职业的 secHUD 图标，属于 UAR lore 模块的一部分；同时更新了 TianGuan 更新日志。UAR 相关内容按策略应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/uar_officer/code/uar_officer.dm 中新增的 UAR_HUD_ICON 定义与 sechud_icon 赋值，以及 html/changelogs/tianguan/archive/2026-11.yml 中对应条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/uar_officer/code/uar_officer.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 审查官职业的 secHUD 图标修复，绑定 UAR lore 模块。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 更新日志中记录 UAR 审查官图标修复的条目。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:56:50.724431+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "a1fe98c0cbd1405683b40f91b57092b2cd97444c": {
+      "sha": "a1fe98c0cbd1405683b40f91b57092b2cd97444c",
+      "short_sha": "a1fe98c0cb",
+      "author": "mohu19",
+      "committer_date": "2026-11-30T11:14:05+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "admin_id_editor：管理员「ID 卡编辑器」（秘密面板 → Fun） (#33)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "主体是 TianGuan 自研的管理员 ID 卡编辑器（不绑定 lore 的管理员工具，倾向 KEEP_FLAG），但模块内 tianguan_id_card_appearances() 硬编码了 UAR 卡面（modular_tianguan/modules/uar_officer/icons/uar_card.dmi 的 card_uar_admin），且 diff 被截断，无法确认其余部分是否还有 UAR/lore 依赖。属于混合提交，需人工拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 admin_id_editor 模块、Secrets.jsx 入口、secrets.dm 挂钩、单元测试与 i18n 条目（作为 KEEP_FLAG 管理员工具）；移除 tianguan_id_card_appearances() 中引用 uar_card.dmi / card_uar_admin 的条目，并检查被截断的 admin_id_editor.dm 与 TianGuanIdCardEditor.tsx 是否还有其他 UAR 引用。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/admin_id_editor/code/admin_id_editor.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "管理员 ID 卡编辑器主体为通用工具，但 tianguan_id_card_appearances() 含 UAR 卡面（uar_card.dmi / card_uar_admin）；diff 截断，需检查其余部分。"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_id_editor/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块说明文档，描述管理员工具功能。"
+        },
+        {
+          "path": "code/modules/admin/verbs/secrets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Secrets 面板挂钩，通用管理员入口。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Secrets.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Fun 页入口按钮，通用管理员 UI。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanIdCardEditor.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "TGUI 界面本体，diff 截断，需确认是否引用 UAR 卡面。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/admin_id_editor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用单元测试，使用轮机长印记，无 lore 依赖。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试文件 include 注册。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块 include 注册。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ID 卡编辑器界面文案翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ID 卡编辑器界面文案翻译。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 文案作用域登记。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志条目，描述管理员工具。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:56:50.724454+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "35e3b7681083c9c050ac0f6ed7212868697e8078": {
+      "sha": "35e3b7681083c9c050ac0f6ed7212868697e8078",
+      "short_sha": "35e3b76810",
+      "author": "sernseek",
+      "committer_date": "2026-11-30T12:13:06+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "Fix TianGuan research gates and restore Nova loadout clothing",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "混合提交：一部分是通用科研实验门槛修复（required_experiments 由 null 改为 list()，并新增单元测试），另一部分是恢复 Nova 配装服装，其中包含 Tarkon 工装、长款女仆装、长袍以及“先知披风复制品”等可能绑定 TianGuan lore 的物品与文案。diff 被截断，无法完整确认 nova_loadout.dm 与 i18n 中所有新增文本是否含 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 modular_tianguan/modules/research_experiments/code/research_experiments.dm 的修复及 code/modules/unit_tests/~tianguan/research_experiments.dm 测试；对 modular_tianguan/modules/nova_loadout/ 下的服装、greyscale 配置、图标和对应 i18n 条目逐项审查，移除或改写绑定 TianGuan lore 的“先知披风复制品”等文本，其余通用服装可保留。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/research_experiments/code/research_experiments.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用科研实验门槛修复，将 required_experiments 设为空列表以解除可选实验阻挡。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/research_experiments.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "针对上述科研门槛修复的单元测试，不绑定 lore。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增测试文件 include。"
+        },
+        {
+          "path": "modular_tianguan/modules/nova_loadout/code/nova_loadout.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 Tarkon 工装、长款女仆装、长袍及“先知披风复制品”等物品，部分描述可能绑定 TianGuan lore，且 diff 被截断。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/long_robe.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "长袍 greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/long_robe_worn.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "长袍 worn greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/maid_uniform.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "女仆装 greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/maid_uniform_worn.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "女仆装 worn greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/tarkonuniform.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "Tarkon 工装 greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "code/datums/greyscale/json_configs/tianguan/nova_loadout/tarkonuniform_worn.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "Tarkon 工装 worn greyscale 配置，需与对应物品是否保留一并决定。"
+        },
+        {
+          "path": "modular_tianguan/modules/nova_loadout/icons/items.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制图标资源，需随服装物品一并决定。"
+        },
+        {
+          "path": "modular_tianguan/modules/nova_loadout/icons/previews.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制预览图标资源，需随服装物品一并决定。"
+        },
+        {
+          "path": "modular_tianguan/modules/nova_loadout/icons/worn.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制 worn 图标资源，需随服装物品一并决定。"
+        },
+        {
+          "path": "modular_tianguan/modules/nova_loadout/icons/worn_digi.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制 digi worn 图标资源，需随服装物品一并决定。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 Tarkon 服装与“Cloak of the Prophet (Replica)”等文案，后者可能绑定 lore。"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增长袍、先知披风复制品等描述，需逐条判断是否 lore。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增“Cloak of the Prophet (Replica)”等界面文案，需逐条判断。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 loadout 物品 scope，包含 prophet_replica 等条目。"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 prophet_replica、long_robe、tianguan_long_maid 等类型映射。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "中文翻译新增条目，patch 被省略，需与英文条目对应审查。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "中文翻译新增条目，patch 被省略，需与英文条目对应审查。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "中文翻译新增条目，patch 被省略，需与英文条目对应审查。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "tgui 中文翻译新增条目，patch 被省略，需与英文条目对应审查。"
+        },
+        {
+          "path": "tools/i18n/dm_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "i18n 标签工具数据，patch 被省略，需确认是否仅对应新增服装文案。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "更新日志同时记录科研修复与 Nova 配装恢复，需随拆分结果调整。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 include，patch 被省略，需确认指向的模块是否保留。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:56:58.035267+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "d920dece2ecc05a255f3a7e519c00540dd6a23d3": {
+      "sha": "d920dece2ecc05a255f3a7e519c00540dd6a23d3",
+      "short_sha": "d920dece2e",
+      "author": "sernseek",
+      "committer_date": "2026-11-30T12:30:36+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "Fix open TianGuan gameplay and localization feedback",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "这是一个混合提交：大部分是通用 bug fix（split_personality、transforming、glow/anti_glow、allergy、camera tracking、crew monitor、TTS/blooper、camera flash、eyes heterochromia、necropolis chest、emote、mod UI、preferences 等），但包含 TianGuan 专属内容：_maps/RandomRuins/SpaceRuins/skyrat/port_tarkon.dmm（塔尔孔地图）、modular_skyrat/modules/paycheck_rations（配给申请）、modular_zubbers/modules/plexagon_selfserve（打卡/寄存箱）、modular_zubbers/code/modules/customization/species/lycans（咒裔/狼人化，TianGuan 自研种族玩法）、html/changelogs/localization 中提及塔尔孔/咒裔/配给申请等 TianGuan 文案。且 diff_truncated=true，部分文件（living_say.dm、umbrella.dm、plexagon_selfserve、shame_box、i18n 文件、CrewConsoleBubbers.tsx）无 patch，无法确认是否含 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用 bug fix 文件（split_personality.dm、transforming.dm、body.dm、allergic.dm、trackable.dm、crew.dm、lighting.dm、say.dm、basic.dm、badges.dm、necropolis_chests.dm、emote.dm、mod_ui.dm、camera.dm、camera_image_capturing.dm、_eyes.dm、preferences_setup.dm、quirks.dm、blooper.dm、atoms_movable.dm、i18n 通用条目）；移除或单独审查 port_tarkon.dmm、paycheck_rations、plexagon_selfserve、lycans 相关文件及 changelog 中 TianGuan 文案；对无 patch 的文件（living_say.dm、umbrella.dm、shame_box.dm、CrewConsoleBubbers.tsx、i18n 文件）需补看 diff 后再定。",
+      "files": [
+        {
+          "path": "_maps/RandomRuins/SpaceRuins/skyrat/port_tarkon.dmm",
+          "lore_related": true,
+          "action": "review",
+          "note": "塔尔孔地图，TianGuan 世界观相关，需确认是否移除"
+        },
+        {
+          "path": "code/datums/brain_damage/split_personality.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 split_personality 修复"
+        },
+        {
+          "path": "code/datums/components/transforming.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 icon_state 修复"
+        },
+        {
+          "path": "code/datums/mutations/body.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 glow/anti_glow 修复"
+        },
+        {
+          "path": "code/datums/quirks/negative_quirks/allergic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用过敏 quirk 修复"
+        },
+        {
+          "path": "code/game/machinery/camera/trackable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 AI 追踪修复"
+        },
+        {
+          "path": "code/game/machinery/computer/crew.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 crew monitor 修复"
+        },
+        {
+          "path": "code/game/objects/effects/lighting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 anti_glow 光照类型"
+        },
+        {
+          "path": "code/game/say.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 TTS 发送条件重构"
+        },
+        {
+          "path": "code/modules/client/preferences/species_features/basic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用异色瞳偏好修复"
+        },
+        {
+          "path": "code/modules/clothing/under/accessories/badges.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 i18n 文案"
+        },
+        {
+          "path": "code/modules/mining/lavaland/necropolis_chests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宝箱 requires_skeleton_key 逻辑"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/emote.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用摇尾 emote 修复"
+        },
+        {
+          "path": "code/modules/mod/mod_ui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 MOD UI i18n 修复"
+        },
+        {
+          "path": "code/modules/photography/camera/camera.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用相机闪光修复"
+        },
+        {
+          "path": "code/modules/photography/camera/camera_image_capturing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用照片曝光修复"
+        },
+        {
+          "path": "code/modules/surgery/organs/internal/eyes/_eyes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用异色瞳/动漫眼渲染修复"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 含塔尔孔、咒裔、配给申请等 TianGuan 文案，需拆分"
+        },
+        {
+          "path": "icons/mob/clothing/accessories.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制资源，无 patch，无法确认"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/mob/dead/new_player/preferences_setup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用预览/异色瞳修复"
+        },
+        {
+          "path": "modular_skyrat/modules/paycheck_rations/code/tickets.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "配给申请模块，TianGuan 自研功能，需确认是否保留"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/processing/quirks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 quirk 名称修复"
+        },
+        {
+          "path": "modular_zubbers/code/datums/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 blooper/TTS 修复"
+        },
+        {
+          "path": "modular_zubbers/code/game/atoms_movable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 blooper 调用修复"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/lycan_status.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "咒裔/狼人化种族玩法，TianGuan 自研，需确认是否保留"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/organs/lycan_brain.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "咒裔相关器官，需确认"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/living_say.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，无法确认"
+        },
+        {
+          "path": "modular_zubbers/code/modules/rimpoint_newfeatures/code/umbrella.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，无法确认"
+        },
+        {
+          "path": "modular_zubbers/icons/customization/body_markings/markings.dmi",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制资源，无 patch"
+        },
+        {
+          "path": "modular_zubbers/modules/plexagon_selfserve/code/plexagon_selfserve.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "打卡/寄存箱模块，TianGuan 自研，无 patch"
+        },
+        {
+          "path": "modular_zubbers/modules/plexagon_selfserve/code/shame_box.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "寄存箱模块，无 patch"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认是否含 lore 文案"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CrewConsoleBubbers.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "无 patch，需确认"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:57:09.233485+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "c673d19833bd1a03ed24caa3395464ab8c0c7547": {
+      "sha": "c673d19833bd1a03ed24caa3395464ab8c0c7547",
+      "short_sha": "c673d19833",
+      "author": "sernseek",
+      "committer_date": "2026-11-30T12:31:30+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "Allow TianGuan tendril chests to open without a key",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.7,
+      "reason": "该提交是 TianGuan 自研的 mining_balance 模块，让死灵城宝箱无需钥匙即可开启并防止重复生成战利品，属于与 lore 无关的 balance/玩法调整；changelog 为 TianGuan 归档文案。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 modular_tianguan/modules/mining_balance/code/mining_balance.dm 的 balance 改动并打 KEEP_FLAG；changelog 条目可保留或按品牌清理策略处理。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/mining_balance/code/mining_balance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 自研 balance 模块，与 lore 无关"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 归档 changelog，可保留"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:57:09.233506+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "4d2a90facff3d5145f444294e64a1f0a42cb5398": {
+      "sha": "4d2a90facff3d5145f444294e64a1f0a42cb5398",
+      "short_sha": "4d2a90facf",
+      "author": "sernseek",
+      "committer_date": "2026-11-30T12:34:35+08:00",
+      "audit_date": "2026-11-30",
+      "subject": "Use stable runtime keys for feedback translations",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "纯 i18n 键名稳定化：将临时语义键替换为哈希键，并同步 en/zh-Hans 翻译与 scopes 映射，涉及 dogtag 过敏提示、摇尾 emote、打卡寄存箱提示，均为通用界面文案，不绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/clothing/under/accessories/badges.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 键名替换"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/emote.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 键名替换"
+        },
+        {
+          "path": "modular_zubbers/modules/plexagon_selfserve/code/plexagon_selfserve.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 键名替换"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译键同步"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译键同步"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "scopes 映射同步"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译同步"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译同步"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:57:09.233515+00:00",
+      "batch": 3,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -7704,6 +8358,23 @@
         "prompt_tokens": 3905,
         "completion_tokens": 305,
         "total_tokens": 4210
+      }
+    },
+    "2026-11-30": {
+      "total": 6,
+      "decisions": {
+        "KEEP": 1,
+        "REMOVE": 1,
+        "KEEP_FLAG": 1,
+        "REVIEW": 3
+      },
+      "report": "docs/upstream-audit/reports/2026-11-30.md",
+      "audited_at": "2026-12-26T14:57:09.234356+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 39858,
+        "completion_tokens": 5366,
+        "total_tokens": 45224
       }
     }
   }
