@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-17",
+  "last_audited_date": "2026-12-18",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -14297,6 +14297,609 @@
       "audited_at": "2026-12-26T15:11:19.804109+00:00",
       "batch": 1,
       "diff_truncated": true
+    },
+    "0c727de815fe5618bb92a41b6f969c7cc6095d2a": {
+      "sha": "0c727de815fe5618bb92a41b6f969c7cc6095d2a",
+      "short_sha": "0c727de815",
+      "author": "yahvk",
+      "committer_date": "2026-12-19T00:10:27+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "还原纳米传讯顾问经验类型并取消仅限人类限制",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交同时修改了 TianGuan 专属的 star_jobs 岗位定义（nanotrasen_consultant 的 tianguan_stars_only 与经验/人类限制）和 changelog；岗位本身位于 modular_tianguan/modules/star_jobs，属于 TianGuan 星域岗位体系，但改动内容是通用经验类型与人类限制调整，边界不清。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工确认 nanotrasen_consultant 是否属于需移除的 TianGuan 星域岗位；若保留该岗位则保留经验/人类限制调整，否则连同 star_jobs 岗位定义一并移除，并删除对应 changelog 条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/star_jobs/code/star_jobs.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "nanotrasen_consultant 岗位定义，带 tianguan_stars_only 标记，需确认是否属于 TianGuan 星域 lore 岗位"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 条目描述该岗位调整，随岗位去留决定"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:26.685604+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "0a7012fda63394c41c664e2cf4fa65206eaea402": {
+      "sha": "0a7012fda63394c41c664e2cf4fa65206eaea402",
+      "short_sha": "0a7012fda6",
+      "author": "yahvk",
+      "committer_date": "2026-12-19T00:35:32+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "纳米传讯船员训练师改为仅限导师选择并调整经验类型为船员时长",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "提交新增 mentors_only 岗位限制机制（通用 job 系统、preferences、tgui、i18n），但目标岗位 nanotrasen_crew_trainer 定义在 modular_tianguan/modules/star_jobs，且多处改动挂在 TIANGUAN EDIT 区块并与 tianguan_stars_only 并列，属于 TianGuan 自研功能与星域岗位混合。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：mentors_only 通用机制（jobs.dm、job.dm、new_player.dm、jobmanagement.dm、station_traits.dm、PreferencesMenu、i18n）可作为 KEEP_FLAG 保留；nanotrasen_crew_trainer 岗位定义与 changelog 条目按 TianGuan 星域岗位处理。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/star_jobs/code/star_jobs.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "nanotrasen_crew_trainer 岗位定义，位于 TianGuan 星域岗位模块"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/jobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 JOB_NOT_MENTOR 常量，通用机制"
+        },
+        {
+          "path": "code/controllers/subsystem/job.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "mentors_only 检查逻辑，通用机制"
+        },
+        {
+          "path": "code/modules/client/preferences/middleware/jobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "向前端暴露 mentors_only/is_mentor"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "导师限制提示文本"
+        },
+        {
+          "path": "code/modules/modular_computers/file_system/programs/jobmanagement.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "mentors_only 岗位不可调整"
+        },
+        {
+          "path": "modular_skyrat/modules/station_traits/code/station_traits.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "溢出岗位跳过 mentors_only"
+        },
+        {
+          "path": "modular_zubbers/code/modules/jobs/_job.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 mentors_only 字段"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/CharacterPreferences/JobsPage.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 显示 Mentors Only"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型定义"
+        },
+        {
+          "path": "strings/i18n/en/_root.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "导师限制提示英文文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "导师限制提示中文翻译"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Mentors Only 文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Mentors Only 中文翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Mentors Only 中文翻译"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n scope 映射"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui scope 映射"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 条目涉及 TianGuan 星域岗位"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:26.685618+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "05c703be6678edb438d3d79c0b4787ca557c26f6": {
+      "sha": "05c703be6678edb438d3d79c0b4787ca557c26f6",
+      "short_sha": "05c703be66",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T00:50:17+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "fix(tianguan): fix forged samurai armor materials/quality (#225), DMRun pixel movement (#239), and modular earprotection",
+      "decision": "REMOVE",
+      "confidence": 0.7,
+      "reason": "提交主体是 DMRun 像素移动修复（code/modules/keybindings/bindings_atom.dm、code/modules/mob/mob_movement.dm 中的 #ifdef DMRUN 代码），属于需移除的 dmrun 内容；其余为 TianGuan 专属模块（samurai_equipment、uar_officer、faction_solfed）的修复，其中 uar_officer 与 faction_solfed 属 lore 相关模块。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除：删除 DMRun 相关 hunk（bindings_atom.dm、mob_movement.dm 的 #ifdef DMRUN 段），以及 modular_tianguan/modules/samurai_equipment、uar_officer、faction_solfed 中的改动；若 samurai_equipment 被判定为通用锻造玩法，可单独人工复核。",
+      "files": [
+        {
+          "path": "code/modules/keybindings/bindings_atom.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "删除 #ifdef DMRUN 的 dmrun_slow_step_mob 逻辑"
+        },
+        {
+          "path": "code/modules/mob/mob_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRun 像素移动修复，属 dmrun 代码"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_officer/code/uar_officer.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR officer 模块，lore 相关"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_solfed/code/equipment.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 新增 SolFed 阵营装备模块"
+        },
+        {
+          "path": "modular_tianguan/modules/samurai_equipment/code/samurai_equipment.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "TianGuan 专属锻造武士甲模块，需确认是否绑定 lore"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:26.685622+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "57334be0c3ef54e8a74faba0934283a94f78c85e": {
+      "sha": "57334be0c3ef54e8a74faba0934283a94f78c85e",
+      "short_sha": "57334be0c3",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T00:50:29+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "fix(gameplay,rendering): fix oversized HP, cyborg gripper/multi-z planes, reforging armor, and live runtime errors",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "提交内容为通用 gameplay/渲染 bug fix：Oversized 特质 HP 计算、cyborg apparatus 多 z 平面与重复 overlay、broken_flooring/mold_structures/mounted_machine_gun 平面赋值、锻造护甲 reforging 参数错误，以及大量空引用/除零/运行时错误防护（action_group、item_attack、ambience、storage、hypospray、energy、hierophant、tgui_say 等）。均为上游/通用代码修复，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/action_group.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "空引用防护，通用修复"
+        },
+        {
+          "path": "code/_onclick/item_attack.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hit_bodypart 空引用防护"
+        },
+        {
+          "path": "code/controllers/subsystem/ambience.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "area 为空时防护"
+        },
+        {
+          "path": "code/datums/actions/action.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "button 空引用防护"
+        },
+        {
+          "path": "code/datums/components/toggle_attached_clothing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "overlay 空引用防护"
+        },
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hud_used 空引用防护"
+        },
+        {
+          "path": "code/game/objects/items/robot/items/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cyborg apparatus 渲染修复"
+        },
+        {
+          "path": "code/game/objects/structures/broken_flooring.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "多 z 平面赋值修复"
+        },
+        {
+          "path": "code/modules/antagonists/blood_worm/actions/cocoon.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "除零与类型防护"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/atmosmachinery.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "nodes.Find 索引防护"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ui 空引用防护"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "QDELETED/client 防护"
+        },
+        {
+          "path": "code/modules/mob/dead/observer/observer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "view_size 空引用防护"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/carbon.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "chest bodypart 空引用防护"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/human_update_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "appearance 空引用防护"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/life.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "blood_type 空引用防护"
+        },
+        {
+          "path": "code/modules/mob/living/living.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "maxHealth 除零防护"
+        },
+        {
+          "path": "code/modules/mob/living/silicon/robot/robot_model.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "do_smoke 参数名修复"
+        },
+        {
+          "path": "code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "GLOBAL_PROC_REF 修复"
+        },
+        {
+          "path": "code/modules/projectiles/guns/energy.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cell 空引用与除零防护"
+        },
+        {
+          "path": "code/modules/reagents/reagent_containers/hypospray.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "reagents 空引用防护"
+        },
+        {
+          "path": "code/modules/tgui_input/say_modal/speech.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui_say 立即派发修复"
+        },
+        {
+          "path": "modular_skyrat/modules/blueshield/code/clothing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 组件参数修复"
+        },
+        {
+          "path": "modular_skyrat/modules/clock_cult/code/items/clothing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 组件参数修复"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/worn_overlays.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "overlay 空引用防护"
+        },
+        {
+          "path": "modular_skyrat/modules/faction/code/radio.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 组件参数修复"
+        },
+        {
+          "path": "modular_skyrat/modules/hop_drip/code/head_of_personnel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 组件参数修复"
+        },
+        {
+          "path": "modular_skyrat/modules/mold/code/mold_structures.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "多 z 平面赋值修复"
+        },
+        {
+          "path": "modular_skyrat/modules/moretraitoritems/code/headset.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 组件参数修复（patch 省略，按提交主题推断）"
+        },
+        {
+          "path": "modular_skyrat/modules/mounted_machine_gun/code/mounted_machine_gun.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "多 z 平面赋值修复（patch 省略）"
+        },
+        {
+          "path": "modular_skyrat/modules/reagent_forging/code/_DEFINES.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "锻造护甲修复（patch 省略）"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/new_player.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "new_player 防护（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/datums/bodypart_overlays/mutant_bodypart_overlay.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "overlay 防护（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/game/objects/items/robot/items/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cyborg storage 渲染修复（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/modules/jobs/job_types/nanotrasen_consultant.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 参数修复（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/modules/security/secmed/security_medic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 参数修复（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/modules/syndicate_offstation/comms/radio_encryption.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 参数修复（patch 省略）"
+        },
+        {
+          "path": "modular_zubbers/code/modules/vitezstvi_mercs/radio.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "earprotection 参数修复（patch 省略）"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/traits/neutral/oversized.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Oversized 特质 HP 修复（patch 省略）"
+        },
+        {
+          "path": "modular_zzplurt/code/game/objects/items/devices/cyborg_modules/general_modules.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cyborg 模块修复（patch 省略）"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/living.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "living 运行时错误防护（patch 省略）"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/surgery/organs/taur.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "taur spawn 防护（patch 省略）"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:40.400984+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "9e3fabebfe7ff4aae88979671f49d8bba394a6b7": {
+      "sha": "9e3fabebfe7ff4aae88979671f49d8bba394a6b7",
+      "short_sha": "9e3fabebfe",
+      "author": "mohu19",
+      "committer_date": "2026-12-19T01:00:33+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "sponsor_loadout_items：第一届绘画接龙奖品（3 只玩偶 + 时装 + 蓝红球系列服装）",
+      "decision": "REMOVE",
+      "confidence": 0.97,
+      "reason": "提交为 TianGuan 赞助/奖品内容：第一届绘画接龙获奖者专属玩偶与时装（ckey 白名单 + private_ckey_lock）、赞助者专属「蓝红球」系列服装（donator_only），以及配套图标、tgstation.dme include、赞助 loadout 单元测试和天关更新日志。属于明确要移除的赞助/奖品/品牌功能。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/sponsor_loadout_items/code/sponsor_paint_chain.dm、对应 icons（clothing_items.dmi、clothing_worn.dmi、plushies.dmi 新增部分）、tgstation.dme 中新增 include 行、code/modules/unit_tests/~tianguan/sponsor_loadout.dm 中新增断言，以及 html/changelogs/tianguan/archive/2026-12.yml 中该条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/code/sponsor_paint_chain.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助/奖品玩偶与服装定义，含 ckey 白名单与 donator_only"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/icons/clothing_items.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "奖品/赞助服装图标"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/icons/clothing_worn.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "奖品/赞助服装穿戴态图标"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/icons/plushies.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "追加的奖品玩偶图标"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "移除新增的 sponsor_paint_chain.dm include 行"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/sponsor_loadout.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者/获奖者奖品断言"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "天关赞助奖品更新日志条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:40.401000+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "9d24a7100926be8d4cd2ffdbb1993b15adac4e57": {
+      "sha": "9d24a7100926be8d4cd2ffdbb1993b15adac4e57",
+      "short_sha": "9d24a71009",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T01:11:51+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "fix(hot-reload): retain legacy dmrun_slow_step client vars for live hot-reload",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交在 code/modules/mob/mob_movement.dm 中新增 #ifdef DMRUN 块，保留 dmrun_slow_step 相关 client 变量以兼容热重载。属于明确要移除的 dmrun 相关代码。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 mob_movement.dm 中新增的 #ifdef DMRUN 块（dmrun_slow_step_mob/loc/dir/x/y 变量）。",
+      "files": [
+        {
+          "path": "code/modules/mob/mob_movement.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "#ifdef DMRUN 下的 dmrun_slow_step 兼容变量"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:40.401003+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "16db64ff0255d0a0c20e4ef533c8e68140be95fe": {
+      "sha": "16db64ff0255d0a0c20e4ef533c8e68140be95fe",
+      "short_sha": "16db64ff02",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T01:11:52+08:00",
+      "audit_date": "2026-12-18",
+      "subject": "fix(hot-reload): retain organ_storage stored_underlay var and update_overlays proc for live hot-reload",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "提交在 code/game/objects/items/robot/items/storage.dm 中为 organ_storage 保留 stored_underlay 变量与 update_overlays 过程，用于热重载兼容；不涉及 dmrun、lore 或赞助内容，属于通用代码兼容性修复。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "code/game/objects/items/robot/items/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "organ_storage 热重载兼容变量与过程"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:12:40.401006+00:00",
+      "batch": 2,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -14689,6 +15292,23 @@
         "prompt_tokens": 12177,
         "completion_tokens": 1708,
         "total_tokens": 13885
+      }
+    },
+    "2026-12-18": {
+      "total": 7,
+      "decisions": {
+        "KEEP": 2,
+        "REMOVE": 3,
+        "KEEP_FLAG": 0,
+        "REVIEW": 2
+      },
+      "report": "docs/upstream-audit/reports/2026-12-18.md",
+      "audited_at": "2026-12-26T15:12:40.401456+00:00",
+      "batches": 2,
+      "usage": {
+        "prompt_tokens": 26517,
+        "completion_tokens": 4595,
+        "total_tokens": 31112
       }
     }
   }
