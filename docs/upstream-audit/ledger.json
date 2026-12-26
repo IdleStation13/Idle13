@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-19",
+  "last_audited_date": "2026-11-20",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -2078,6 +2078,765 @@
       "audited_at": "2026-12-26T14:26:14.859310+00:00",
       "batch": 1,
       "diff_truncated": false
+    },
+    "0a199c77ba355c30402bd73bd55624fc54492e95": {
+      "sha": "0a199c77ba355c30402bd73bd55624fc54492e95",
+      "short_sha": "0a199c77ba",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T14:38:19+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix: restore heterochromia customization and malf APC discounts",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复异色瞳 quirk 的偏好注册与信号注册，以及 malf AI 的 APC 折扣逻辑，均为通用 gameplay bug fix，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/datums/quirks/neutral_quirks/heretochromatic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复异色瞳 quirk 的信号注册与常量数据。"
+        },
+        {
+          "path": "code/modules/client/preferences/heterochromatic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复异色瞳偏好分类与应用逻辑。"
+        },
+        {
+          "path": "code/modules/mob/living/silicon/ai/ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 malf AI 的 APC 折扣与 UI 刷新。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:07.148180+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "3a3a2abc1913b4a22afd3447a30a3ed42dcbc928": {
+      "sha": "3a3a2abc1913b4a22afd3447a30a3ed42dcbc928",
+      "short_sha": "3a3a2abc19",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T14:38:58+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix(tianguan): restore crew species, lunchboxes, UAR HUDs and malf purchasing",
+      "decision": "REVIEW",
+      "confidence": 0.9,
+      "reason": "混合提交：包含通用修复（异色瞳、malf 购买、lunchbox 等），也包含 TianGuan 专属的 crew species（Rogue/golemweak）、tianguan_stars_only 物种限制、UAR HUD 与 UAR 补给包等 lore 绑定内容，且 diff 被截断，无法完整判断。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用修复与 lunchbox 等非 lore 功能；移除或单独审查 modular_tianguan/modules/crew_species、tianguan_stars_only 限制、UAR HUD/补给包相关改动及对应 i18n 文本。",
+      "files": [
+        {
+          "path": "code/__DEFINES/is_helpers.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 isrogue 宏，绑定 Rogue 物种。"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/species.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 golemweak/abductorweak 物种常量。"
+        },
+        {
+          "path": "code/modules/client/preferences/species.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 tianguan_stars_only 物种限制逻辑。"
+        },
+        {
+          "path": "config/game_options.txt",
+          "lore_related": true,
+          "action": "review",
+          "note": "启用 fly 及新增 abductorweak/golemweak/dullahan 回合起始种族。"
+        },
+        {
+          "path": "modular_tianguan/modules/crew_species/golemweak.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 专属 crew species。"
+        },
+        {
+          "path": "modular_tianguan/modules/crew_species/rogue.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Rogue 物种及 lore 描述。"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_marine_modsuit/code/uar_marine_modsuit.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR marine modsuit HUD 图标。"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_officer/code/uar_officer.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR officer HUD 与 UAR 国旗补给包。"
+        },
+        {
+          "path": "modular_tianguan/modules/lunchbox/lunchbox.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "lunchbox 功能本身非 lore，但需确认是否含 TianGuan 专属内容。"
+        },
+        {
+          "path": "modular_tianguan/modules/lunchbox/items.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "lunchbox 物品定义，需确认是否含 lore 文本。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/jobs/_job.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "对 Rogue/golemweak/dullahan 的职业限制。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "包含 Rogue lore 文本与 lunchbox 文本，需拆分。"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "lunchbox 物品描述文本。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "对应中文 lore 文本，需拆分。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "对应中文物品文本。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/character_preferences/tianguan/lunchbox.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "lunchbox 偏好 UI。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/CharacterPreferences/SpeciesPage.tsx",
+          "lore_related": true,
+          "action": "review",
+          "note": "物种页面 tianguan_stars_only 显示逻辑。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:07.148199+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "2231d2c1b710d718bbe770af078b1c4d94e3eeb0": {
+      "sha": "2231d2c1b710d718bbe770af078b1c4d94e3eeb0",
+      "short_sha": "2231d2c1b7",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T17:36:20+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix: equip ghost roles once when applying player loadouts",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复 ghost role 应用玩家 loadout 时重复装备的问题，属于通用 mob_spawn 逻辑修复，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/mob_spawn/mob_spawn.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为 equip 增加 use_loadout 参数并避免重复装备。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/mob_spawn/mob_spawn.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调整 ghost role 装备流程，确保只装备一次。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:07.148204+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "aa9c46d989ac23d278d591c709e30f10de6f375b": {
+      "sha": "aa9c46d989ac23d278d591c709e30f10de6f375b",
+      "short_sha": "aa9c46d989",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T21:42:17+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "feat(tts): let CentCom tune round-local announcement and machine voices",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "该提交为 TTS 音色系统增加“本轮内由中央指挥部设置广播/计算机/售货机/交通设备音色”的功能，属于 TianGuan 自研的 QoL/管理工具，不涉及 UAR、Heliostatic、天关之星等 lore 内容；但 diff 被截断，station_voices.dm 后半部分未完整展示，无法完全确认是否夹带 lore 文本。",
+      "keep_flag_reason": "TianGuan 自研的 TTS 音色配置工具，与 lore 无关，可先标记保留。",
+      "suggested_action": "保留该提交；人工复核 modular_zh/modules/tts_expression/code/station_voices.dm 被截断部分，确认无 lore 绑定文本后再决定是否长期保留。",
+      "files": [
+        {
+          "path": "code/__DEFINES/~zh_defines/tts_expression.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增音色分组常量，通用 TTS 功能。"
+        },
+        {
+          "path": "code/__HELPERS/tts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用 announcement_voice 解析音色，通用逻辑。"
+        },
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通讯台新增 stationVoices 动作与权限字段。"
+        },
+        {
+          "path": "code/game/objects/items/devices/radio/radio.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机器直接发射时补充 TTS 标识，通用修复。"
+        },
+        {
+          "path": "code/game/say.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "引入 base_tts_voice 钩子，通用 TTS 重构。"
+        },
+        {
+          "path": "code/modules/shuttle/mobile_port/variants/arrivals.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为抵达穿梭机控制台设置音色分组。"
+        },
+        {
+          "path": "modular_zh/modules/tts_expression/code/station_voices.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增音色覆盖逻辑，diff 截断，需人工确认后半部分无 lore 内容。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音色设置界面英文文案。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增界面按钮英文文案。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 文案作用域登记。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音色设置界面中文翻译。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增界面按钮中文翻译。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "包含新增 station_voices.dm。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/index.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通讯台新增音色设置按钮。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 canSetStationVoices 字段类型。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:16.421659+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "3be867df256f40146e610ee9024c22b2bb9a5981": {
+      "sha": "3be867df256f40146e610ee9024c22b2bb9a5981",
+      "short_sha": "3be867df25",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T21:49:54+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix(tianguan): stop oversized crew trampling other characters",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.8,
+      "reason": "修复超大号角色移动时踩踏其他角色的通用 gameplay bug，逻辑本身与 lore 无关；但新增 proc 放在 modular_tianguan/modules/crew_species/trampling.dm，属于 TianGuan 自研模块命名空间。",
+      "keep_flag_reason": "TianGuan 自研的 balance/玩法修复，不绑定 lore。",
+      "suggested_action": "保留该提交；后续可考虑将 tianguan_cannot_trample 重命名或移入通用模块以去除 TianGuan 命名痕迹。",
+      "files": [
+        {
+          "path": "code/datums/components/squashable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "踩踏前检查 tianguan_cannot_trample，通用修复。"
+        },
+        {
+          "path": "modular_tianguan/modules/crew_species/trampling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 TRAIT_OVERSIZED 踩踏限制 proc，无 lore 内容。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/resize/resizing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "resize 踩踏逻辑加入限制检查。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "包含新增 trampling.dm。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:16.421672+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "3f8286e742441bbc148586fd460e1d0d1545f387": {
+      "sha": "3f8286e742441bbc148586fd460e1d0d1545f387",
+      "short_sha": "3f8286e742",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T22:04:36+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "docs: backfill the SPLURT localization changelog and document the release step",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "提交主体是 SPLURT 汉化更新日志与维护文档，属于通用翻译/文档；但 AGENTS.md 明确提到 TianGuan13-splurt 同步流程，且 changelog 条目中混有“中央指挥部音色设置”等 TianGuan 自研功能记录，需人工判断是否保留 TianGuan 相关说明。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 AGENTS.md 与 changelog 中的通用汉化条目；人工检查并决定是否删除或改写涉及 TianGuan13-splurt 同步流程的说明。",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "lore_related": false,
+          "action": "review",
+          "note": "仓库维护文档，含 TianGuan13-splurt 同步流程说明，需人工判断。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "汉化更新日志，含通用条目与 TianGuan 自研功能记录，需拆分判断。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:16.421675+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "4fcffce68f9d165edcad72953e334ed4d5f3a4a8": {
+      "sha": "4fcffce68f9d165edcad72953e334ed4d5f3a4a8",
+      "short_sha": "4fcffce68f",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T22:04:49+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "docs(tianguan): record station changes in the in-game changelog",
+      "decision": "REMOVE",
+      "confidence": 0.85,
+      "reason": "该提交仅向汉化更新日志追加“天关”条目，内容明确包含天关之星、赞助配装、团结联盟（UAR）装备、世界社会主义共和国国旗、UAR HUD 图标等 TianGuan lore 与赞助内容，属于应移除的品牌/lore 文本。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 html/changelogs/localization/archive/2026-11.yml 中所有“sernseek（天关）”条目；若需保留其中通用 bugfix（如超大号角色踩踏修复），应改写为不含 TianGuan lore 的通用描述。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增天关条目含天关之星、赞助配装、UAR、世界社会主义共和国国旗等 lore 内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:16.421677+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "bacffb13058cc5bf73754930f2650465f5d7687a": {
+      "sha": "bacffb13058cc5bf73754930f2650465f5d7687a",
+      "short_sha": "bacffb1305",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T22:17:30+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "feat(tts): integrate station voice routing into the communications console",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "该提交把 TTS 站内音色路由整合进通讯台，属于 TianGuan 自研的 QoL/UI 功能，未绑定 UAR、Heliostatic 等 lore；但涉及 SStts 与 station_voices 模块，需后续确认是否保留整套 TTS 功能。",
+      "keep_flag_reason": "TianGuan 自研的通讯台音色设置 UI/交互增强，与 lore 无关，暂保留待定。",
+      "suggested_action": "保留该提交；后续若决定移除 TTS 站内音色功能，再整体回退 communications.dm、station_voices.dm、StationVoiceConsole.tsx 及相关 i18n。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通讯台接入 station_voices tgui 编辑器，属通用 UI 集成。"
+        },
+        {
+          "path": "modular_zh/modules/tts_expression/code/station_voices.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 自研 TTS 站内音色编辑逻辑，未绑定 lore。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/StationVoiceConsole.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增音色控制台界面组件。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/index.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通讯台界面接入音色编辑器。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/Main.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "主页面增加音色设置按钮。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型扩展，配合音色编辑器。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增音色界面英文文案。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增音色界面中文文案。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文文案同步。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 StationVoiceConsole 文案作用域。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除旧音色选择弹窗文案，随新 UI 调整。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除旧音色选择弹窗中文文案。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文更新日志，描述通用 QoL 改动。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:27.057471+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "91db0136b67fee9729d76c6ebeaf2c499dad0c5f": {
+      "sha": "91db0136b67fee9729d76c6ebeaf2c499dad0c5f",
+      "short_sha": "91db0136b6",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T22:18:56+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "feat(tianguan): remove the plant DNA manipulator and its construction paths",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "reason": "提交移除植物 DNA 操纵器及其电路板、研究设计和地图刷新点，属于通用 gameplay 内容删减/平衡调整，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交；地图 dmm 的删除项与代码删除一致，无需额外处理。",
+      "files": [
+        {
+          "path": "modular_zubbers/code/modules/hydroponics/gene_modder.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除 plantgenes 机器实现，通用 gameplay 调整。"
+        },
+        {
+          "path": "modular_zubbers/code/game/objects/items/circuitboards/machine_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除植物 DNA 操纵器电路板定义。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/research/designs/machine_board_designs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除对应研究设计。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/research/techweb/all_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "从科技树移除 plantgene 设计。"
+        },
+        {
+          "path": "modular_zubbers/code/game/objects/effects/spawners/random/moonstation_random.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除随机刷新点中的 plantgenes。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清理已删除机器的 i18n 作用域。"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清理已删除类型的 i18n 映射。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文更新日志，描述通用移除。"
+        },
+        {
+          "path": "_maps/RandomRuins/IceRuins/bubberstation/icemoon_interdyne.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/LavaRuins/bubberstation/lavaland_dauntless.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/LavaRuins/bubberstation/lavaland_surface_seed_vault_bubber.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/LavaRuins/zzplurt/lavaland_surface_seed_vault_splurt.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/SpaceRuins/bubberstation/space_dauntless.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/SpaceRuins/skyrat/port_tarkon.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/RandomRuins/SpaceRuins/splurt/allamericandiner.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/bubber/automapper/templates/IceBoxStation/iceboxstation_persistence.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图模板移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/bubber/automapper/templates/lavaland/lavaland_persistence.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图模板移除 plantgenes 实例。"
+        },
+        {
+          "path": "_maps/map_files/CardinalStation/CardinalStation.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图移除 plantgenes 实例。"
+        },
+        {
+          "path": "bubber_archive/Limastation/LimaStation.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "归档地图移除 plantgenes 实例。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:27.057481+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "a8dd3a5265d0c8181f9635278a3c71859a481bcf": {
+      "sha": "a8dd3a5265d0c8181f9635278a3c71859a481bcf",
+      "short_sha": "a8dd3a5265",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T22:56:45+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix(tts): require authorized console login and repair private previews",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.7,
+      "reason": "该提交修复 TTS 站内音色设置的控制台登录授权与私有试听问题，属于 TianGuan 自研 TTS 功能的 bug fix，未绑定 lore；但依赖 station_voices 模块，需与前一提交一并决定去留。",
+      "keep_flag_reason": "TianGuan 自研 TTS 音色功能的授权与试听修复，与 lore 无关，暂保留待定。",
+      "suggested_action": "保留该提交；若后续移除 TTS 站内音色功能，则连同 communications.dm、station_voices.dm、CommunicationsConsole 界面和测试一并回退。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复通讯台 authenticated 状态与音色设置授权判断。"
+        },
+        {
+          "path": "modular_zh/modules/tts_expression/code/station_voices.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "要求登录且具备 CentCom 权限，并修复私有试听 identifier。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/index.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅在已认证且授权时显示音色编辑器。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/authentication.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增授权显示逻辑测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文更新日志，描述通用 bug fix。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:27.057484+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "06486e877afdbd69a5eee82759997557ce69604d": {
+      "sha": "06486e877afdbd69a5eee82759997557ce69604d",
+      "short_sha": "06486e877a",
+      "author": "sernseek",
+      "committer_date": "2026-11-20T23:09:33+08:00",
+      "audit_date": "2026-11-20",
+      "subject": "fix(tts): keep prerecorded announcer speech out of voiced broadcasts",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "提交修复的是 TianGuan 自研的 TTS 广播系统（ZH EDIT 标记的 tts_queue_global_announcement、tts_priority_announcement_cue、tts_sound_is_announcer_speech 等），让预录播报人声不与合成语音叠加。该功能不绑定 UAR/Heliostatic 等 lore，属于天关自研的 QoL/音频功能，但并非上游通用修复，因此打标记保留。",
+      "keep_flag_reason": "TianGuan 自研 TTS 广播与播报员音色系统的行为修复，与 lore 无关。",
+      "suggested_action": "整体保留；后续若决定移除 TianGuan TTS 模块，则连同 code/__HELPERS/tts.dm、priority_announce.dm 中的 ZH EDIT 块、ticker.dm 的 welcome TTS 逻辑及 unit_tests/~zh/tts_controls.dm 一并处理。",
+      "files": [
+        {
+          "path": "code/__HELPERS/priority_announce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ZH EDIT 块内的 TTS 广播队列与提示音替换逻辑，属天关自研 TTS 功能。"
+        },
+        {
+          "path": "code/__HELPERS/tts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "重写 tts_sound_is_announcer_speech 以按实际音频文件分类播报人声，纯 TTS 功能。"
+        },
+        {
+          "path": "code/controllers/subsystem/ticker.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "开局欢迎广播按玩家 TTS 监听列表选择提示音或原声。"
+        },
+        {
+          "path": "code/datums/announcers/_announcer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 announcement_sound 解析播报员音色与 TTS 提示音，通用播报员逻辑扩展。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tts_controls.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应 TTS 行为的单元测试更新。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目，描述 TTS 广播修复，非 lore 文案。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:27:31.034589+00:00",
+      "batch": 4,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -2147,6 +2906,23 @@
         "prompt_tokens": 14468,
         "completion_tokens": 1813,
         "total_tokens": 16281
+      }
+    },
+    "2026-11-20": {
+      "total": 11,
+      "decisions": {
+        "KEEP": 3,
+        "REMOVE": 1,
+        "KEEP_FLAG": 5,
+        "REVIEW": 2
+      },
+      "report": "docs/upstream-audit/reports/2026-11-20.md",
+      "audited_at": "2026-12-26T14:27:31.035035+00:00",
+      "batches": 4,
+      "usage": {
+        "prompt_tokens": 48547,
+        "completion_tokens": 5655,
+        "total_tokens": 54202
       }
     }
   }
