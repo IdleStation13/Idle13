@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-17",
+  "last_audited_date": "2026-11-18",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -1133,6 +1133,720 @@
       "audited_at": "2026-12-26T14:23:05.621283+00:00",
       "batch": 4,
       "diff_truncated": true
+    },
+    "f623039ba5812257df9e871b9b88b2ea851fe61f": {
+      "sha": "f623039ba5812257df9e871b9b88b2ea851fe61f",
+      "short_sha": "f623039ba5",
+      "author": "sernseek",
+      "committer_date": "2026-11-18T17:37:02+08:00",
+      "audit_date": "2026-11-18",
+      "subject": "i18n: unify Nanotrasen translations and fix production display misses",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主题为 i18n 统一 Nanotrasen 翻译并修复生产显示遗漏；可见 diff 是通用管道显示名本地化、candidate_poll 模板替换、实验提示 LANG 化、i18n 目录/测试与翻译表更新，未出现 TianGuan lore、赞助或 dmrun/13.5 内容。部分大文件 patch 被省略，但路径均为通用 i18n 资源。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；合并前可抽查 strings/i18n/zh-Hans/obj.json 等被省略 patch 的翻译条目，确认没有 TianGuan 独有 lore 文案混入。",
+      "files": [
+        {
+          "path": "code/_globalvars/pipe_info.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用管道显示名本地化 proc。"
+        },
+        {
+          "path": "code/datums/candidate_poll.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复候选投票模板本地化与角色替换顺序。"
+        },
+        {
+          "path": "code/game/machinery/pipe/pipe_dispenser.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管道分配器改用 display_name 本地化显示。"
+        },
+        {
+          "path": "code/game/objects/items/rcd/RPD.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPD 配方显示名改用通用本地化接口。"
+        },
+        {
+          "path": "code/modules/experisci/experiment/types/ordnance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "实验进度提示改为 LANG 调用。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 生产遗漏回归测试。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册 pipe_recipe_labels 翻译域。"
+        },
+        {
+          "path": "strings/i18n/pipe_recipe_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用管道配方中文标签。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用实验提示英文模板。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 文案翻译条目。"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图区域名翻译条目，未见 TianGuan 专属 lore。"
+        },
+        {
+          "path": "strings/i18n/en/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图描述翻译条目。"
+        },
+        {
+          "path": "strings/i18n/en/_tastes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用味觉文案翻译条目。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 datum 文案翻译条目。"
+        },
+        {
+          "path": "strings/i18n/en/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 mob 文案翻译条目。"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 obj 文案翻译条目。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n scope 映射更新。"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 类型变量翻译表更新，patch 被省略但属通用 i18n 资源。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文地图描述翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文地图区域名翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文根翻译表更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_tastes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文味觉翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 UI 杂项翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/area.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文区域翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/atom.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 atom 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 datum 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文手册/实验提示翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 mob 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 obj 翻译更新，patch 不可用但属通用 i18n 资源。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 TGUI 翻译更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/search.test.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI i18n 搜索测试。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译表更新。"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机器翻译术语表更新。"
+        },
+        {
+          "path": "tools/i18n/mt/i18n-mt.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 机器翻译工具更新。"
+        },
+        {
+          "path": "tools/i18n/src/extract.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 提取工具更新。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:24:47.133146+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "ad3637f3d0003aa370a8d31c692d1b329192c7a8": {
+      "sha": "ad3637f3d0003aa370a8d31c692d1b329192c7a8",
+      "short_sha": "ad3637f3d0",
+      "author": "sernseek",
+      "committer_date": "2026-11-18T17:38:40+08:00",
+      "audit_date": "2026-11-18",
+      "subject": "i18n: unify Nanotrasen translations and fix production display misses",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主题为 i18n 统一 Nanotrasen 翻译并修复生产显示遗漏；可见 diff 主要是通用管道名称本地化、candidate_poll 角色模板本地化、实验提示 LANG 化、i18n 目录/测试/工具更新，未发现 UAR、Heliostatic、TianGuan 世界观或赞助内容。部分文件 patch 被截断，但整体属于通用翻译与显示修复。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。若后续人工复核发现 zh-Hans 或 type_vars 等未展示 diff 中含 TianGuan 独有 lore 文案，再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/_globalvars/pipe_info.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用管道显示名本地化 proc。"
+        },
+        {
+          "path": "code/datums/candidate_poll.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复候选投票响应模板本地化与角色替换顺序。"
+        },
+        {
+          "path": "code/game/machinery/pipe/pipe_dispenser.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管道分配器改用本地化显示名。"
+        },
+        {
+          "path": "code/game/objects/items/rcd/RPD.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPD 管道配方显示名本地化。"
+        },
+        {
+          "path": "code/modules/experisci/experiment/types/ordnance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "实验进度提示改为 LANG 调用。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 生产遗漏回归测试。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册通用管道标签翻译域。"
+        },
+        {
+          "path": "strings/i18n/pipe_recipe_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用管道配方中文翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图描述英文映射补充。"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图区域名英文映射补充。"
+        },
+        {
+          "path": "strings/i18n/en/_tastes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用味觉词条补充。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 文案补充。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 datum 文案英文映射补充。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增实验发布论文提示的英文模板。"
+        },
+        {
+          "path": "strings/i18n/en/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 mob 描述英文映射补充。"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用物品描述英文映射补充。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n scope 映射更新。"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型变量翻译映射更新；patch 未展示，按提交主题判断为通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文地图描述翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文地图区域名翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文根翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_tastes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文味觉词条更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 UI 文案更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/area.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文区域翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/atom.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 atom 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 datum 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文实验提示模板更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 mob 翻译更新。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文物品翻译更新；patch 未展示，按提交主题判断为通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 TGUI 翻译更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/search.test.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI i18n 搜索测试更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译更新。"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机器翻译术语表更新。"
+        },
+        {
+          "path": "tools/i18n/mt/i18n-mt.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 机器翻译工具更新。"
+        },
+        {
+          "path": "tools/i18n/src/extract.rs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 提取工具更新。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:24:55.875909+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "3257fb2bd82ab9178b15c72605161ca8d8b4dfed": {
+      "sha": "3257fb2bd82ab9178b15c72605161ca8d8b4dfed",
+      "short_sha": "3257fb2bd8",
+      "author": "sernseek",
+      "committer_date": "2026-11-18T21:36:45+08:00",
+      "audit_date": "2026-11-18",
+      "subject": "i18n: restore the SPLURT changelog and localize the upstream events",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主体是更新日志资产加载重构、SPLURT 归档恢复、i18n 字符串与中文翻译，以及对应单元测试；未发现 TianGuan lore、赞助或 dmrun/13.5 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；其中 changelog 资产重构、SPLURT 归档支持、i18n 文案和测试均按通用 i18n/构建修复处理。",
+      "files": [
+        {
+          "path": "code/datums/changelog/changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志日期枚举与归档读取重构，通用功能。"
+        },
+        {
+          "path": "code/modules/asset_cache/asset_list.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 资产注册逻辑重构，支持多归档。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/localization_changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化更新日志单元测试，通用测试。"
+        },
+        {
+          "path": "html/changelogs/localization/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "汉化更新日志说明，非 TianGuan lore。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "汉化更新日志条目。"
+        },
+        {
+          "path": "html/changelogs/localization/upstream/zh-Hans/2026-11.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "上游更新日志中文翻译。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 资产类型调整。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/asset_cache/asset_list.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SPLURT 归档资产注册适配。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/basic/vermin/cockroach/clownroach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "玩家可见字符串改为 LANG()，通用 i18n。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/storyteller/event_defines/moderate/plague_rift/plague_rift_event.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "事件公告字符串改为 LANG()，通用 i18n。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/storyteller/event_defines/moderate/vent_clog_custom.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员事件配置字符串改为 LANG()，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 i18n 英文字符串。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 i18n 英文字符串。"
+        },
+        {
+          "path": "strings/i18n/en/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 i18n 英文字符串。"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 i18n 英文字符串。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 i18n 英文字符串。"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n scope 元数据。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui i18n scope 元数据。"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 类型变量元数据。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文字符串。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文字符串。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文字符串。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文字符串。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文字符串。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文字符串。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志界面适配，通用 UI。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志界面测试。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志界面适配，通用 UI。"
+        },
+        {
+          "path": "tools/i18n/changelog-mt.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志机器翻译工具调整。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:25:03.095901+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "8f662e9d1adf98be6f0d86f96819404a2d9668d8": {
+      "sha": "8f662e9d1adf98be6f0d86f96819404a2d9668d8",
+      "short_sha": "8f662e9d1a",
+      "author": "sernseek",
+      "committer_date": "2026-11-18T21:39:15+08:00",
+      "audit_date": "2026-11-18",
+      "subject": "i18n: link the NovaSector localization archive from the changelog",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "仅新增更新日志界面中的 NovaSector 汉化历史链接及对应 i18n 文案和测试，属于通用 i18n/UI 改动，不涉及 TianGuan lore、赞助或 dmrun/13.5。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增链接文案英文条目。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 tgui scope 映射。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增链接文案中文条目。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文文案。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试链接地址。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志界面新增 NovaSector 汉化历史链接。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:25:03.095921+00:00",
+      "batch": 3,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -1168,6 +1882,23 @@
         "prompt_tokens": 73928,
         "completion_tokens": 6877,
         "total_tokens": 80805
+      }
+    },
+    "2026-11-18": {
+      "total": 4,
+      "decisions": {
+        "KEEP": 4,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-11-18.md",
+      "audited_at": "2026-12-26T14:25:03.096505+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 35451,
+        "completion_tokens": 4552,
+        "total_tokens": 40003
       }
     }
   }
