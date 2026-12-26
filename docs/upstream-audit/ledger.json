@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-30",
+  "last_audited_date": "2026-12-01",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -8153,6 +8153,3531 @@
       "audited_at": "2026-12-26T14:57:09.233515+00:00",
       "batch": 3,
       "diff_truncated": true
+    },
+    "f47c10d5f6c18aece48b39415596774bf53437bd": {
+      "sha": "f47c10d5f6c18aece48b39415596774bf53437bd",
+      "short_sha": "f47c10d5f6",
+      "author": "mohu19",
+      "committer_date": "2026-12-01T11:51:34+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "quirk：删除「不死」特质（社区投票 RFC #30 通过） (#36)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "删除「不死」特质是社区投票通过的通用平衡性改动，涉及 modular_zzplurt 的 quirk 与 modular_zubbers 的 quirk 覆盖逻辑，不绑定 TianGuan lore；新增的空值守卫属于通用健壮性修复。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；TIANGUAN EDIT 标记可保留或改为通用注释，不影响功能。",
+      "files": [
+        {
+          "path": "code/modules/client/preferences.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "validate_quirks 空值守卫，通用健壮性修复"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/bandaged_species_change.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除已移除特质的单元测试"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 条目，无 lore 内容"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/processing/quirks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 keep_undeath 特例并加空值守卫"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/quirks/neutral_quirks/undead.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除被投票移除的特质定义"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除对应 include"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "5/6 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:09.580058+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "b2cb384c6efbaa965bd8524e4d25cd6053553459": {
+      "sha": "b2cb384c6efbaa965bd8524e4d25cd6053553459",
+      "short_sha": "b2cb384c6e",
+      "author": "mohu19",
+      "committer_date": "2026-12-01T11:52:16+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "synth：合成人充电提速（RFC #47）——收敛速度 ×3 + 充电站 ×3 (#37)",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.8,
+      "reason": "合成人充电提速是 TianGuan 自研的数值平衡调整（RFC #47），不涉及 UAR/Heliostatic 等 lore 内容，属于天关特有 balance 模块。",
+      "keep_flag_reason": "TianGuan 自研的合成人充电数值平衡，与 lore 无关",
+      "suggested_action": "保留改动并打 KEEP_FLAG 标记，后续再决定是否并入通用平衡。",
+      "files": [
+        {
+          "path": "code/__DEFINES/~skyrat_defines/synth_defines.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增充电倍率 define"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 条目"
+        },
+        {
+          "path": "modular_skyrat/modules/synths/code/bodyparts/power_cord.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "接口工具充电收敛速度 ×3"
+        },
+        {
+          "path": "modular_skyrat/modules/synths/code/bodyparts/stomach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "充电站对合成人充入量 ×3"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:09.580083+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "239281d396329ee33669030eafbfbd57f38e9387": {
+      "sha": "239281d396329ee33669030eafbfbd57f38e9387",
+      "short_sha": "239281d396",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:07:13+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Restore missing Holiday Supermatter emissive states",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复节日/冬青超物质晶体缺失发光图层，属于通用 bug fix，仅涉及图标资源与 changelog。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bugfix changelog"
+        },
+        {
+          "path": "modular_zubbers/icons/obj/machines/festive_supermatter.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充发光图层图标"
+        },
+        {
+          "path": "modular_zubbers/icons/obj/machines/wintergreen_supermatter.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充发光图层图标"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:09.580090+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "605b4a69f5f9760919c2642b364d4bdd73af521b": {
+      "sha": "605b4a69f5f9760919c2642b364d4bdd73af521b",
+      "short_sha": "605b4a69f5",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:07:29+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Restore missing Holiday Supermatter emissive states",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "与上一提交内容相同的节日超物质发光图层修复，属于通用 bug fix，无 lore 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留；若与 239281d 重复可只保留一份。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bugfix changelog"
+        },
+        {
+          "path": "modular_zubbers/icons/obj/machines/festive_supermatter.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充发光图层图标"
+        },
+        {
+          "path": "modular_zubbers/icons/obj/machines/wintergreen_supermatter.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充发光图层图标"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:09.580096+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "2d915664628251b684cf198c3d140e4102c16642": {
+      "sha": "2d915664628251b684cf198c3d140e4102c16642",
+      "short_sha": "2d91566462",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:08:45+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Share the ranged commands for regal rat roaches",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "移植 SPLURT 上游的 glockroach/laseroach 命令列表缓存，属于通用上游同步与代码整理，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "code/__DEFINES/mobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增共享命令列表 GLOB"
+        },
+        {
+          "path": "code/modules/mob/living/basic/vermin/cockroach/cockroach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用共享 GLOB 列表"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/basic/vermin/cockroach/laseroach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用共享 GLOB 列表"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:09.580104+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "36dee06536780ca390b3f3d969076011ff42a260": {
+      "sha": "36dee06536780ca390b3f3d969076011ff42a260",
+      "short_sha": "36dee06536",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:08:45+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Add the crew trainer icon and exclude the disabled Robocop design",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "为纳米传讯船员训练师补充 tgui 职业图标，并将已禁用的 Robocop 设计标记为 abstract_type 以排除出研究注册表；均为通用 QoL/修复，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "modular_zzplurt/code/modules/research/techweb/nodes/ai_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将禁用设计设为 abstract_type，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/modules/Nanotrasen_Stuff/Nanotrasen_trainer/nanotrasen_crew_trainer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充职业图标，通用 QoL。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文更新日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:22.079445+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "84a9c76af3e6570a94d23ac077bda06c226e16ba": {
+      "sha": "84a9c76af3e6570a94d23ac077bda06c226e16ba",
+      "short_sha": "84a9c76af3",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:09:12+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Add the crew trainer icon and exclude the disabled Robocop design",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 36dee06536 内容相同：补充船员训练师图标并排除禁用 Robocop 设计，属通用修复/QoL，无 lore 依赖。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动（与前一提交重复，可合并）。",
+      "files": [
+        {
+          "path": "modular_zzplurt/code/modules/research/techweb/nodes/ai_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "禁用设计排除，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/modules/Nanotrasen_Stuff/Nanotrasen_trainer/nanotrasen_crew_trainer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "职业图标补充。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文更新日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:22.079464+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "b59b36e0122875296f233ba25a420d18e2a32955": {
+      "sha": "b59b36e0122875296f233ba25a420d18e2a32955",
+      "short_sha": "b59b36e012",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:09:12+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Share the ranged commands for regal rat roaches",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "移植 SPLURT 上游的宠物命令列表缓存，将 glockroach/laseroach 的命令列表提取为共享 GLOB，属通用代码整理与上游同步。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/__DEFINES/mobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增共享命令列表 GLOB。"
+        },
+        {
+          "path": "code/modules/mob/living/basic/vermin/cockroach/cockroach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用共享 GLOB。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/basic/vermin/cockroach/laseroach.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用共享 GLOB。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:22.079469+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "e211388077dc2980079d742cf2378118dea293bc": {
+      "sha": "e211388077dc2980079d742cf2378118dea293bc",
+      "short_sha": "e211388077",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:09:13+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Fix TianGuan faction icons and SolFed loadout capacity",
+      "decision": "REVIEW",
+      "confidence": 0.8,
+      "reason": "混合提交：SolFed 响应队背包容量修复属通用 gameplay 修复，但同提交还修改了 faction_heliostatic 警员裙装图标和 UAR 审查官职业图标，二者绑定 TianGuan 阵营 lore，需拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 modular_tianguan/modules/faction_solfed/code/outfits.dm 的背包修复；移除 faction_heliostatic 与 uar_department 的图标改动及对应日志条目，或人工拆分。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/faction_solfed/code/outfits.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SolFed 响应队背包容量修复，通用 gameplay。"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/items_police_outfit.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Heliostatic 阵营警员裙装图标，绑定 TianGuan lore。"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_department/code/uar_department.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 审查官职业图标，UAR 为 TianGuan lore。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "日志同时包含 SolFed 修复与 UAR/Heliostatic 条目，需拆分。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:22.079474+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "86e2cb0bff10c04060cc1d299854589005e41e6b": {
+      "sha": "86e2cb0bff10c04060cc1d299854589005e41e6b",
+      "short_sha": "86e2cb0bff",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T12:37:24+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "Implement TianGuan feedback #41, #50, #56, #66, #78 and #95",
+      "decision": "REVIEW",
+      "confidence": 0.75,
+      "reason": "混合提交：手持闪光器共享冷却、典狱长卡扎·鲁克招式冷却、嗜血种「屋主」能力、赛博阳耳机频道、地图水培托盘等属通用 gameplay/balance/QoL；但新增的 modular_tianguan/modules/approved_feedback 模块与 tianguan_approved_feedback 单元测试为 TianGuan 自研反馈实现，且 diff 被截断，无法确认全部内容是否含 lore 依赖。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/modules/assembly/flash.dm、code/datums/martial/kaza_ruk.dm、hemophage 相关改动、mob_spawns.dm 耳机频道与地图改动；审查 modular_tianguan/modules/approved_feedback/code/approved_feedback.dm 与 code/modules/unit_tests/~zh/tianguan_approved_feedback.dm 是否需打 KEEP_FLAG 或移除，并核对截断部分。",
+      "files": [
+        {
+          "path": "code/modules/assembly/flash.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手持闪光器共享冷却，通用 balance。"
+        },
+        {
+          "path": "code/datums/martial/kaza_ruk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "卡扎·鲁克招式冷却，通用 balance。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/species/hemophage/hemophage_actions.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嗜血种屋主状态交互，通用 gameplay。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/living/carbon/human/species/hemophage/hemophage_tumor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嗜血种屋主状态回血逻辑，通用 gameplay。"
+        },
+        {
+          "path": "modular_skyrat/modules/mapping/code/mob_spawns.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "赛博阳耳机默认频道，通用 QoL。"
+        },
+        {
+          "path": "modular_zubbers/code/datums/quirks/neutral_quirks/hemophage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除屋主状态，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/game/objects/structures/crates_lockers/closets/secure/security.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "典狱长手套授予 warden 风格，通用 balance。"
+        },
+        {
+          "path": "modular_tianguan/modules/approved_feedback/code/approved_feedback.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "TianGuan 自研反馈模块，diff 截断，需确认是否含 lore 依赖。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tianguan_approved_feedback.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "TianGuan 自研测试，diff 截断。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "引入上述测试文件。"
+        },
+        {
+          "path": "code/modules/unit_tests/antag_conversion.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "适配闪光器冷却的测试修正。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "引入 approved_feedback 模块。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "日志条目需随拆分调整。"
+        },
+        {
+          "path": "_maps/map_files/BoxStation/BoxStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "_maps/map_files/CardinalStation/CardinalStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/Deltastation/DeltaStation2.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/IceBoxStation/IceBoxStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/KiloStation/KiloStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/MetaStation/MetaStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/NebulaStation/NebulaStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/NorthStar/north_star.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/biodome/biodome.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/oceanpubby/oceanpubby.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        },
+        {
+          "path": "_maps/map_files/tramstation/tramstation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动 patch 被省略。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:22.079479+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "0f307db356a3f921a820ecd0e9363b1896d11112": {
+      "sha": "0f307db356a3f921a820ecd0e9363b1896d11112",
+      "short_sha": "0f307db356",
+      "author": "tianguanfeedback[bot]",
+      "committer_date": "2026-12-01T13:21:12+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "社区众包汉化校对更新 (#4)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "社区众包汉化校对，改动均为通用 SS13 术语/物品/区域译名修正（RPED、皮革片、纸张、合成奶油、教皇、骨制护甲等），未涉及 TianGuan lore 或赞助内容；changelog 归档属本地化记录。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化更新归档，无 lore 内容"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/area.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "黑山基地异度空间译名统一，属通用译名校对"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用物品/术语译名修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "教皇译名修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "装备/食品译名修正，diff 截断但内容为通用术语"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPED 译名修正"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPED 译名修正"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:30.328764+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "16709087c0d0fb3ae5bfdf86e867f436cf747fa9": {
+      "sha": "16709087c0d0fb3ae5bfdf86e867f436cf747fa9",
+      "short_sha": "16709087c0",
+      "author": "tianguanfeedback[bot]",
+      "committer_date": "2026-12-01T13:21:43+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "社区众包汉化校对更新 (#4)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 0f307db356 相同的汉化校对 cherry-pick，内容为通用术语译名修正，无 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留（与 0f307db356 重复，可只保留其一）。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化更新归档"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/area.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用译名校对"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用术语译名修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "教皇译名修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "装备/食品译名修正"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPED 译名修正"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "RPED 译名修正"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:30.328783+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "da45e7f22e28312dc0bdd333877a960d525b101f": {
+      "sha": "da45e7f22e28312dc0bdd333877a960d525b101f",
+      "short_sha": "da45e7f22e",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T13:21:59+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "更新天关片尾版权声明的阵营译名",
+      "decision": "REMOVE",
+      "confidence": 0.8,
+      "reason": "修改的是天关片尾演职员表版权声明中的阵营译名（银河联邦→团结联盟），属于 TianGuan 片尾/品牌文本；changelog 也明确写「天关玩家在片尾演职员表的版权声明」。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 strings/i18n/zh-Hans/_root.json 中该版权声明译名改动及对应 changelog 条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "天关片尾版权声明译名更新记录"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "片尾版权声明阵营译名，属天关品牌/片尾文本"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:30.328790+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "6c1e0f279dba7f665d201c1128c8cb13da6011c1": {
+      "sha": "6c1e0f279dba7f665d201c1128c8cb13da6011c1",
+      "short_sha": "6c1e0f279d",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T13:29:17+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补齐生产服日志发现的共用漏译",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "补齐生产服日志发现的共用漏译：咖啡机径向菜单、矿石仓、手术说明、全息工具名、SyndOS 等，均为通用 SS13 界面/物品文本，无 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化更新归档"
+        },
+        {
+          "path": "strings/i18n/en/_cargo.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用货运条目"
+        },
+        {
+          "path": "strings/i18n/en/_roundend.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回合结束文本"
+        },
+        {
+          "path": "strings/i18n/en/_surgery.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术说明"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_cargo.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用货运译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SyndOS 通用译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_roundend.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回合结束译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_surgery.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术说明译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/client.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用广播语音设置说明"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "全息工具等通用物品译名"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:30.328794+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "d6ad8bf19bf7f8bd337a1e7fcf182d330f0f0e13": {
+      "sha": "d6ad8bf19bf7f8bd337a1e7fcf182d330f0f0e13",
+      "short_sha": "d6ad8bf19b",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T13:29:39+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补齐生产服日志发现的共用漏译",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 6c1e0f279d 相同的共用漏译补齐 cherry-pick，内容为通用界面/物品/手术文本翻译，无 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留（与 6c1e0f279d 重复，可只保留其一）。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化更新归档"
+        },
+        {
+          "path": "strings/i18n/en/_cargo.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用货运条目"
+        },
+        {
+          "path": "strings/i18n/en/_roundend.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回合结束文本"
+        },
+        {
+          "path": "strings/i18n/en/_surgery.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术说明"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_cargo.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用货运译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_fax_networks.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SyndOS 通用译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_roundend.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回合结束译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_surgery.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术说明译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/client.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用广播语音设置说明"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "全息工具等通用物品译名"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:30.328802+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "abd8aba520f7aa447d0ae0b80fee462d56b91bbf": {
+      "sha": "abd8aba520f7aa447d0ae0b80fee462d56b91bbf",
+      "short_sha": "abd8aba520",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T13:30:09+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "同步天关生产服缺失的共用译文",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "reason": "提交为同步 SPLURT 已有汉化的共用译文，改动集中在 strings/i18n/zh-Hans 与本地化 changelog；可见条目为通用游戏文本（气路、科研、制造、装备、区域名等），未见 TianGuan lore 或赞助内容。diff 被截断，datum.json 无 patch，但整体性质是通用翻译同步。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。若后续发现 datum.json 中含 TianGuan 独有条目，再单独剔除对应 key。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目，描述通用译文同步"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用提示译文；原有天关之星条目未被本提交引入"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/area.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用区域名译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/atom.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用原子/界面文本译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "patch 不可用，但提交主题为共用译文同步；需抽查是否混入 lore 条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用物品描述译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用地块描述译文"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:37.735591+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "c8eaf48f76c2f8cdec05ccb59f002c02bed3a4ca": {
+      "sha": "c8eaf48f76c2f8cdec05ccb59f002c02bed3a4ca",
+      "short_sha": "c8eaf48f76",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T13:31:49+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译天关太阳联邦与运输穿梭机等条目",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "提交同时包含通用译文（食品、物品、随机舰船提示、turf 描述）与 TianGuan 独有内容：changelog 明确写「天关太阳联邦官员和响应队配装名称」，datum.json 新增「太阳联邦官员」「太阳联邦太空兵医护兵（高级响应队）」等条目，属于 TianGuan 新增 SolFed 阵营/配装 lore。diff 被截断，无法逐条区分。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用食品/物品/随机舰船/turf 译文；移除或跳过 datum.json 中太阳联邦官员、响应队配装等 TianGuan SolFed lore 条目，并相应调整 changelog 文案。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 明确提及天关太阳联邦官员与响应队配装，属 TianGuan lore 文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "混合通用食品/物品译文与「太阳联邦官员」「太阳联邦太空兵医护兵（高级响应队）」等 TianGuan SolFed 条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "可见条目为通用弹药/旗帜/物品描述译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用水域描述译文"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:37.735610+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "70dd147cfb41bd38cbd2f9a00deaf67779b5023c": {
+      "sha": "70dd147cfb41bd38cbd2f9a00deaf67779b5023c",
+      "short_sha": "70dd147cfb",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:05:36+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "逐项补齐已收录的生产服漏译",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "reason": "提交为补齐生产服漏译，改动为通用 i18n 译文、tgui 中文、i18n 工具脚本与术语表/keep-english 白名单；可见条目均为通用游戏文本（科研、成就、异端法术、气闸、废墟、食品、装备等），未见 TianGuan lore 或赞助内容。diff 被截断，但工具与术语表改动属通用本地化基础设施。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。若后续抽查发现 datum.json 混入 TianGuan 独有条目，再单独剔除对应 key。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图描述译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用条目译文；patch 截断需抽查"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用职位/文本译文"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Henchman 译为「跟班」，通用界面文本"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "同步 tgui 中文条目"
+        },
+        {
+          "path": "tools/i18n/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 工具文档更新"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译扫描工具逻辑改进，通用本地化基础设施"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "术语表补充通用译名"
+        },
+        {
+          "path": "tools/i18n/mt/keep-english.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "保留英文白名单，通用本地化配置"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:37.735615+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "310d8f7a14f4e03a68645fbb757b0e9b31aba417": {
+      "sha": "310d8f7a14f4e03a68645fbb757b0e9b31aba417",
+      "short_sha": "310d8f7a14",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:07:14+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "逐项补齐已收录的生产服漏译",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "reason": "纯中文翻译补齐：i18n 目录、tgui 译文、术语表与 keep-english 白名单，以及 i18n 工具脚本的分类改进；未见 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图描述补译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 datum 文本补译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用字符串补译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 译文修正"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 译文补充"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 扫描工具分类改进"
+        },
+        {
+          "path": "tools/i18n/mt/glossary.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "术语表补译"
+        },
+        {
+          "path": "tools/i18n/mt/keep-english.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "保留英文白名单更新"
+        },
+        {
+          "path": "tools/i18n/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "工具文档同步"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:42.457534+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "9fa0fb413f38551e8ec6ea34ea8fd5bccde68d31": {
+      "sha": "9fa0fb413f38551e8ec6ea34ea8fd5bccde68d31",
+      "short_sha": "9fa0fb413f",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:07:15+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "汉化天关便当零食选项并确认警戒代号",
+      "decision": "KEEP",
+      "confidence": 0.7,
+      "reason": "仅补译一个零食名称并更新 keep-english 白名单与天关变更日志；属于翻译/QoL，未引入 lore 玩法或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；若后续确认「4no 葡萄干」为天关独有 lore 物品，再单独处理该词条。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "零食名称补译"
+        },
+        {
+          "path": "tools/i18n/mt/keep-english.zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "白名单新增 zeta"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变更日志记录"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:42.457552+00:00",
+      "batch": 5,
+      "diff_truncated": false
+    },
+    "82a78dd183a784bd50f3a090c3e8103d7a58e47b": {
+      "sha": "82a78dd183a784bd50f3a090c3e8103d7a58e47b",
+      "short_sha": "82a78dd183",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:23:49+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补录生产服日志中的地图标签和界面提示",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交为中文 i18n 补录：把硬编码英文提示改为 LANG()/lang_scoped_table 查表，并新增 examine_key_hints、map_override_labels、radial_menu_labels 等翻译表。抽查的文案（Alt-Click、Medbay、Brew、craft_missing_tool 等）均为通用 SS13 界面/地图文本，未见 UAR、Heliostatic、天关大星云等 lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。注意 strings/i18n/en/_map_names.json 与 zh-Hans/_map_names.json 各新增约 678 条地图标签，diff 被截断，合并前可抽查其中是否混入 TianGuan 专属地图/阵营名称；若发现再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/__HELPERS/chat.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "EXAMINE_HINT 改用 lang_examine_hint_text，纯 i18n 反查"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/radial.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "径向菜单标签查表，通用 UI 翻译"
+        },
+        {
+          "path": "code/datums/components/crafting/_crafting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "制作失败提示改为 LANG 键"
+        },
+        {
+          "path": "code/game/objects/items/stacks/medical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗堆叠提示 i18n"
+        },
+        {
+          "path": "code/game/objects/structures/beds_chairs/bed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "制动器提示 i18n"
+        },
+        {
+          "path": "code/modules/admin/sql_ban_system.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "封禁错误提示 i18n"
+        },
+        {
+          "path": "code/modules/clothing/head/hat.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "帽子调整提示 i18n"
+        },
+        {
+          "path": "code/modules/pai/card.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "pAI 请求标题 i18n"
+        },
+        {
+          "path": "code/modules/plumbing/plumbers/grinder_chemical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "研磨机锚定提示 i18n"
+        },
+        {
+          "path": "code/modules/reagents/reagent_containers/spray.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "喷嘴模式提示 i18n"
+        },
+        {
+          "path": "modular_skyrat/modules/bluespace_miner/code/bluespace_miner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "蓝空间采矿机环境警告 i18n"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 lang_examine_hint_text 与 map_override_labels 查表，通用 i18n 基础设施"
+        },
+        {
+          "path": "modular_zubbers/code/modules/nyamagotchi/nyamagotchi.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "宠物状态提示 i18n"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册三个新 scoped 翻译表"
+        },
+        {
+          "path": "strings/i18n/en/_examine_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用检视词条"
+        },
+        {
+          "path": "strings/i18n/en/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图物品描述词条，diff 截断但内容为通用描述"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 678 条地图标签，diff 截断，需抽查是否含 TianGuan 专属地图/阵营名"
+        },
+        {
+          "path": "strings/i18n/en/_surgery.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手术词条"
+        },
+        {
+          "path": "strings/i18n/en/_tastes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "味觉词条"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 词条"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "manual.* 键的英文原文"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 词条"
+        },
+        {
+          "path": "strings/i18n/examine_key_hints.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "快捷键中文映射"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Medbay/ashwalker/lavaland 通用覆盖"
+        },
+        {
+          "path": "strings/i18n/radial_menu_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "径向菜单中文标签，diff 截断但为通用操作名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "与 en 对应的 678 条中文地图标签，patch 被省略，需抽查 lore 名称"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "manual.* 中文译文"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目，无 lore 内容"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 漏译扫描工具调整，patch 省略但属通用工具"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:58:48.954882+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "5ecbca300b3827bd84a404c6e76544f154f4d839": {
+      "sha": "5ecbca300b3827bd84a404c6e76544f154f4d839",
+      "short_sha": "5ecbca300b",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:25:23+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补录生产服日志中的地图标签和界面提示",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "reason": "主体是把硬编码英文提示改为 LANG()/i18n 查表，并新增径向菜单、检视快捷键、地图标签等翻译表与 miss-scan 工具，属于通用 i18n/翻译与 QoL 工作；未发现 UAR/Heliostatic/赞助等 lore 绑定内容。但 diff 被截断，_map_names.json 新增 678 条地图标签中可能混有天关专属地图名称，需抽查。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留代码与 i18n 框架改动；抽查 strings/i18n/*/_map_names.json 新增条目，若含天关专属地图/阵营门牌则单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/__HELPERS/chat.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "EXAMINE_HINT 改用 lang_examine_hint_text，通用 i18n"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/radial.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "径向菜单标签查表，通用 UI 翻译"
+        },
+        {
+          "path": "code/datums/components/crafting/_crafting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "制作提示改 LANG()，通用"
+        },
+        {
+          "path": "code/game/objects/items/stacks/medical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗堆叠提示改 LANG()，通用"
+        },
+        {
+          "path": "code/game/objects/structures/beds_chairs/bed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "制动器提示改 LANG()，通用"
+        },
+        {
+          "path": "code/modules/admin/sql_ban_system.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "封禁错误提示改 LANG()，通用管理工具"
+        },
+        {
+          "path": "code/modules/clothing/head/hat.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "帽子调整提示改 LANG()，通用"
+        },
+        {
+          "path": "code/modules/pai/card.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "pAI 请求标题改 LANG()，通用"
+        },
+        {
+          "path": "code/modules/plumbing/plumbers/grinder_chemical.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "研磨机提示改 LANG()，通用"
+        },
+        {
+          "path": "code/modules/reagents/reagent_containers/spray.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "喷嘴模式提示改 LANG()，通用"
+        },
+        {
+          "path": "modular_skyrat/modules/bluespace_miner/code/bluespace_miner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "蓝空间采矿机状态提示改 LANG()，通用"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 lang_examine_hint_text 与 map_override_labels 查表，通用 i18n 基础设施"
+        },
+        {
+          "path": "modular_zubbers/code/modules/nyamagotchi/nyamagotchi.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电子宠物状态提示改 LANG()，通用"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新 scoped 翻译域，通用"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 678 条地图标签，需抽查是否含天关专属地图/阵营名称"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "对应中文地图标签，同上需抽查"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 manual.* 通用提示词条"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文词条"
+        },
+        {
+          "path": "strings/i18n/examine_key_hints.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "检视快捷键翻译表，通用"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容是否含 lore 标签"
+        },
+        {
+          "path": "strings/i18n/radial_menu_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 漏译扫描工具，通用"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:00.945662+00:00",
+      "batch": 7,
+      "diff_truncated": true
+    },
+    "c6ad4c80d6a9cd0f600a7ca886603894b1c5a266": {
+      "sha": "c6ad4c80d6a9cd0f600a7ca886603894b1c5a266",
+      "short_sha": "c6ad4c80d6",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:25:25+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "同步天关带转义的设备名称与说明",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "纯翻译提交，但内容明确包含天关专属内容：变更日志写「天关玩家在检视坎德拉采矿信标…」，obj.json 新增「坎德拉」信标/MOD 模块等天关自研物品说明。这些物品本身是否属于 lore 绑定需人工判断；其余条目（SMES、供应控制台、气体反应等）为通用 SS13 文本。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用物品/设计说明条目（如 SMES、供应请求控制台、氧气-氟利昂反应、猴子回收器等）；对「坎德拉」信标、MOD 模块相关条目，若对应物品在 Idle13 中已移除则一并删除，否则保留。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "日志提及天关玩家与坎德拉采矿信标"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增条目为 SMES、供应控制台、气体反应等通用说明"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "含「坎德拉」信标、MOD 模块等天关自研物品说明，需确认物品是否保留"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:00.945681+00:00",
+      "batch": 7,
+      "diff_truncated": true
+    },
+    "f025920c80f2074b29c94379543b73c1a64b3970": {
+      "sha": "f025920c80f2074b29c94379543b73c1a64b3970",
+      "short_sha": "f025920c80",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:25:49+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译天关地图专属门牌和废墟说明",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "纯翻译提交，新增条目为抵达区/码头卷帘、急救员办公桌、百叶帘等通用地图标签与一条通用废墟检视说明，未出现 UAR/Heliostatic/赞助等 lore 文本；变更日志位于 tianguan 目录但内容仅为翻译记录。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部翻译条目；变更日志可保留或按仓库惯例归档。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅翻译变更记录"
+        },
+        {
+          "path": "strings/i18n/en/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用废墟检视说明"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文翻译"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图标签"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文地图标签"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:00.945687+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "bd098e6a8ca3338fbac6bcf1ef24e3a9fb439614": {
+      "sha": "bd098e6a8ca3338fbac6bcf1ef24e3a9fb439614",
+      "short_sha": "bd098e6a8c",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:29:26+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "同步坎德拉联网 MOD 核心的说明",
+      "decision": "REVIEW",
+      "confidence": 0.65,
+      "reason": "纯翻译提交，但翻译对象是「坎德拉」联网 MOD 核心——天关自研的坎德拉导航网络物品说明，是否属于 lore 绑定需人工判断；变更日志同样提及天关矿工与坎德拉。",
+      "keep_flag_reason": "",
+      "suggested_action": "确认 Idle13 是否保留坎德拉联网 MOD 核心物品：若保留则保留该翻译；若该物品随天关内容移除，则删除 obj.json 中该条目及对应日志行。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "日志提及天关矿工与坎德拉联网 MOD 核心"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增坎德拉联网 MOD 核心说明，属天关自研物品"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:00.945695+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "058489de90680a057341372c561cfa5f46b8dc35": {
+      "sha": "058489de90680a057341372c561cfa5f46b8dc35",
+      "short_sha": "058489de90",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:31:02+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补齐设备和状态提示的动态译文",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "纯 i18n 动态译文补齐：将 recharger、smartfridge、推搡、手术托盘/器械、revenant 症状等通用提示改为 manual.* 键，并补充 en/zh-Hans 文案与 changelog，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留。",
+      "files": [
+        {
+          "path": "code/game/machinery/recharger.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用设备提示改用 manual 键"
+        },
+        {
+          "path": "code/modules/antagonists/revenant/revenant_blight.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 revenant 症状提示本地化"
+        },
+        {
+          "path": "code/modules/food_and_drinks/machinery/smartfridge.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用智能冰箱提示本地化"
+        },
+        {
+          "path": "code/modules/mob/living/basic/basic_defense.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用推搡提示本地化"
+        },
+        {
+          "path": "code/modules/mob/living/simple_animal/animal_defense.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用推搡提示本地化"
+        },
+        {
+          "path": "code/modules/surgery/surgery_tools.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术器械提示本地化"
+        },
+        {
+          "path": "code/modules/surgery/surgery_tray.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术托盘提示本地化"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文 manual 键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用中文 manual 键"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:07.636080+00:00",
+      "batch": 8,
+      "diff_truncated": false
+    },
+    "6fcb63eec026f341e02a0b1a1c2c496d061a82da": {
+      "sha": "6fcb63eec026f341e02a0b1a1c2c496d061a82da",
+      "short_sha": "6fcb63eec0",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:31:45+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补齐设备和状态提示的动态译文",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "与 058489de90 相同的 cherry-pick，内容为通用 i18n 动态译文补齐，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留；若与 058489de90 重复，可只保留其一。",
+      "files": [
+        {
+          "path": "code/game/machinery/recharger.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用设备提示改用 manual 键"
+        },
+        {
+          "path": "code/modules/antagonists/revenant/revenant_blight.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 revenant 症状提示本地化"
+        },
+        {
+          "path": "code/modules/food_and_drinks/machinery/smartfridge.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用智能冰箱提示本地化"
+        },
+        {
+          "path": "code/modules/mob/living/basic/basic_defense.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用推搡提示本地化"
+        },
+        {
+          "path": "code/modules/mob/living/simple_animal/animal_defense.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用推搡提示本地化"
+        },
+        {
+          "path": "code/modules/surgery/surgery_tools.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术器械提示本地化"
+        },
+        {
+          "path": "code/modules/surgery/surgery_tray.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用手术托盘提示本地化"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文 manual 键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用中文 manual 键"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:07.636100+00:00",
+      "batch": 8,
+      "diff_truncated": false
+    },
+    "08269375b8dc7b4a4e01feb007c6a6624827f865": {
+      "sha": "08269375b8dc7b4a4e01feb007c6a6624827f865",
+      "short_sha": "08269375b8",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:36:22+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "完善采矿机整句告警并清理停用的译文键",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用 i18n 清理与整句告警本地化：bluespace_miner 与 nyamagotchi 的提示改用 obj.* 键，删除已停用的 manual/datum/mob/obj 译文键并更新 changelog；不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留。",
+      "files": [
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目"
+        },
+        {
+          "path": "modular_skyrat/modules/bluespace_miner/code/bluespace_miner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用采矿机告警整句本地化"
+        },
+        {
+          "path": "modular_zubbers/code/modules/nyamagotchi/nyamagotchi.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用电子宠物状态提示改用 obj 键"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用译文键"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 manual 键"
+        },
+        {
+          "path": "strings/i18n/en/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 mob 键"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 obj 键"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用键的 scope 映射"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用译文键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 manual 键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 mob 键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除停用 obj 键并更新 nyamagotchi 文案"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:07.636106+00:00",
+      "batch": 8,
+      "diff_truncated": true
+    },
+    "a520bd9d34730f803f5e3cf365ecbdaeff3214dc": {
+      "sha": "a520bd9d34730f803f5e3cf365ecbdaeff3214dc",
+      "short_sha": "a520bd9d34",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T14:37:03+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "完善采矿机整句告警并清理停用的译文键",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "删除已停用的中文 obj 译文键并更新 nyamagotchi 中文文案，属于通用翻译清理与 QoL，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留删除与文案更新。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清理停用译文键并更新电子宠物中文提示。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:13.972786+00:00",
+      "batch": 9,
+      "diff_truncated": true
+    },
+    "809d6376ab7e451bc07d1e452d61312771a0a0f8": {
+      "sha": "809d6376ab7e451bc07d1e452d61312771a0a0f8",
+      "short_sha": "809d6376ab",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:21:35+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "修复生产服未收录的动态文案漏译",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "提交主题为修复动态文案漏译，diff 中可见的改动均为把硬编码英文/未翻译字符串接入 LANG()/lang_reverse_text/lang_scoped_table 等 i18n 机制（如 atmospherics.dm、unzip.dm、candidate_poll.dm、callouts.dm、deadchat_control.dm、edible.dm、ingredients_holder.dm、boxing.dm、plasma_fist.dm、sleeping_carp.dm、material_container.dm、storage.dm、_wires.dm、portagrav.dm、wall_vitals.dm、computer_circuitboards.dm、machine_circuitboards.dm、crayons.dm、health_analyzer.dm、inducer.dm、vending_items.dm、flamethrower.dm、antag_panel.dm 等），属于通用 i18n/翻译修复，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。后续可抽查 strings/i18n 下新增的 manual.json 条目是否含 TianGuan 独有 lore 文本，若有再单独剔除。",
+      "files": [
+        {
+          "path": "code/__HELPERS/atmospherics.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将 factor 描述接入 lang_reverse_text，通用翻译修复"
+        },
+        {
+          "path": "code/datums/actions/items/unzip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "按钮名接入 LANG，通用 i18n"
+        },
+        {
+          "path": "code/datums/candidate_poll.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "投票结果文案接入 LANG"
+        },
+        {
+          "path": "code/datums/components/callouts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "balloon_alert 文案接入 LANG"
+        },
+        {
+          "path": "code/datums/components/deadchat_control.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "deadchat 模式名接入 LANG"
+        },
+        {
+          "path": "code/datums/components/food/edible.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "进食动词显示名接入 taste_labels 翻译表"
+        },
+        {
+          "path": "code/datums/components/ingredients_holder.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自定义食物 examine 文案接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/boxing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "拳击招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/plasma_fist.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "等离子拳招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/sleeping_carp.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "睡鲤招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/materials/material_container.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "拒绝提示接入 LANG"
+        },
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "容器名接入 lang_atom_text"
+        },
+        {
+          "path": "code/datums/wires/_wires.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 标题接入 LANG"
+        },
+        {
+          "path": "code/game/machinery/portagrav.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "锚定状态文案接入 LANG"
+        },
+        {
+          "path": "code/game/machinery/wall_vitals.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "生命体征提示音文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/circuitboards/computer_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "接收器模式文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/circuitboards/machines/machine_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "售货机电路板显示名本地化"
+        },
+        {
+          "path": "code/game/objects/items/crayons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "笔帽提示接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "血液状态文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/tools/inducer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "面板状态文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/vending_items.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补货单元显示名本地化"
+        },
+        {
+          "path": "code/game/objects/items/weaponry/ranged/flamethrower.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "点火/熄火文案接入 LANG"
+        },
+        {
+          "path": "code/modules/admin/antag_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理面板按钮文案接入 LANG"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用 manual 翻译键，需抽查是否含 lore 文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文翻译，需抽查是否含 lore 文本"
+        },
+        {
+          "path": "strings/i18n/taste_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "进食动词翻译表，通用"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时调整，通用翻译基础设施"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译日志，通用翻译基础设施"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译扫描工具，通用"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_real_catalog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 测试，通用"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:20.568077+00:00",
+      "batch": 10,
+      "diff_truncated": true
+    },
+    "48c75c9066c1e81c861effecf98ef071367202f4": {
+      "sha": "48c75c9066c1e81c861effecf98ef071367202f4",
+      "short_sha": "48c75c9066",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:24:15+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "修复生产服未收录的动态文案漏译",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "提交主题为修复动态文案漏译，diff 中可见的改动均为把硬编码英文文本替换为 LANG()/lang_reverse_text()/lang_scoped_table() 等 i18n 调用，涉及大气反应描述、拉链动作、投票结果、callouts、deadchat、食物、拳击/等离子拳/睡鲤武术、材料容器、储物、电线 UI、重力机、生命体征机、电路板、蜡笔、健康分析仪、感应器、自动售货机补货、火焰喷射器、管理员面板等通用 SS13 内容，未见 TianGuan lore、赞助或 dmrun/13.5 相关内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/__HELPERS/atmospherics.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将反应因子描述接入 lang_reverse_text 翻译"
+        },
+        {
+          "path": "code/datums/actions/items/unzip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "拉链动作按钮名接入 LANG"
+        },
+        {
+          "path": "code/datums/candidate_poll.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "投票结果文案接入 LANG"
+        },
+        {
+          "path": "code/datums/components/callouts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "callouts 开关提示接入 LANG"
+        },
+        {
+          "path": "code/datums/components/deadchat_control.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "deadchat 模式文案接入 LANG"
+        },
+        {
+          "path": "code/datums/components/food/edible.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "进食动词显示接入翻译表"
+        },
+        {
+          "path": "code/datums/components/ingredients_holder.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自定义食物检查文案接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/boxing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "拳击招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/plasma_fist.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "等离子拳招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/martial/sleeping_carp.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "睡鲤招式名接入 LANG"
+        },
+        {
+          "path": "code/datums/materials/material_container/material_container.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "材料容器拒绝提示接入 LANG"
+        },
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "储物提示接入 lang_atom_text"
+        },
+        {
+          "path": "code/datums/wires/_wires.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电线窗口标题接入 LANG"
+        },
+        {
+          "path": "code/game/machinery/portagrav.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "重力机锚定状态文案接入 LANG"
+        },
+        {
+          "path": "code/game/machinery/wall_vitals.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "生命体征机蜂鸣文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/circuitboards/computer_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电路板广播/标准文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/circuitboards/machines/machine_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自动售货机电路板显示名本地化"
+        },
+        {
+          "path": "code/game/objects/items/crayons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "蜡笔帽提示接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "健康分析仪血液等级文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/tools/inducer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "感应器面板状态文案接入 LANG"
+        },
+        {
+          "path": "code/game/objects/items/vending_items.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "售货机补货单元显示名本地化"
+        },
+        {
+          "path": "code/game/objects/items/weaponry/ranged/flamethrower.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "火焰喷射器点火/熄灭文案接入 LANG"
+        },
+        {
+          "path": "code/modules/admin/antag_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员反叛面板按钮文案接入 LANG"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用 UI 文案翻译条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文翻译条目"
+        },
+        {
+          "path": "strings/i18n/taste_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "进食动词翻译表"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时支持改动"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译日志改动"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译扫描工具改动"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:26.570294+00:00",
+      "batch": 11,
+      "diff_truncated": true
+    },
+    "ddc5375fd86a324d7d4d50cb22d4cef6f409d852": {
+      "sha": "ddc5375fd86a324d7d4d50cb22d4cef6f409d852",
+      "short_sha": "ddc5375fd8",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:27:41+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译施工提示与显示选项",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯中文翻译补全：机甲组装提示、指示牌样式选项、管理员叙述工具文字样式，均为通用 gameplay 文案，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/datums/actions/items/unzip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅调整 LANG 调用写法，无 lore 内容。"
+        },
+        {
+          "path": "code/modules/vehicles/mecha/mecha_construction_paths.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机甲组装提示接入 lang_reverse_text，通用翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增机甲组装与标牌样式英文键。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文译文，通用内容。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:33.519947+00:00",
+      "batch": 12,
+      "diff_truncated": true
+    },
+    "5cf02339e7cdf8468bacebdf8b15288300c28042": {
+      "sha": "5cf02339e7cdf8468bacebdf8b15288300c28042",
+      "short_sha": "5cf02339e7",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:27:55+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译施工提示与显示选项",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "与上一提交内容相同，纯中文翻译补全，涉及机甲组装提示与标牌样式选项，属通用文案。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/datums/actions/items/unzip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "LANG 调用写法调整。"
+        },
+        {
+          "path": "code/modules/vehicles/mecha/mecha_construction_paths.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机甲组装提示翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文键。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文译文。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:33.519965+00:00",
+      "batch": 12,
+      "diff_truncated": true
+    },
+    "517ef0ad17427e3e17b534ae9eb545ea9409e271": {
+      "sha": "517ef0ad17427e3e17b534ae9eb545ea9409e271",
+      "short_sha": "517ef0ad17",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:49:16+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "修复漏译定位链路并统一悬浮翻译入口",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.8,
+      "reason": "TianGuan 自研的 i18n 漏译定位与悬浮翻译基础设施（miss 日志、TGUI 负载反查、tooltip 统一入口、测试与工具脚本），不绑定任何 lore 或赞助内容，属自研工具/翻译基础设施。",
+      "keep_flag_reason": "TianGuan 自研的翻译/漏译采集工具链，与 lore 无关。",
+      "suggested_action": "整体保留并打 KEEP_FLAG 标记；后续若决定不保留自研 i18n 工具链，可整批移除 modular_zh/modules/i18n 与 tools/i18n 相关文件。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/screen_objects/action_button.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为 action button 提供类型感知的显示名本地化入口。"
+        },
+        {
+          "path": "code/modules/tgui/tgui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 负载反查与 miss 上报，通用 i18n 基础设施。"
+        },
+        {
+          "path": "code/modules/tooltip/tooltip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "悬浮提示统一走 lang_tooltip_text，通用翻译修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_display_boundary.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 显示边界测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_payload_overlay.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "miss 记录测试。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译日志与调用点去重逻辑。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "实参本地化与 miss 来源传递。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/template_match.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "逆模板记录增加目录键。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/nanites/nanite_programs/buffing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改用 manual.nanite_skin_shatter 键，通用文案修复。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文键。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文译文。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/missLog.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "前端 miss 批量上报与 uiId 隔离。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/missLog.test.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "前端 miss 上报测试。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/render-sweep.sweep.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "渲染扫描工具适配新上报格式。"
+        },
+        {
+          "path": "tools/i18n/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 工具说明文档。"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "离线漏译聚合脚本。"
+        },
+        {
+          "path": "tools/i18n/miss-scan.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "聚合脚本测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译修复变更日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:33.519970+00:00",
+      "batch": 12,
+      "diff_truncated": true
+    },
+    "2ee9b5eddf9b98ffea16551a3000c3b9774574a0": {
+      "sha": "2ee9b5eddf9b98ffea16551a3000c3b9774574a0",
+      "short_sha": "2ee9b5eddf",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T15:49:47+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "修复漏译定位链路并统一悬浮翻译入口",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "提交主题为修复漏译定位链路并统一悬浮翻译入口，改动集中在 i18n 翻译基础设施（action_button 显示名反查、tgui 漏译上报、tooltip 翻译入口、miss 日志与测试），属于通用翻译/QoL 与测试工具，不涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/screen_objects/action_button.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为 action_button 增加按 linked_action 类型反查显示名，通用 i18n 修复。"
+        },
+        {
+          "path": "code/modules/tgui/tgui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 漏译上报增加 uiId 校验与来源标记，通用翻译基础设施。"
+        },
+        {
+          "path": "code/modules/tooltip/tooltip.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "悬浮提示改用 lang_tooltip_text 统一翻译入口，通用 QoL。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_display_boundary.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充 tooltip 与 examine 显示名一致性的单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_payload_overlay.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充漏译调用点记录相关测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目，内容为通用翻译修复说明。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译日志增加调用点去重与定位信息，通用翻译工具。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "lang_localize_arg 增加 miss_source 参数，通用翻译链路调整。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/template_match.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "逆模板记录增加 key 字段用于定位，通用翻译基础设施。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/nanites/nanite_programs/buffing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将硬编码哈希键改为 manual.nanite_skin_shatter，通用翻译修复。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用纳米机器人提示英文文案。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增对应中文翻译，非 lore 内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/missLog.test.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "前端漏译上报测试，通用测试工具。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/missLog.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "前端漏译上报按 uiId 分批与去重，通用翻译工具。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/render-sweep.sweep.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "渲染扫描工具适配新的 sendMessage 签名，通用测试工具。"
+        },
+        {
+          "path": "tools/i18n/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 工具文档更新，未提供 patch 但属通用工具说明。"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译扫描脚本更新，通用翻译工具。"
+        },
+        {
+          "path": "tools/i18n/miss-scan.test.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "漏译扫描脚本测试，通用测试工具。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:38.536675+00:00",
+      "batch": 13,
+      "diff_truncated": true
+    },
+    "9ff254234d2d784e8864bb7cc30c9876dc1830c5": {
+      "sha": "9ff254234d2d784e8864bb7cc30c9876dc1830c5",
+      "short_sha": "9ff254234d",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T16:20:05+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "批量补齐游戏与前端显示漏译",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交主题是批量补齐游戏与前端显示漏译，绝大多数改动是把通用 SS13 文本接入 LANG/i18n（如 job.dm、disease、art、wounds、health_analyzer、slotmachine、poster、balloon、smokebomb 等），属于通用翻译/QoL；但同一提交还新增/修改了大量 i18n 资源（strings/i18n/zh-Hans/_map_descs.json、_map_names.json、map_override_labels.json、map_vote_hud_labels.json、item_variant_labels.json 等），其中地图名称/描述可能包含 TianGuan 专属地图或 lore 文本，且 diff 被截断（diff_truncated=true，大量文件 patch_omitted），无法确认这些资源是否含 TianGuan lore/品牌内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/ 下通用 i18n 接入与 tgui 通用界面翻译；逐条审查 strings/i18n/zh-Hans/_map_descs.json、_map_names.json、map_override_labels.json、map_vote_hud_labels.json、item_variant_labels.json 及 en/_map_names.json 中是否含 TianGuan 专属地图/lore 文本，含 lore 的条目移除，其余保留。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/job.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用船长代码位置提示的 i18n 化"
+        },
+        {
+          "path": "code/datums/diseases/_disease.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用疾病治疗文本显示本地化"
+        },
+        {
+          "path": "code/datums/diseases/advance/advance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用疾病治疗列表本地化"
+        },
+        {
+          "path": "code/datums/diseases/chronic_illness.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用慢性病治疗文本本地化"
+        },
+        {
+          "path": "code/datums/elements/art.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用艺术品评价文本本地化"
+        },
+        {
+          "path": "code/datums/elements/muffles_speech.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用被捂嘴语音本地化"
+        },
+        {
+          "path": "code/datums/mutations/speech.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 Elvis 突变舞蹈文本本地化"
+        },
+        {
+          "path": "code/datums/status_effects/debuffs/slime/slimed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用史莱姆状态文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/_wounds.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用伤口自检文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/bones.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用脱臼文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/pierce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用穿刺伤口文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/slash.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用切割伤口文本本地化"
+        },
+        {
+          "path": "code/game/machinery/computer/arcade/battle.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用街机世界名本地化"
+        },
+        {
+          "path": "code/game/machinery/medical_kiosk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用医疗终端治疗文本显示"
+        },
+        {
+          "path": "code/game/machinery/slotmachine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用老虎机名称本地化"
+        },
+        {
+          "path": "code/game/objects/effects/posters/poster.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用海报名称本地化"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用健康扫描仪文本本地化"
+        },
+        {
+          "path": "code/game/objects/items/grenades/smokebomb.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用烟雾弹描述本地化"
+        },
+        {
+          "path": "code/game/objects/items/toys.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用气球名称本地化"
+        },
+        {
+          "path": "code/game/objects/structures/janitor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用清洁工结构文本本地化"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图描述可能含 TianGuan 专属地图/lore，需逐条审查"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图名称可能含 TianGuan 专属地图，需逐条审查"
+        },
+        {
+          "path": "strings/i18n/en/_map_names.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "英文地图名可能含 TianGuan 专属地图，需逐条审查"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图覆盖标签可能绑定 TianGuan 地图，需审查"
+        },
+        {
+          "path": "strings/i18n/map_vote_hud_labels.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图投票 HUD 标签可能含 TianGuan 地图名，需审查"
+        },
+        {
+          "path": "strings/i18n/item_variant_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "物品变体标签，需确认是否含 TianGuan 专属物品/lore 名称"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 211 行翻译，需确认是否含 TianGuan lore 文本"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 211 行英文键，需确认是否含 TianGuan lore 文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "TGUI 翻译，需确认是否含 TianGuan 品牌/lore"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "对象翻译，需确认是否含 TianGuan 专属对象文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "datum 翻译，需确认是否含 TianGuan lore"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_root.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "根翻译，需确认是否含 TianGuan 品牌文本"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/client.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "客户端翻译，需确认是否含 TianGuan 品牌文本"
+        },
+        {
+          "path": "strings/i18n/taste_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "味觉标签，需确认是否含 TianGuan 专属物品"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时通用改动"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_display_boundary.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 显示边界测试"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 漏译测试"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "TGUI 中文翻译，需确认是否含 TianGuan 品牌/lore"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/en.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "TGUI 英文键，需确认是否含 TianGuan 品牌/lore"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "92/96 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:48.811855+00:00",
+      "batch": 14,
+      "diff_truncated": true
+    },
+    "f6c079281b57d1f28072a35372c9e04df68fe6aa": {
+      "sha": "f6c079281b57d1f28072a35372c9e04df68fe6aa",
+      "short_sha": "f6c079281b",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T16:22:30+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "批量补齐游戏与前端显示漏译",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主题为批量补齐游戏与前端显示漏译，diff 中可见的改动均为把硬编码英文文本替换为 LANG()/lang_* 本地化调用（如 job.dm、_disease.dm、art.dm、wounds、slotmachine、poster、health_analyzer 等），属于通用 i18n/翻译工作，未见 UAR/Heliostatic/天关 lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。若后续发现 strings/i18n 或 tgui 翻译条目中夹带 TianGuan 独有 lore 文本，再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/job.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "船长备用代码位置提示改为 LANG 本地化"
+        },
+        {
+          "path": "code/datums/diseases/_disease.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 get_cure_text_for_display 本地化辅助"
+        },
+        {
+          "path": "code/datums/diseases/advance/advance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "治愈文本改用 lang_english_list"
+        },
+        {
+          "path": "code/datums/diseases/chronic_illness.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "慢性病治愈文本本地化"
+        },
+        {
+          "path": "code/datums/elements/art.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "艺术品评价文本本地化"
+        },
+        {
+          "path": "code/datums/elements/muffles_speech.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "被堵嘴时的声音文本本地化"
+        },
+        {
+          "path": "code/datums/mutations/speech.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Elvis 突变舞蹈文本本地化"
+        },
+        {
+          "path": "code/datums/status_effects/debuffs/slime/slimed.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "粘液状态反馈文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/_wounds.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "伤口自检描述本地化"
+        },
+        {
+          "path": "code/datums/wounds/bones.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "脱臼自检文本本地化"
+        },
+        {
+          "path": "code/datums/wounds/pierce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "穿刺伤口描述本地化"
+        },
+        {
+          "path": "code/datums/wounds/slash.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "切割伤口描述本地化"
+        },
+        {
+          "path": "code/game/machinery/computer/arcade/battle.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "街机世界名本地化"
+        },
+        {
+          "path": "code/game/machinery/medical_kiosk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调用新的治愈文本显示接口"
+        },
+        {
+          "path": "code/game/machinery/slotmachine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "老虎机名称本地化显示"
+        },
+        {
+          "path": "code/game/objects/effects/posters/poster.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "海报名称本地化显示"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "健康扫描仪嵌入物/物种名本地化"
+        },
+        {
+          "path": "code/game/objects/items/grenades/smokebomb.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "烟雾弹涂鸦描述本地化"
+        },
+        {
+          "path": "code/game/objects/items/toys.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "气球颜色名本地化"
+        },
+        {
+          "path": "code/game/objects/structures/janitor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清洁工告示牌文本本地化"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用 manual 翻译键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文翻译"
+        },
+        {
+          "path": "strings/i18n/item_variant_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "物品变体标签表，通用"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时辅助"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_display_boundary.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 显示边界测试"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 漏译测试"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "前端中文翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AdminPDA.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "界面文本本地化"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:59:55.141392+00:00",
+      "batch": 15,
+      "diff_truncated": true
+    },
+    "69748c1560fc0efad6855dc4da4d31c4ed025b54": {
+      "sha": "69748c1560fc0efad6855dc4da4d31c4ed025b54",
+      "short_sha": "69748c1560",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T16:28:44+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译设备读数与角色状态提示",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯中文翻译/i18n 补译：为疾病变形提示、quirk 失去提示、变色龙套装分组标题、化学设备/点唱机/全息支付/电力监控等通用界面补译，未涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/datums/diseases/transformation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用疾病提示接入本地化"
+        },
+        {
+          "path": "code/datums/quirks/_quirk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 quirk 提示本地化"
+        },
+        {
+          "path": "code/modules/clothing/chameleon/_chameleon_outfit.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变色龙套装分组标题本地化"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用文案键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应中文翻译"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tgui 文案键"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tgui 中文翻译"
+        },
+        {
+          "path": "strings/i18n/tgui-contexts.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "上下文映射"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "作用域映射"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图标签翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/en.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 英文文案"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文文案"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ChemDispenser.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面接入翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ChemSeparator.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面接入翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Crystallizer.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面接入翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/DynamicAdmin.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用管理界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/HoloPay.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用支付界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/IVDrip.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Jukebox.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/NifPanel/NifProgram.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 NIF 界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PowerMonitor.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用电力界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/RBMK2.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用反应堆界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Reflector.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SolarControl.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用太阳能界面翻译"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ZubbersStoryteller.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用说书人界面翻译"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:00:00.878713+00:00",
+      "batch": 16,
+      "diff_truncated": true
+    },
+    "78584ebfda1171afe325084f992a95e07b42ea26": {
+      "sha": "78584ebfda1171afe325084f992a95e07b42ea26",
+      "short_sha": "78584ebfda",
+      "author": "sernseek",
+      "committer_date": "2026-12-01T16:29:53+08:00",
+      "audit_date": "2026-12-01",
+      "subject": "补译设备读数与角色状态提示",
+      "decision": "KEEP",
+      "confidence": 0.93,
+      "reason": "纯 i18n/中文翻译补全：为疾病变形提示、quirk 失去提示、变色龙套装分组标题及各类设备/状态界面添加本地化键与中文译文，未涉及 TianGuan lore、赞助或 dmrun。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/datums/diseases/transformation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将 to_chat 文本包入 lang_localize_chat_sentence，通用本地化。"
+        },
+        {
+          "path": "code/datums/quirks/_quirk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "quirk 失去提示本地化。"
+        },
+        {
+          "path": "code/modules/clothing/chameleon/_chameleon_outfit.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "套装分组标题改用 LANG 键。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用英文键。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增中文译文。"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 英文键补全。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文译文补全。"
+        },
+        {
+          "path": "strings/i18n/tgui-contexts.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译上下文元数据。"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译作用域元数据。"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地图标签翻译。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/en.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 英文键。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "tgui 中文键。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ChemDispenser.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "界面文本改用 translateMessageCurrent。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ChemSeparator.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Crystallizer.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/DynamicAdmin.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员面板倒计时/人数文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/HoloPay.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "支付界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/IVDrip.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "滴注架容量文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Jukebox.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "点唱机拍数文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/NifPanel/NifProgram.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "NIF 程序状态文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PowerMonitor.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电力状态文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/RBMK2.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "反应堆界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Reflector.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "反射镜界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SolarControl.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "太阳能控制界面文本本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/ZubbersStoryteller.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "说书人面板文本本地化。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志条目。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:00:06.706136+00:00",
+      "batch": 17,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -8375,6 +11900,23 @@
         "prompt_tokens": 39858,
         "completion_tokens": 5366,
         "total_tokens": 45224
+      }
+    },
+    "2026-12-01": {
+      "total": 39,
+      "decisions": {
+        "KEEP": 30,
+        "REMOVE": 1,
+        "KEEP_FLAG": 2,
+        "REVIEW": 6
+      },
+      "report": "docs/upstream-audit/reports/2026-12-01.md",
+      "audited_at": "2026-12-26T15:00:06.707548+00:00",
+      "batches": 17,
+      "usage": {
+        "prompt_tokens": 242105,
+        "completion_tokens": 24720,
+        "total_tokens": 266825
       }
     }
   }
