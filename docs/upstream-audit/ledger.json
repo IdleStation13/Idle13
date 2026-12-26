@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-03",
+  "last_audited_date": "2026-12-04",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -11765,6 +11765,144 @@
       "audited_at": "2026-12-26T15:01:09.467913+00:00",
       "batch": 1,
       "diff_truncated": false
+    },
+    "4867c0c0681edd1c4a9c9e915c0ae165880a3912": {
+      "sha": "4867c0c0681edd1c4a9c9e915c0ae165880a3912",
+      "short_sha": "4867c0c068",
+      "author": "mohu19",
+      "committer_date": "2026-12-05T00:53:47+08:00",
+      "audit_date": "2026-12-04",
+      "subject": "admin_id_editor：权限校验限定在面板分区 + 更新日志移入「天关更新」",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "修改的是 TianGuan 自研的管理员 ID 卡编辑器（admin_id_editor）权限校验逻辑，属于管理员工具类功能，不绑定 UAR/Heliostatic 等 lore；同时更新了天关更新日志。按规则应打标记保留。",
+      "keep_flag_reason": "TianGuan 自研管理员工具（ID 卡编辑器）的 bugfix，与 lore 无关。",
+      "suggested_action": "保留 modular_tianguan/modules/admin_id_editor/code/admin_id_editor.dm 的修复；changelog 条目可保留或后续统一清理天关更新日志。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/admin_id_editor/code/admin_id_editor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员 ID 编辑器权限校验修复，通用工具逻辑"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "天关更新日志条目，描述该 bugfix"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:02:02.680841+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "00a74242c5b4e616644b48701d575d66ea6d2962": {
+      "sha": "00a74242c5b4e616644b48701d575d66ea6d2962",
+      "short_sha": "00a74242c5",
+      "author": "mohu19",
+      "committer_date": "2026-12-05T00:53:56+08:00",
+      "audit_date": "2026-12-04",
+      "subject": "sponsor_loadout_items：教皇猫娃娃 —— 更新日志移入「天关更新」",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交为 TianGuan 赞助者专属玩偶「教皇猫娃娃」：新增 donator_only 的 loadout 物品、赞助者玩偶图标与单元测试，并写入天关更新日志。属于赞助/奖品功能，按规则应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/sponsor_loadout_items/code/sponsor_plushies.dm 中 pope_cat 玩偶与 loadout 条目、icons/plushies.dmi 对应图标、code/modules/unit_tests/~tianguan/sponsor_loadout.dm 中的测试条目，以及 changelog 中的赞助者条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/code/sponsor_plushies.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增赞助者专属玩偶 pope_cat 及 donator_only loadout 条目"
+        },
+        {
+          "path": "modular_tianguan/modules/sponsor_loadout_items/icons/plushies.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者玩偶图标资源"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/sponsor_loadout.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者 loadout 单元测试新增 pope_cat"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "赞助者配装新增玩偶的更新日志"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:02:02.680867+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "72f8e38addf92f41174efa4cd721d740676b60ba": {
+      "sha": "72f8e38addf92f41174efa4cd721d740676b60ba",
+      "short_sha": "72f8e38add",
+      "author": "PoorVK123",
+      "committer_date": "2026-12-05T06:23:37+08:00",
+      "audit_date": "2026-12-04",
+      "subject": "Add files via upload",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.7,
+      "reason": "重写 modular_tianguan/modules/battle_music 的战斗 BGM 组件：管理员指定 mob 的战斗音乐，含跨层衰减、多音源去重、频道独占等改进，属于 TianGuan 自研的 QoL/音乐功能，不绑定 lore。但 diff_truncated 为 true，无法完整确认 461 行新代码中是否夹带 lore 文本或品牌内容。",
+      "keep_flag_reason": "TianGuan 自研战斗音乐管理功能，与 lore 无关，属 QoL/音乐类增强。",
+      "suggested_action": "打标记保留 battle_music.dm 与 readme.md；因 diff 被截断，建议人工复核完整 diff 确认无 lore/品牌文本后再定。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/battle_music/code/battle_music.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "战斗 BGM 组件重写，diff 截断需人工复核完整内容"
+        },
+        {
+          "path": "modular_tianguan/modules/battle_music/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "功能说明文档，描述触发条件与播放行为"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:02:02.680871+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "7f56b4d554f059c290a9d6fa2d544488b5e3da25": {
+      "sha": "7f56b4d554f059c290a9d6fa2d544488b5e3da25",
+      "short_sha": "7f56b4d554",
+      "author": "PoorVK123",
+      "committer_date": "2026-12-05T06:27:51+08:00",
+      "audit_date": "2026-12-04",
+      "subject": "Update battle BGM settings in changelog",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.75,
+      "reason": "仅修改天关更新日志中战斗 BGM 管理动词的说明文字，对应上一提交的 TianGuan 自研战斗音乐功能，不涉及 lore 或赞助内容。",
+      "keep_flag_reason": "战斗 BGM 功能（TianGuan 自研、非 lore）的更新日志文案。",
+      "suggested_action": "保留该 changelog 条目；若后续整体清理天关更新日志可一并处理。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战斗 BGM 管理动词的更新日志文案修正"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:02:02.680875+00:00",
+      "batch": 1,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -12021,6 +12159,23 @@
         "prompt_tokens": 4482,
         "completion_tokens": 703,
         "total_tokens": 5185
+      }
+    },
+    "2026-12-04": {
+      "total": 4,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 1,
+        "KEEP_FLAG": 3,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-12-04.md",
+      "audited_at": "2026-12-26T15:02:02.681390+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 6935,
+        "completion_tokens": 1158,
+        "total_tokens": 8093
       }
     }
   }
