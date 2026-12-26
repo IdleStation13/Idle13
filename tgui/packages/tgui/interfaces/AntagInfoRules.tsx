@@ -10,8 +10,10 @@ type Info = {
   rules_url?: string | null;
 };
 
-const DEFAULT_RULES_URL =
-  'https://tianguanstation.miraheze.org/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%A7%84%E5%88%99';
+const RulesLink = ({ url }: { url: string | null }) => {
+  const label = 'Special Rules and Metaprotections!';
+  return url ? <a href={url}>{label}</a> : <>{label}</>;
+};
 
 export const Rules = (props) => {
   const { data } = useBackend<Info>();
@@ -19,7 +21,7 @@ export const Rules = (props) => {
   const rulesUrl =
     typeof rules_url === 'string' && rules_url.trim().length > 0
       ? rules_url.trim()
-      : DEFAULT_RULES_URL;
+      : null;
   switch (antag_name) {
     case 'Abductor Agent':
     case 'Abductor Scientist':
@@ -29,11 +31,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -43,11 +41,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -57,11 +51,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -71,11 +61,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -85,11 +71,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -99,11 +81,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -113,11 +91,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -127,11 +101,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -141,11 +111,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -155,11 +121,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -169,11 +131,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -183,11 +141,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -197,11 +151,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -211,11 +161,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -225,11 +171,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -239,11 +181,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -253,11 +191,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -267,11 +201,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );
@@ -281,11 +211,7 @@ export const Rules = (props) => {
         <Stack vertical>
           <Stack.Item bold>Special Rules:</Stack.Item>
           <Stack.Item>
-            {
-              <a href={rulesUrl}>
-                Special Rules and Metaprotections!
-              </a>
-            }
+            <RulesLink url={rulesUrl} />
           </Stack.Item>
         </Stack>
       );

@@ -65,11 +65,15 @@
 	if(!testmerge.len)
 		return ""
 	. = header ? "The following pull requests are currently test merged:<br>" : ""
+	var/gh_url = CONFIG_GET(string/githuburl)
 	for(var/line in testmerge)
 		var/datum/tgs_revision_information/test_merge/tm = line
 		var/cm = tm.head_commit
 		var/details = ": '" + html_encode(tm.title) + "' by " + html_encode(tm.author) + " at commit " + html_encode(copytext_char(cm, 1, 11))
-		. += "<a href=\"[CONFIG_GET(string/githuburl)]/pull/[tm.number]\">#[tm.number][details]</a><br>"
+		if(gh_url)
+			. += "<a href=\"[gh_url]/pull/[tm.number]\">#[tm.number][details]</a><br>"
+		else
+			. += "#[tm.number][details]<br>"
 
 GAME_VERB_DESC(/client, showrevinfo, "显示服务器版本", "Check the current server code revision", "OOC")
 
@@ -87,7 +91,11 @@ GAME_VERB_DESC(/client, showrevinfo, "显示服务器版本", "Check the current
 	msg += "<b>Server revision compiled on:</b> [revdata.date]"
 	var/pc = revdata.originmastercommit
 	if(pc)
-		msg += "<b>Master commit:</b> <a href=\"[CONFIG_GET(string/githuburl)]/commit/[pc]\">[pc]</a>"
+		var/gh_url = CONFIG_GET(string/githuburl)
+		if(gh_url)
+			msg += "<b>Master commit:</b> <a href=\"[gh_url]/commit/[pc]\">[pc]</a>"
+		else
+			msg += "<b>Master commit:</b> [pc]"
 	if(length(revdata.testmerge))
 		msg += revdata.GetTestMergeInfo()
 	if(revdata.commit && revdata.commit != revdata.originmastercommit)

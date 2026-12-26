@@ -29,7 +29,9 @@
 /obj/effect/mob_spawn/ghost_role/human/primitive_catgirl/Initialize(mapload)
 	. = ..()
 	team = new /datum/team/primitive_catgirls()
-	important_text = "Read the full policy <a href=\"[CONFIG_GET(string/icecats_policy_link)]\">here</a>."
+	var/policy_link = CONFIG_GET(string/icecats_policy_link)
+	if(policy_link)
+		important_text = "Read the full policy <a href=\"[policy_link]\">here</a>."
 	START_PROCESSING(SSprocessing, src)
 
 /obj/effect/mob_spawn/ghost_role/human/primitive_catgirl/Destroy()

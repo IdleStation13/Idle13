@@ -84,3 +84,7 @@
   - rscdel: 移除了游戏内指南浏览器。玩家不再能通过 OOC 动词或左上角 HUD 按钮打开天关维基链接目录。
   - rscdel: 移除了标题页上的天关 wiki 与爱发电外链，以及 BYOND 窗口图标上的天关 logo。
   - qol: 标题页默认背景改为黑底居中的 Idle Station 徽标。
+  - config: 清空了旧服务器管理员、导师、资深玩家和 TianGuan Star 玩家名单。
+  - config: 移除了 Discord、Wiki、规则、GitHub、旧中文 wiki 镜像与天关外链配置；相关链接暂时留空，未配置时对应入口不再显示。
+  - rscdel: 移除了 SOP 手册、规则页、面谈问题、ICECATS 策略页和 Revenant/Mafia 提示中的天关或旧 wiki 链接。
+  - config: 服务器 MOTD 改为 Idle Station 欢迎页。

@@ -1,5 +1,3 @@
-<!-- Most valid html will work in here, but you have to use URL links for images. -->
-
-<h1>Welcome to Space Station 13!</h1>
-
-<i>This server is running a /tg/station 13 Git build.</i>
+<h1>欢迎来到 Idle Station</h1>
+<p>Idle Station 是一个独立的 BYOND 13 分支。</p>
+<p>服务器规则、Wiki 与指南内容正在准备中；完善后会在这里提供入口。</p>

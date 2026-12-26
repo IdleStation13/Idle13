@@ -32,8 +32,8 @@ $include splurt/game_options.txt
 ## Server tagline: This will appear right below the server's title.
 # SERVERTAGLINE A generic TG-based server
 
-## Discord Link: This is the link to the server's Discord invite
-DISCORD_LINK https://discord.gg/jb8Sdvh5kP
+## Discord Link: link to the server's Discord invite (intentionally blank until Idle Station has an official invite)
+DISCORD_LINK
 
 ## Server SQL name: This is the name used to identify the server to the SQL DB, distinct from SERVERNAME as it must be at most 32 characters.
 # SERVERSQLNAME tgstation
@@ -213,21 +213,22 @@ IPINTEL_REJECT_BAD
 ## forum address
 # FORUMURL http://tgstation13.org/phpBB/index.php
 
-## Wiki address
-# WIKIURL https://wiki.tgstation13.org
+## Wiki address (intentionally blank until Idle Station has its own wiki)
+WIKIURL
 
 ## ZH EDIT ADDITION START - I18N
 ## Wiki the in-game guides open (wiki books and a few page links). Their page names are /tg/ wiki titles,
 ## so this can point at a wiki that has them while WIKIURL stays the server's own wiki. Unset = WIKIURL.
 ## Give the wiki's index.php: pages open as index.php?title=Page, which needs no short URLs.
-MANUAL_WIKIURL https://tgwiki.spacestation14cn.com/index.php
+## Intentionally blank while WIKIURL is blank; fill in together with the Idle Station wiki.
+MANUAL_WIKIURL
 ## ZH EDIT ADDITION END
 
-## Rules address
-# RULESURL http://tgstation13.org/wiki/Rules
+## Rules address (intentionally blank until Idle Station has its own rules page)
+RULESURL
 
-## Github address
-# GITHUBURL https://www.github.com/tgstation/tgstation
+## Github address (intentionally blank until the Idle Station repository URL is configured)
+GITHUBURL
 
 ## Discord bot command prefix, if the discord bot is used
 # DISCORDBOTCOMMANDPREFIX ?

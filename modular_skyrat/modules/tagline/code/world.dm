@@ -10,10 +10,9 @@
 			new_status += "<b>[server_name]</b> &#8212; "
 		hostedby = CONFIG_GET(string/hostedby)
 
-	new_status += " ("
-	new_status += "<a href=\"[CONFIG_GET(string/discord_link)]\">"
-	new_status += "Discord"
-	new_status += "</a>)\]" // SPLURT EDIT - Fixed Discord link
+	var/discord_link = CONFIG_GET(string/discord_link)
+	if(discord_link)
+		new_status += " (<a href=\"[discord_link]\">Discord</a>)"
 	new_status += "<br>[CONFIG_GET(string/servertagline)]<br>"
 
 
