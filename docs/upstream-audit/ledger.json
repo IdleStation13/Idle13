@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-18",
+  "last_audited_date": "2026-12-19",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -14900,6 +14900,1097 @@
       "audited_at": "2026-12-26T15:12:40.401006+00:00",
       "batch": 2,
       "diff_truncated": false
+    },
+    "015357a293d61288f98ef3d44c36f1f0fca273a4": {
+      "sha": "015357a293d61288f98ef3d44c36f1f0fca273a4",
+      "short_sha": "015357a293",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T11:19:52+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "feat(balance): enable self-charging for all non-cyborg energy weapons",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "提交为 TianGuan 自研的激光/能量武器平衡模块（modular_tianguan/modules/laser_balance），把自充能扩展到所有非赛博格能量武器，并顺带修复 marksman_revolver 的 process 逻辑。属于数值平衡与通用 bug fix，不绑定 UAR/Heliostatic 等 lore；但模块本身是 TianGuan 自研平衡，按规则打标记保留。",
+      "keep_flag_reason": "TianGuan 自研 balance 模块（laser_balance），与 lore 无关，仅调整能量武器自充能数值与 process 行为。",
+      "suggested_action": "保留两个文件；后续若决定放弃 TianGuan 自研平衡模块，可整体移除 modular_tianguan/modules/laser_balance，并单独保留 special.dm 中 marksman_revolver 的 process 修复。",
+      "files": [
+        {
+          "path": "code/modules/projectiles/guns/energy/special.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "marksman_revolver process 增加 ..() 并在 selfcharge 时不再停止处理，属通用逻辑修复。"
+        },
+        {
+          "path": "modular_tianguan/modules/laser_balance/code/laser_balance.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TianGuan 自研能量武器自充能平衡模块，无 lore 依赖。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:47.142355+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "ef2acd657ac606848b4e0402e9d7b9f4e90c3b56": {
+      "sha": "ef2acd657ac606848b4e0402e9d7b9f4e90c3b56",
+      "short_sha": "ef2acd657a",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T11:23:08+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix(runtime): resolve 9 overnight production runtime errors",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "提交修复 9 个生产环境 runtime 错误，涉及 parallax、bane 组件、storage、atoms_movable、lighting、stacking 机器、alien AI、机甲武器、clockwork marauder 等通用代码路径，均为空值/类型/边界防护，不涉及 TianGuan lore。diff 虽被截断，但可见 hunk 均为通用修复。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；lighting_source.dm 的 hunk 因 diff 截断，合并前建议人工确认其余部分无 lore 内容。",
+      "files": [
+        {
+          "path": "code/_onclick/hud/parallax/parallax.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "perspective 非 movable 时的空值/类型防护。"
+        },
+        {
+          "path": "code/datums/components/bane.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "should_bane_callback 类型检查与数值检查。"
+        },
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "is_using 列表空元素防护。"
+        },
+        {
+          "path": "code/game/atoms_movable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "oldloc/oldarea/newarea 空值防护。"
+        },
+        {
+          "path": "code/modules/lighting/lighting_source.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "光照角点计算边界防护；diff 截断，需确认剩余部分。"
+        },
+        {
+          "path": "code/modules/mining/machine_stacking.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "stack_list 空值与数量检查。"
+        },
+        {
+          "path": "code/modules/mob/living/basic/alien/alien_ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "alien_pawn 类型检查。"
+        },
+        {
+          "path": "code/modules/vehicles/mecha/equipment/weapons/weapons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "chassis 空值与 QDELETED 防护。"
+        },
+        {
+          "path": "modular_skyrat/modules/clock_cult/code/mobs/clockwork_marauder.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "nullrod bane 回调改为类型检查，属通用修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:47.142378+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "b724663b745a83e3f0f17f82462124ac70dd3b5f": {
+      "sha": "b724663b745a83e3f0f17f82462124ac70dd3b5f",
+      "short_sha": "b724663b74",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T11:27:37+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "docs(changelog): record energy weapon self-charging update (#246)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "仅修改 html/changelogs/tianguan/archive/2026-12.yml，新增条目描述能量武器自充能平衡。文案本身是通用 balance 说明，但文件位于 tianguan 归档 changelog，且同文件上下文包含「天关的纳米传讯内务部」「联合共和国同盟」等 TianGuan lore 条目；该提交只追加通用条目，是否保留取决于 Idle Station 是否保留 tianguan changelog 归档。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工判断：若保留 tianguan changelog 归档则保留该条目；若整体移除 tianguan 归档，则随文件一并移除。不要单独删除该条目而保留 lore 条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增条目为通用 balance 说明，但文件整体属 TianGuan 归档且含 lore 条目。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:47.142384+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "9084b8854c93210d1000dd62f9b5ee5b1a65a334": {
+      "sha": "9084b8854c93210d1000dd62f9b5ee5b1a65a334",
+      "short_sha": "9084b8854c",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T12:54:55+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix(guns): hide missing bolt overlay on ballistic laser rifle and guard bolt icon_exists",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用枪械 bug fix：ballistic.dm 在生成 bolt overlay 前用 icon_exists 检查图标状态，automatic.dm 为 ballistic laser rifle 关闭 show_bolt_icon 以避免缺失 overlay。不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/modules/projectiles/guns/ballistic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bolt overlay 生成前增加 icon_exists 防护。"
+        },
+        {
+          "path": "code/modules/projectiles/guns/ballistic/automatic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ballistic laser rifle 设置 show_bolt_icon = FALSE。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:47.142388+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "da2b9538f124e582e3b87b8b4f90ffb010b9328b": {
+      "sha": "da2b9538f124e582e3b87b8b4f90ffb010b9328b",
+      "short_sha": "da2b9538f1",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T12:54:56+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "feat(dmrun): upgrade combat shoving, object collisions, interactions, hazards, projectiles, and throwing to pixel-level",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交主题与全部改动均为 dmrun 像素级移动/碰撞/投掷/陷阱系统（#ifdef DMRUN 分支及 modular_tianguan/modules/dmrun_movement），属于明确要求移除的 dmrun 代码路径。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交：删除所有 #ifdef DMRUN 新增分支，并移除 modular_tianguan/modules/dmrun_movement 下的 pixel_geometry.dm、pixel_movement.dm 改动。",
+      "files": [
+        {
+          "path": "code/__DEFINES/is_helpers.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "新增 #ifdef DMRUN 的 in_range 重定义"
+        },
+        {
+          "path": "code/_onclick/cyborg.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素抓取分支"
+        },
+        {
+          "path": "code/controllers/subsystem/throwing.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素投掷实现"
+        },
+        {
+          "path": "code/datums/components/caltrop.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素陷阱判定"
+        },
+        {
+          "path": "code/datums/components/slippery.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素滑倒判定"
+        },
+        {
+          "path": "code/datums/elements/climbable.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素攀爬分支"
+        },
+        {
+          "path": "code/datums/martial/wrestling.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素近战距离判定"
+        },
+        {
+          "path": "code/game/atoms_movable.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素拖拽分支"
+        },
+        {
+          "path": "code/game/machinery/doors/door.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素方向判定"
+        },
+        {
+          "path": "code/game/machinery/doors/windowdoor.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素碰撞分支"
+        },
+        {
+          "path": "code/game/objects/buckling.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素绑定分支"
+        },
+        {
+          "path": "code/game/objects/effects/mines.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素地雷判定"
+        },
+        {
+          "path": "code/game/objects/items/handcuffs.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素捕兽夹判定"
+        },
+        {
+          "path": "code/game/objects/structures/crates_lockers/closets.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素距离判定"
+        },
+        {
+          "path": "code/game/objects/structures/railings.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素碰撞分支"
+        },
+        {
+          "path": "code/game/objects/structures/tables_racks.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素碰撞/翻桌分支"
+        },
+        {
+          "path": "code/game/objects/structures/traps.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素陷阱判定"
+        },
+        {
+          "path": "code/game/objects/structures/tripwire.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素绊线判定"
+        },
+        {
+          "path": "code/game/objects/structures/window.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素碰撞分支"
+        },
+        {
+          "path": "code/game/turfs/turf.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素通行判定"
+        },
+        {
+          "path": "code/modules/projectiles/projectile.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素弹道实现"
+        },
+        {
+          "path": "code/modules/mob/living/living.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素移动分支"
+        },
+        {
+          "path": "code/modules/mob/living/living_defense.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素防御分支"
+        },
+        {
+          "path": "code/modules/mob/mob_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 像素移动分支"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素几何模块"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动模块"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "41/43 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:54.844126+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "dcb8881f43081761672a643b43898e9f074480e6": {
+      "sha": "dcb8881f43081761672a643b43898e9f074480e6",
+      "short_sha": "dcb8881f43",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T13:34:26+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "dmrun: add transform-aware sprite-pixel hazard collision and cross-turf detection",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交为 dmrun 像素级陷阱碰撞与跨格检测功能（#ifdef DMRUN 钩子及 modular_tianguan/modules/dmrun_movement 实现），属于明确要求移除的 dmrun 代码。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交：删除 slippery.dm、atom_vv.dm、nobody_wants_to_learn_matrix_math.dm 中的 #ifdef DMRUN 钩子，并移除 pixel_geometry.dm、pixel_movement.dm 的 dmrun 实现。",
+      "files": [
+        {
+          "path": "code/datums/components/slippery.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 缩放陷阱注册钩子"
+        },
+        {
+          "path": "code/game/atom/atom_vv.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN transform 变更钩子"
+        },
+        {
+          "path": "code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "DMRUN 矩阵测试钩子"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 缩放陷阱像素几何实现"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 跨格陷阱探测实现"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "3/5 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:13:54.844146+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "0dd28546c615880679534a1d43d1a7f32769936d": {
+      "sha": "0dd28546c615880679534a1d43d1a7f32769936d",
+      "short_sha": "0dd28546c6",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T16:19:24+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "feat(dmrun): full SS13 pixel-level, transform-aware, and sprite-alpha overhaul across combat, world, physics, vehicles, AI, and size systems",
+      "decision": "REVIEW",
+      "confidence": 0.0,
+      "reason": "模型连续输出无效，需人工复核",
+      "keep_flag_reason": "",
+      "suggested_action": "人工复核该提交。",
+      "files": [],
+      "history_status": "PARTIAL",
+      "history_status_method": "187/189 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:06.490925+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "c6ed727a336cb094338f02d9b9410301afe3fc22": {
+      "sha": "c6ed727a336cb094338f02d9b9410301afe3fc22",
+      "short_sha": "c6ed727a33",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T17:01:45+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "Fix VV target lookup past 0x08000000 ref limit, windowdoor DOOR_CLOSE_WAIT, and camera_off null origin",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "混合提交：camera_advanced.dm 与 modify_variables.dm 是通用空引用/崩溃修复，但 view_variables/topic.dm 与 view_variables.dm 引入 debug_variables 的 dmrun_vv_lookup_ref 缓存回退，属于 dmrun 相关路径，且 topic.dm 中已有 TIANGUAN EDIT 的 VV 只读路由。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 camera_advanced.dm 与 modify_variables.dm 的空引用修复；view_variables.dm 的 dmrun_vv_lookup_ref 缓存与 topic.dm 的 debug_variables 回退需确认是否依赖 dmrun，若依赖则移除或改写为不依赖 dmrun 的实现。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/camera_advanced.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用空引用修复，防止 remote_eye/origin_ref 解析失败时崩溃"
+        },
+        {
+          "path": "code/game/machinery/doors/windowdoor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "DOOR_CLOSE_WAIT 改为 60 的通用行为修复"
+        },
+        {
+          "path": "code/modules/admin/view_variables/modify_variables.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "VV 目标为空时提示并返回，通用修复"
+        },
+        {
+          "path": "code/modules/admin/view_variables/topic.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 debug_variables(null, ref) 回退，且文件含 TIANGUAN EDIT 的 VV 只读路由，需确认是否依赖 dmrun"
+        },
+        {
+          "path": "code/modules/admin/view_variables/view_variables.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 dmrun_vv_lookup_ref 缓存回退，命名与 dmrun 相关，需确认是否属于 dmrun 路径"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:15.096080+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "4f3b0aec56fdc5b462c41dece71cba7d7aa339cc": {
+      "sha": "4f3b0aec56fdc5b462c41dece71cba7d7aa339cc",
+      "short_sha": "4f3b0aec56",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T17:05:44+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "Fix client/Topic hsrc resolution past 0x08000000 ref limit (unblocks Join Game / Observe)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "client_procs.dm 中新增 hsrc 解析回退，逻辑本身是通用 ref 解析修复，但变量名 dmrun_resolved_hsrc 及调用 debug_variables(null, src_ref) 依赖上一提交的 dmrun VV 缓存路径，边界不清。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工确认：若 debug_variables 的 ref 缓存回退被移除，则本提交需同步改写或移除；否则可保留并重命名 dmrun_resolved_hsrc。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "hsrc 解析回退依赖 debug_variables(null, src_ref) 的 dmrun VV 缓存，需确认依赖关系"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:15.096101+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "db811f9b616466b51d87ca4f7163ed13bdf27a0e": {
+      "sha": "db811f9b616466b51d87ca4f7163ed13bdf27a0e",
+      "short_sha": "db811f9b61",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T17:22:27+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "Fix client/Topic hsrc fallback: match text_ref() and drop invalid mob.machine access",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "对上一提交 hsrc 回退的修正（text_ref 匹配、移除无效 mob.machine 访问），仍依赖 debug_variables(null, src_ref) 的 dmrun VV 缓存路径，需与上一提交一并判断。",
+      "keep_flag_reason": "",
+      "suggested_action": "与 4f3b0aec56 一并人工确认；若保留则同步重命名 dmrun_resolved_hsrc 并确认 debug_variables 回退可用。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "修正 hsrc 回退匹配逻辑，仍依赖 debug_variables(null, src_ref)"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:15.096105+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "4ceca87c11c2927ab4ff0bd3ea333e08256dc78c": {
+      "sha": "4ceca87c11c2927ab4ff0bd3ea333e08256dc78c",
+      "short_sha": "4ceca87c11",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T17:23:30+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "Fix camera_off fallback passing null owner after self-removal",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复 camera_off 在自移除后传入 null owner 的通用 bug，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/camera_advanced.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用空 owner 修复"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:15.096108+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "3759abe042722884cf226196e9a251856228fb1d": {
+      "sha": "3759abe042722884cf226196e9a251856228fb1d",
+      "short_sha": "3759abe042",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T17:58:16+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "Fix ESC menu English fallback on open and remove 5 orphaned zh-Hans keys crashing i18n init",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "ESC 菜单 i18n 初始化恢复与移除孤立 zh-Hans 键，属于通用 i18n/翻译修复；删除的键为超铌相关条目，属于清理孤立翻译键而非 TianGuan lore 功能。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "code/modules/escape_menu/escape_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ESC 菜单打开时重发 init 并恢复中断的 i18n 初始化"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 初始化恢复与校验降级为 stack_trace，通用修复"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除孤立 zh-Hans 键，避免 i18n 初始化崩溃"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/turf.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除孤立 zh-Hans 键，避免 i18n 初始化崩溃"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:15.096126+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "57cb499d95379dd77cc7da5d62137474c58a6e55": {
+      "sha": "57cb499d95379dd77cc7da5d62137474c58a6e55",
+      "short_sha": "57cb499d95",
+      "author": "sernseek",
+      "committer_date": "2026-12-19T19:43:39+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "perf(lobby,deathmatch): debounce/reuse lobby avatar preview and yield in deathmatch clear_reservation",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交同时包含通用 deathmatch 性能修复（code/modules/deathmatch/deathmatch_lobby.dm 的 clear_reservation 改为 set waitfor=FALSE、CHECK_TICK 让出 tick、安全 qdel）和 TianGuan 自研 lobby 头像预览优化（modular_tianguan/modules/tg_lobby/code/lobby_card.dm 的 debounce/复用预览人偶）。后者属于天关自研 QoL/性能模块，但 diff 被截断，无法确认是否还含 lore 文本或品牌内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 deathmatch_lobby.dm 的通用性能修复；lobby_card.dm 部分按 KEEP_FLAG 评估，确认无 lore/品牌文本后保留，否则移除。",
+      "files": [
+        {
+          "path": "code/modules/deathmatch/deathmatch_lobby.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 deathmatch 性能修复，CHECK_TICK 让出 tick 并安全清理 reservation。"
+        },
+        {
+          "path": "modular_tianguan/modules/tg_lobby/code/lobby_card.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "天关自研 lobby 头像预览 debounce/复用优化，diff 截断，需确认无 lore/品牌文本。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:23.434073+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "fa30b6bb529f7a864991de300254a38df9236d92": {
+      "sha": "fa30b6bb529f7a864991de300254a38df9236d92",
+      "short_sha": "fa30b6bb52",
+      "author": "sernseek",
+      "committer_date": "2026-12-20T00:56:51+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix(spells,watcher,flash,pixel): fix mecha return_back, watcher/flash systematic bugs, and scaled-character pixel collision & object mechanics",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "提交混合了大量通用 bug fix（flash_act 时长单位、clear_fullscreen 定时器、basic_ranged_ready_overlay 信号注销、watcher/flash 修复、mecha return_back 等）与大量 #ifdef DMRUN 的 dmrun 像素移动/缩放碰撞逻辑（code/_onclick/adjacent.dm、code/controllers/subsystem/explosions.dm、code/controllers/subsystem/throwing.dm、code/datums/components/caltrop.dm、chasm.dm、riding_vehicle.dm、slippery.dm 等），以及 modular_tianguan/modules/dmrun_movement 下的大改动。dmrun 属于需移除的 13.5 路径，但同一提交中通用修复应保留，且 diff 被截断无法逐 hunk 判定。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留非 DMRUN 的通用修复（signals_mob_main.dm、colors.dm、fullscreen.dm、basic_ranged_ready_overlay.dm、tackle.dm 时长单位、watcher 相关、mecha 相关等）；移除或单独审查所有 #ifdef DMRUN 分支及 modular_tianguan/modules/dmrun_movement 下的改动。",
+      "files": [
+        {
+          "path": "code/__DEFINES/dcs/signals/signals_mob/signals_mob_main.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅注释修正，通用。"
+        },
+        {
+          "path": "code/__HELPERS/colors.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 flash 颜色 QDELETED 检查与 force 参数修复。"
+        },
+        {
+          "path": "code/_onclick/adjacent.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "改动围绕 dmrun_reach_px/dmrun_pixel_* 像素可达性，属 dmrun 路径，需拆分。"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/fullscreen.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 clear_fullscreen 定时器去重与延迟清理。"
+        },
+        {
+          "path": "code/controllers/subsystem/explosions.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增逻辑均在 #ifdef DMRUN 内，属 dmrun 路径。"
+        },
+        {
+          "path": "code/controllers/subsystem/throwing.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "大量 dmrun 缩放/像素投掷逻辑，需拆分。"
+        },
+        {
+          "path": "code/datums/components/basic_ranged_ready_overlay.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用信号注销修复。"
+        },
+        {
+          "path": "code/datums/components/caltrop.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增逻辑在 #ifdef DMRUN 内，属 dmrun 路径。"
+        },
+        {
+          "path": "code/datums/components/chasm.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增逻辑在 #ifdef DMRUN 内，属 dmrun 路径。"
+        },
+        {
+          "path": "code/datums/components/riding/vehicle.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增逻辑在 #ifdef DMRUN 内，属 dmrun 路径。"
+        },
+        {
+          "path": "code/datums/components/slippery.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增逻辑在 #ifdef DMRUN 内，属 dmrun 路径。"
+        },
+        {
+          "path": "code/datums/components/tackle.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "flash_act 时长单位修正为 SECONDS，通用修复。"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_geometry.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "dmrun 像素几何模块，属需移除的 13.5 路径。"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "dmrun 像素移动模块，属需移除的 13.5 路径。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "83/85 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:23.434096+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "6ab80f8010df7cad3dfa0cbeeb08514b1c24234f": {
+      "sha": "6ab80f8010df7cad3dfa0cbeeb08514b1c24234f",
+      "short_sha": "6ab80f8010",
+      "author": "sernseek",
+      "committer_date": "2026-12-20T00:58:10+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix(hot-reload): remove proc-static locals in ObjBump and egg/Initialize so all fixes hot-reload live",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "改动全部位于 #ifdef DMRUN 分支（egg.dm 的 dmrun_on_entered/dmrun_update_egg_loc）以及 living.dm 中 dmrun_giant_bump 冷却逻辑，属于 dmrun 专属代码，按策略应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 egg.dm 中 #ifdef DMRUN 块内的改动；living.dm 中 dmrun_giant_bump 相关 hunk 一并移除（若该巨型碰撞逻辑本身为 dmrun 专属，则整段删除）。",
+      "files": [
+        {
+          "path": "code/modules/food_and_drinks/food/egg.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 内的信号注册改动，属 dmrun 代码"
+        },
+        {
+          "path": "code/modules/mob/living/living.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun_giant_bump 冷却计时器改动，属 dmrun 代码"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:36.864634+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "ce1da8c64c44b4fd31a7f3eb661a585fb7d3709a": {
+      "sha": "ce1da8c64c44b4fd31a7f3eb661a585fb7d3709a",
+      "short_sha": "ce1da8c64c",
+      "author": "sernseek",
+      "committer_date": "2026-12-20T01:25:47+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix(pixel): full-body integer collision bounds, directional wall rounding, and non-locking cur_overlap escape",
+      "decision": "REMOVE",
+      "confidence": 0.85,
+      "reason": "改动位于 modular_tianguan/modules/dmrun_movement 下的 pixel_geometry.dm 与 pixel_movement.dm，全部是 dmrun 像素移动/碰撞系统，按策略 dmrun 相关代码应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/dmrun_movement 下这两个文件的改动（整模块随 dmrun 一并移除）。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素碰撞盒计算"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动扫描与逃逸逻辑"
+        }
+      ],
+      "history_status": "REMOVED",
+      "history_status_method": "no changed path exists in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:36.864656+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "e18cb1f160bc4c52dc02f7c3c33d3b31553e4fa2": {
+      "sha": "e18cb1f160bc4c52dc02f7c3c33d3b31553e4fa2",
+      "short_sha": "e18cb1f160",
+      "author": "sernseek",
+      "committer_date": "2026-12-20T02:02:00+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "fix: resolve spiderweb dup, golem species loss, SOP/wiki links, and TGUI dropdown scroll (#254 #251 #232 #252)",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交混合了通用 bug fix（spiderweb 重复、do_after 目标与 QDELETED 检查、golem 物种丢失、TGUI 下拉滚动、antag 面板 rules_url）与 TianGuan 品牌/链接改动（config/interviews.txt 与 skyrat_config.txt 指向 tianguanstation.miraheze.org、sop_book 的 Tianguan SOP Committee 与 wiki 链接、MANUAL_WIKIURL 默认值、revenant wiki 链接改为中文站）。且 diff_truncated 为 true，部分文件（tgui、i18n、antfarm）无 patch 内容，无法逐项确认。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用修复文件（spiderwebs.dm、tape.dm、bonfire.dm、punching_bag.dm、weight_machine.dm、toiletbong.dm、antag_datum.dm、malf_ai.dm、datum_traitor.dm、wizard.dm、golem_roles.dm、charged.dm、space_hotel.dm、morenarcotics/*、mounted_machine_gun.dm、rocks.dm、security_space_law.dm、tgui 下拉滚动）；移除或改写 config/interviews.txt、config/skyrat/skyrat_config.txt、modular_tianguan/modules/sop_book/code/sop_book.dm 中的 TianGuan 品牌与链接；对 modular_zh/master_files/.../wiki_manuals.dm 的默认 wiki 地址与 revenant 链接改为 Idle 站点或留空；未展示 patch 的 tgui/index.tsx、AntagInfoRules.tsx、reset.scss、i18n 文件需人工确认。",
+      "files": [
+        {
+          "path": "code/game/objects/effects/spiderwebs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 do_after/QDELETED 修复"
+        },
+        {
+          "path": "code/game/objects/items/stacks/tape.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互与消耗顺序修复"
+        },
+        {
+          "path": "code/game/objects/structures/bonfire.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 QDELETED 检查"
+        },
+        {
+          "path": "code/game/objects/structures/gym/punching_bag.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互防重入修复"
+        },
+        {
+          "path": "code/game/objects/structures/gym/weight_machine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 QDELETED 检查"
+        },
+        {
+          "path": "code/game/objects/structures/toiletbong.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "code/modules/antagonists/_common/antag_datum.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 rules_url 数据字段"
+        },
+        {
+          "path": "code/modules/antagonists/malf_ai/malf_ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ui_static_data 继承修复"
+        },
+        {
+          "path": "code/modules/antagonists/traitor/datum_traitor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ui_static_data 继承修复"
+        },
+        {
+          "path": "code/modules/antagonists/wizard/wizard.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ui_static_data 继承修复"
+        },
+        {
+          "path": "code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "wiki 链接改为中文站，需改为 Idle 站点或保留上游链接"
+        },
+        {
+          "path": "code/modules/mob_spawn/ghost_roles/golem_roles.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 QDELETED 检查"
+        },
+        {
+          "path": "code/modules/research/xenobiology/crossbreeding/charged.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "golem 物种丢失修复"
+        },
+        {
+          "path": "config/config.txt",
+          "lore_related": false,
+          "action": "review",
+          "note": "MANUAL_WIKIURL 指向中文 tgwiki，需确认是否保留"
+        },
+        {
+          "path": "config/interviews.txt",
+          "lore_related": true,
+          "action": "remove",
+          "note": "规则链接指向 tianguanstation.miraheze.org，属 TianGuan 品牌"
+        },
+        {
+          "path": "config/skyrat/skyrat_config.txt",
+          "lore_related": true,
+          "action": "remove",
+          "note": "ICECATS_POLICY_LINK 指向 TianGuan wiki"
+        },
+        {
+          "path": "modular_skyrat/modules/mapping/code/space_hotel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_skyrat/modules/morenarcotics/code/cocaine_item.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_skyrat/modules/morenarcotics/code/opium.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_skyrat/modules/morenarcotics/code/thc_item.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_skyrat/modules/mounted_machine_gun/code/mounted_machine_gun.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_tianguan/modules/sop_book/code/sop_book.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Tianguan SOP Committee 与 TianGuan wiki 链接"
+        },
+        {
+          "path": "modular_zh/master_files/code/game/objects/items/wiki_manuals.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "默认 wiki 地址指向中文站，需确认"
+        },
+        {
+          "path": "modular_zubbers/code/modules/hydroponics/grown/rocks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复"
+        },
+        {
+          "path": "modular_zubbers/code/modules/security/space_law_book.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "回退 SPLURT 硬编码 wiki 到通用实现"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/keybinding/human.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Initialize 调用修正"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/ashwalkers/code/items/antfarm.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，无法判断"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，无法判断文案归属"
+        },
+        {
+          "path": "strings/i18n/en/mob.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，无法判断文案归属"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，无法判断文案归属"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/mob.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，无法判断文案归属"
+        },
+        {
+          "path": "tgui/packages/tgui/index.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，需确认下拉滚动修复是否含品牌内容"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AntagInfoRules.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，需确认 rules_url 展示逻辑"
+        },
+        {
+          "path": "tgui/packages/tgui/styles/reset.scss",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 未展示，需确认样式改动"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:36.864659+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "983a67e32ef9d45bc2f33edfeafb97ecbc38f9fa": {
+      "sha": "983a67e32ef9d45bc2f33edfeafb97ecbc38f9fa",
+      "short_sha": "983a67e32e",
+      "author": "sernseek",
+      "committer_date": "2026-12-20T03:00:11+08:00",
+      "audit_date": "2026-12-19",
+      "subject": "perf(pixel): spatially chunk and filter oversized atom queries for low-latency movement ticks",
+      "decision": "REMOVE",
+      "confidence": 0.93,
+      "reason": "提交主题是像素移动性能优化，但所有改动都位于 #ifdef DMRUN 分支或 modular_tianguan/modules/dmrun_movement 下，属于 dmrun/13.5 专用代码路径，按策略应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除该提交对 dmrun 相关文件的改动；若上游存在对应的通用性能优化，需另行重写，不保留 DMRUN 条件分支。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/explosions.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "改动仅在 #ifdef DMRUN 分支内，属于 dmrun 专用路径。"
+        },
+        {
+          "path": "code/controllers/subsystem/throwing.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "调用 dmrun_get_oversized_atoms，属于 dmrun 专用路径。"
+        },
+        {
+          "path": "code/modules/antagonists/heretic/magic/blood_cleave.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "pixel_mode 分支内使用 dmrun_get_oversized_atoms，属于 dmrun 专用路径。"
+        },
+        {
+          "path": "code/modules/events/immovable_rod/immovable_rod.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "使用 dmrun_get_oversized_atoms 与 dmrun_boxes_overlap，属于 dmrun 专用路径。"
+        },
+        {
+          "path": "code/modules/projectiles/projectile.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "使用 dmrun_get_oversized_atoms，属于 dmrun 专用路径。"
+        },
+        {
+          "path": "code/modules/spells/spell_types/cone/_cone.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "#ifdef DMRUN 分支内使用 dmrun_get_oversized_atoms。"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun_movement 模块核心文件，新增 v3 原生查询探测与缓存逻辑。"
+        },
+        {
+          "path": "modular_tianguan/modules/dmrun_movement/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun_movement 模块文件，改动为 dmrun 专用查询优化。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "6/8 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:15:42.593475+00:00",
+      "batch": 7,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -15309,6 +16400,23 @@
         "prompt_tokens": 26517,
         "completion_tokens": 4595,
         "total_tokens": 31112
+      }
+    },
+    "2026-12-19": {
+      "total": 18,
+      "decisions": {
+        "KEEP": 4,
+        "REMOVE": 5,
+        "KEEP_FLAG": 1,
+        "REVIEW": 8
+      },
+      "report": "docs/upstream-audit/reports/2026-12-19.md",
+      "audited_at": "2026-12-26T15:15:42.594130+00:00",
+      "batches": 7,
+      "usage": {
+        "prompt_tokens": 162722,
+        "completion_tokens": 26733,
+        "total_tokens": 189455
       }
     }
   }
