@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-04",
+  "last_audited_date": "2026-12-05",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -11903,6 +11903,87 @@
       "audited_at": "2026-12-26T15:02:02.680875+00:00",
       "batch": 1,
       "diff_truncated": false
+    },
+    "9750c99dd5571e7cc46c983ef3fc66107e2e1ab0": {
+      "sha": "9750c99dd5571e7cc46c983ef3fc66107e2e1ab0",
+      "short_sha": "9750c99dd5",
+      "author": "mohu19",
+      "committer_date": "2026-12-05T14:25:37+08:00",
+      "audit_date": "2026-12-05",
+      "subject": "变量面板(tgui)：权限模型对齐原版 VV（任意 admin 可看，R_VAREDIT 才可改）",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.82,
+      "reason": "新增 TianGuan 自研的管理员变量面板（TGUI），权限模型对齐原版 VV，属于管理员工具类功能，不绑定 UAR/Heliostatic/天关世界观 lore；但改动触及 core 的 VV 扩展点并含大量自动生成中文词条，需打标记后续评估。",
+      "keep_flag_reason": "TianGuan 自研管理员工具（变量面板 TGUI），与 lore 无关，但修改了 core VV 扩展点并引入 2 万行自动生成词条，需后续决定是否保留。",
+      "suggested_action": "整体保留并打 KEEP_FLAG 标记；后续可评估是否精简 _vv_auto_docs.dm 自动生成词条，以及 core 中 VV_HK_TIANGUAN_VV 扩展点是否长期维护。",
+      "files": [
+        {
+          "path": "code/__DEFINES/vv.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 VV_HK_TIANGUAN_VV 常量，通用管理员工具扩展点"
+        },
+        {
+          "path": "code/datums/datumvars.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "VV 下拉项与 topic 处理，调用 tianguan_vv_editor，无 lore 依赖"
+        },
+        {
+          "path": "code/modules/admin/view_variables/view_variables.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "VV 页面顶部注入跳转链接，通用管理员入口"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 记录，无 lore 内容"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/code/_vv_auto_docs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自动生成变量中文词条，通用变量名，无 lore"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/code/admin_vv_editor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "变量面板核心逻辑，管理员工具"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块说明文档"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_vv_editor/tools/vv_auto_docs.py",
+          "lore_related": false,
+          "action": "keep",
+          "note": "词条生成脚本"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增两行 include"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanVVEditor.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 前端界面，通用变量编辑"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T15:02:57.861832+00:00",
+      "batch": 1,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -12176,6 +12257,23 @@
         "prompt_tokens": 6935,
         "completion_tokens": 1158,
         "total_tokens": 8093
+      }
+    },
+    "2026-12-05": {
+      "total": 1,
+      "decisions": {
+        "KEEP": 0,
+        "REMOVE": 0,
+        "KEEP_FLAG": 1,
+        "REVIEW": 0
+      },
+      "report": "docs/upstream-audit/reports/2026-12-05.md",
+      "audited_at": "2026-12-26T15:02:57.862383+00:00",
+      "batches": 1,
+      "usage": {
+        "prompt_tokens": 8793,
+        "completion_tokens": 665,
+        "total_tokens": 9458
       }
     }
   }
