@@ -1,10 +1,10 @@
 # Upstream audit
 
-This directory documents the manual, per-day TianGuan upstream audit workflow.
+This directory documents the per-day TianGuan upstream audit workflow.
 
 ## How it works
 
-The workflow `.github/workflows/upstream-audit.yml` audits **one calendar day at a time** (Asia/Shanghai). A day can contain multiple small batches; each batch is sent to DeepSeek by itself.
+The workflow `.github/workflows/upstream-audit.yml` audits **one UTC calendar day at a time**. A day can contain multiple small batches; each batch is sent to DeepSeek by itself.
 
 The model receives only:
 
@@ -30,7 +30,7 @@ Then repeat one day at a time:
 ...
 ```
 
-Leaving the date empty audits **yesterday** in Asia/Shanghai. It does not walk the whole history.
+Leaving the date empty audits **yesterday in UTC**. It does not walk the whole history.
 
 `force` re-audits commits that are already in the ledger. Without it, commits that already have a stored decision are skipped.
 
@@ -59,7 +59,7 @@ It also creates or updates one daily GitHub issue:
 
 The issue has the summary table and links to the full report and ledger. The full report can be larger than the issue body; the model never reads it. Repository Issues must be enabled for issue creation; if they are disabled, the report still lands on the automation branch and the workflow does not fail.
 
-This workflow is manual-only. It does not run on a schedule yet; an empty date audits yesterday, so a scheduled `upstream-audit.yml` invocation can be enabled later if daily incremental auditing is wanted.
+The workflow runs daily at **00:00 UTC / 08:00 Asia/Shanghai** and audits the previous UTC day. GitHub Actions cron is UTC, so the schedule is `0 0 * * *`. GitHub may delay a scheduled run by a few minutes. Manual `workflow_dispatch` remains available for historical dates and dry runs.
 
 ## Candidate scope
 
@@ -79,7 +79,7 @@ then:
 
 - keep only non-merge commits
 - keep only commits on or after 2026-11-16
-- group by committer date in Asia/Shanghai
+- group by committer date in UTC
 
 This includes direct `sernseek` commits, merged PR commits, and commits from non-upstream PR authors. Upstream-only commits and pure merge commits are excluded. Commits already in IdleStation are **not** excluded; they are marked with a history status.
 
