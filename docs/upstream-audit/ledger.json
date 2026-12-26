@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-16",
+  "last_audited_date": "2026-11-17",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -170,6 +170,969 @@
       "audited_at": "2026-12-26T13:41:19.375856+00:00",
       "batch": 1,
       "diff_truncated": false
+    },
+    "ced0d9dcbc7465777f5671fa587f44c471cfae64": {
+      "sha": "ced0d9dcbc7465777f5671fa587f44c471cfae64",
+      "short_sha": "ced0d9dcbc",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T12:40:45+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "feat(tianguan): strip ERP/18+, add TianGuan Star, migrate TianGuan13 modules & sponsor loadout",
+      "decision": "REVIEW",
+      "confidence": 0.97,
+      "reason": "该提交是大型混合提交：一方面删除 ERP/18+ 内容（如 lewd_defines、genitals、arousal、sponsor loadout 等），另一方面新增 TianGuan Star、UAR 部门/频道、赞助 loadout 和大量 TianGuan 配置/地图改动。diff 被截断且包含大量二进制地图，无法逐项确认哪些是通用修复、哪些是 lore/赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留纯 ERP/18+ 移除和通用修复；移除 UAR 部门/频道、TianGuan Star、赞助 loadout、tianguan 配置及 lore 绑定内容；对地图和其余截断文件逐项复核。",
+      "files": [
+        {
+          "path": "code/__DEFINES/jobs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 UAR_INSPECTOR 职位和 UAR 部门，属于 TianGuan UAR lore。"
+        },
+        {
+          "path": "code/__DEFINES/radio.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 UAR 无线电频道/频率，属于 UAR lore。"
+        },
+        {
+          "path": "code/__DEFINES/~skyrat_defines/jobs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 JOB_NOT_TIANGUAN_STAR，绑定 TianGuan Star 玩法。"
+        },
+        {
+          "path": "code/__DEFINES/~skyrat_defines/lewd_defines.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除 ERP/18+ 定义，属于通用内容清理。"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/DNA.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除生殖器/性征 DNA 字段，属于 ERP 清理。"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/misc.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 SIZE_WHITELISTED_AREAS，需确认是否与 ERP/尺寸玩法绑定。"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/sponsor_loadout.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增赞助 loadout 测试，属于赞助功能。"
+        },
+        {
+          "path": "config/tianguan/tianguan_star_players.txt",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan Star 玩家名单，绑定 TianGuan Star 玩法。"
+        },
+        {
+          "path": "config/tianguan/blanks.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TianGuan 配置，需确认是否含 lore/品牌文本。"
+        },
+        {
+          "path": "config/tianguan/employers.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TianGuan 雇主配置，可能绑定 TianGuan 世界观。"
+        },
+        {
+          "path": "config/tianguan/guide_browser.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "TianGuan 指南配置，可能含 lore 文本。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/client/preferences/erp_preferences.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除 ERP 偏好设置，属于 ERP 清理。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/client/preferences/genitals.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除生殖器偏好设置，属于 ERP 清理。"
+        },
+        {
+          "path": "modular_skyrat/modules/modular_items/lewd_items/code/lewd_arousal/climax.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除 lewd arousal 模块，属于 ERP 清理。"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/surgery/organs/genitals.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除生殖器器官模块，属于 ERP 清理。"
+        },
+        {
+          "path": "_maps/map_files/BoxStation/BoxStation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图删除内容无法从截断 diff 判断，需确认是否仅移除 ERP/赞助物品。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "240/300 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:37.746856+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "36133219b445ed7bbc07a54e13b3e2448e2c5fab": {
+      "sha": "36133219b445ed7bbc07a54e13b3e2448e2c5fab",
+      "short_sha": "36133219b4",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T16:05:59+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "fix(tianguan): clean log_world spam, fix UI/contrast issues, default guide off, tidy verbs",
+      "decision": "REVIEW",
+      "confidence": 0.9,
+      "reason": "混合提交：包含通用 UI/日志清理、中文翻译、天关自研工具（倒计时、音效面板、指南浏览器）以及 UAR 相关改动（communications.dm 的 UAR 频道颜色、uar_department/uar_marine_modsuit/uar_officer 文件），且 diff 被截断，无法逐项确认。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用 UI/翻译/日志清理与天关自研工具（KEEP_FLAG）；移除或单独审查 UAR 相关文件（communications.dm 的 UAR 颜色、uar_department.dm、uar_marine_modsuit.dm、uar_officer.dm）及 title_screen 中指向 tianguanstation 的链接/赞助链接。",
+      "files": [
+        {
+          "path": "code/game/communications.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "修改 RADIO_CHANNEL_UAR 颜色，UAR 属天关 lore 阵营，需确认是否随 UAR 一并移除"
+        },
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "全屏 verb 中文翻译，通用 QoL"
+        },
+        {
+          "path": "config/tianguan/blanks.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "移除 notranslate div，属纸张装饰/UI 修复，但文件为天关配置，需确认是否保留"
+        },
+        {
+          "path": "config/tianguan/guide_browser.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "删除 tianguanstation wiki 链接条目，属天关品牌/指南内容"
+        },
+        {
+          "path": "modular_skyrat/modules/admin/code/loud_say.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员 verb 中文翻译"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/new_player.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "修改 tianguanstation wiki 链接，且同文件含 afdian 赞助链接"
+        },
+        {
+          "path": "modular_skyrat/modules/title_screen/code/title_screen_html.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "标题界面 CSS 修复（overflow、字体回退、图片适配），通用 UI 修复"
+        },
+        {
+          "path": "modular_tianguan/modules/Alert_level/Zeta.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "警报灯颜色修复，天关自研 balance/UI 调整"
+        },
+        {
+          "path": "modular_tianguan/modules/admin/loud_meow.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员猫叫 verb 翻译与颜色标签修复，天关自研管理工具"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_countdown/code/admin_countdown.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "倒计时 UI 位置/字体/日志清理，天关自研工具"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_countdown/code/countdown_music.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 log_world 调试日志"
+        },
+        {
+          "path": "modular_tianguan/modules/admin_sound_board/code/admin_sound_board.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 log_world 调试日志"
+        },
+        {
+          "path": "modular_tianguan/modules/custom_employers/code/custom_employers.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "删除发牌抽样自检与日志，涉及 UAR 雇主池，需确认是否随 UAR 移除"
+        },
+        {
+          "path": "modular_tianguan/modules/guide_browser/code/guide_browser.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "指南浏览器 UI 行为修复，天关自研工具"
+        },
+        {
+          "path": "modular_tianguan/modules/guide_browser/code/guide_config.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除调试日志，天关自研工具"
+        },
+        {
+          "path": "modular_tianguan/modules/guide_browser/code/guide_prefs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "偏好设置默认值调整，天关自研工具"
+        },
+        {
+          "path": "modular_tianguan/modules/guide_browser/code/guide_verbs.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "modular_tianguan/modules/round_logs_archive/code/round_logs_archive.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "modular_tianguan/modules/tg_lobby/code/lobby_card.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "modular_tianguan/modules/tg_lobby/icons/wiki.png",
+          "lore_related": true,
+          "action": "review",
+          "note": "二进制资源，可能为天关 wiki 图标"
+        },
+        {
+          "path": "modular_tianguan/modules/traitor_background/icons/background.png",
+          "lore_related": false,
+          "action": "review",
+          "note": "二进制资源，无法确认内容"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_department/code/uar_department.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 部门 lore 模块"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_marine_modsuit/code/uar_marine_modsuit.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 陆战队 modsuit lore 模块"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_officer/code/uar_officer.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 军官 lore 模块"
+        },
+        {
+          "path": "modular_zubbers/code/__DEFINES/send2relay.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mining/machine_silo.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 翻译"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 翻译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 翻译"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss",
+          "lore_related": false,
+          "action": "keep",
+          "note": "聊天配色对比度修复"
+        },
+        {
+          "path": "tgui/packages/tgui-say/styles/colors.scss",
+          "lore_related": false,
+          "action": "keep",
+          "note": "say 配色修复"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AntagInfoTraitor.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/GuideBrowser.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "指南浏览器 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PreferencesMenu/preferences/features/game_preferences/tianguan_guide_button.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "指南按钮偏好 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Secrets.jsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanCountdown.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "倒计时 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanCountdownStages.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "倒计时 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanCountdownTransfer.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "倒计时 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanLiquidSiphon.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanSoundBoard.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音效面板 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/TianGuanSoundBoardTransfer.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音效面板 UI，天关自研工具"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/common/TianGuanAudioTransferGrid.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音效面板 UI，天关自研工具"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:50.459565+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "6a7c676d945daae6c38b2c0f4986abce4d06378e": {
+      "sha": "6a7c676d945daae6c38b2c0f4986abce4d06378e",
+      "short_sha": "6a7c676d94",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T16:14:25+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "chore(tianguan): remove unused counter variables in config loaders",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.85,
+      "reason": "仅删除天关自研配置加载器中的未使用计数器变量，属代码清理，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留；custom_employers 与 guide_browser 均为天关自研模块，后续若移除 UAR 雇主池需同步调整。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/custom_employers/code/custom_employers.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除未使用的 disabled/injected_names 变量"
+        },
+        {
+          "path": "modular_tianguan/modules/guide_browser/code/guide_config.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除未使用的 disabled/skipped 变量"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:50.459582+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "4b88c4fc1b8aef6c7a22673f7dc2cf0342fe31f6": {
+      "sha": "4b88c4fc1b8aef6c7a22673f7dc2cf0342fe31f6",
+      "short_sha": "4b88c4fc1b",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T17:16:27+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "chore(deps): bump BYOND to 516.1689",
+      "decision": "KEEP",
+      "confidence": 0.98,
+      "reason": "BYOND 版本升级到 516.1689，属通用依赖/构建更新，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": ".tgs.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "BYOND 版本号更新"
+        },
+        {
+          "path": "README.zh-Hans.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "文档版本号同步"
+        },
+        {
+          "path": "dependencies.sh",
+          "lore_related": false,
+          "action": "keep",
+          "note": "BYOND_MINOR 更新"
+        },
+        {
+          "path": "nix/byond.nix",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Nix 构建版本与哈希更新"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:50.459587+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "70e5d7060e55e2d54ef3ccef496c8c559d1f8fe9": {
+      "sha": "70e5d7060e55e2d54ef3ccef496c8c559d1f8fe9",
+      "short_sha": "70e5d7060e",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T22:30:55+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "fix: use matching smoothing states for dark pod walls",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复 dark pod 墙壁的 base_icon_state 使其与 icon_state 匹配，属通用地图/贴图 bug fix。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/mapping/code/spaceship_turfs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 base_icon_state 为 dark_pod_walls"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:50.459593+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "5139b625eefef174f21323b7c01313d4b0153895": {
+      "sha": "5139b625eefef174f21323b7c01313d4b0153895",
+      "short_sha": "5139b625ee",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T22:31:04+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "fix(tianguan): remove automatic Hilbert hotel entrances",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "删除 automapper 中 Hilbert hotel/Infinidorm 入口配置，属地图/玩法改动；diff 被截断，无法确认是否涉及天关 lore 地图或仅为通用地图清理。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工确认被删除的模板是否绑定天关 lore 地图；若为通用地图入口清理可保留，否则移除。",
+      "files": [
+        {
+          "path": "_maps/splurt/automapper/automapper_config.toml",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除大量 infinidorm 入口模板配置，diff 截断，需确认地图归属"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:50.459597+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "a8327c3e4ddefd67e82c274706b2c15ce7a8275a": {
+      "sha": "a8327c3e4ddefd67e82c274706b2c15ce7a8275a",
+      "short_sha": "a8327c3e4d",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T22:31:04+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "fix: use matching smoothing states for dark pod walls",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "修复 dark pod 墙体平滑状态 base_icon_state 的通用 mapping bug，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/mapping/code/spaceship_turfs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将 base_icon_state 从 survival_pod_walls 改为 dark_pod_walls，属于通用贴图平滑修复。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:58.179065+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "52e0737f9a06e5b0854d75f146bb2734660ad164": {
+      "sha": "52e0737f9a06e5b0854d75f146bb2734660ad164",
+      "short_sha": "52e0737f9a",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T23:19:26+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "i18n: fix production misses and add bilingual admin spawn search",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "主体是 i18n 修复与双语管理员生成搜索，但 diff 被截断，且新增翻译表包含 Donator only、Tier {0} Donator only 等赞助相关文案，需要人工确认是否应随赞助功能一并移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用 i18n 修复、spawn 搜索和测试；审查 strings/i18n/en/_ui_misc.json、strings/i18n/zh-Hans/_ui_misc.json 中 Donator/Tier 赞助文案，以及被截断的 tgui 与翻译文件。",
+      "files": [
+        {
+          "path": "code/datums/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将报告标题改为 LANG()，通用 i18n 修复。"
+        },
+        {
+          "path": "code/datums/station_traits/_station_trait.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "station trait 报告文本本地化，通用 i18n。"
+        },
+        {
+          "path": "code/modules/admin/spawn_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员生成菜单显示名本地化，通用工具增强。"
+        },
+        {
+          "path": "code/modules/admin/spawn_panel/assets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "spawn panel 资源显示名/描述本地化，通用工具增强。"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/login.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "登录倒计时文本本地化，通用 i18n。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 i18n 测试，但包含 Donator only 等赞助文案样本，需确认测试是否保留。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增数字标签反查逻辑，通用 i18n 基础设施。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/hud_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 locale 未初始化时的 HUD 图标查找，通用 i18n 修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "支持类型路径显示名与 buildmode 标签本地化，通用 i18n。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/storyteller/divergency_report.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "station report 文本本地化，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/admin_buildmode_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员 buildmode 悬停标签翻译，通用工具。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新增翻译表，通用 i18n 配置。"
+        },
+        {
+          "path": "strings/i18n/counted_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "数字单位标签翻译，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增大量 UI 文案，其中含 Donator only、Tier {0} Donator only 等赞助相关条目，需拆分。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除旧 key，配合 LANG() 迁移。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 station report 标题与订单文案，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图名称翻译修正，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增大量中文 UI 文案，含赞助者相关条目，需拆分。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译修正，通用 i18n。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AdminVerbPanel.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/CreateObject.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/search.test.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/search.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/types.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnSearch.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        },
+        {
+          "path": "tools/i18n/reports/2026-11-17-production-misses.md",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认具体内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:22:58.179133+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "256241759e5fe68d2465cf4b417d7ef1cc48aea5": {
+      "sha": "256241759e5fe68d2465cf4b417d7ef1cc48aea5",
+      "short_sha": "256241759e",
+      "author": "sernseek",
+      "committer_date": "2026-11-17T23:20:18+08:00",
+      "audit_date": "2026-11-17",
+      "subject": "i18n: fix production misses and add bilingual admin spawn search",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "提交主体是通用 i18n 修复与双语管理员生成搜索，但同一提交的 strings/i18n/zh-Hans/_ui_misc.json 与 en/_ui_misc.json 新增了“Donator only”“Tier {0} Donator only”等赞助者相关文案，且 diff 被截断，无法确认其余新增条目是否含 TianGuan lore/赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/、modular_zh/、tgui/ 与 tools/i18n 的通用 i18n 修复；逐条审查 strings/i18n/*/_ui_misc.json 新增条目，移除赞助者/Donator 及任何 TianGuan lore 文案后再合并。",
+      "files": [
+        {
+          "path": "code/datums/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 LANG() 化，无 lore 绑定。"
+        },
+        {
+          "path": "code/datums/station_traits/_station_trait.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 station trait 报告翻译。"
+        },
+        {
+          "path": "code/modules/admin/spawn_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员生成菜单双语显示名，通用工具。"
+        },
+        {
+          "path": "code/modules/admin/spawn_panel/assets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "生成面板显示名/描述翻译，通用工具。"
+        },
+        {
+          "path": "code/modules/mob/dead/new_player/login.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用登录倒计时文案翻译。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回归测试；但测试样本含 Donator only，需确认是否保留该断言。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用数值标签反查逻辑。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/hud_icons.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "locale 未初始化时的 HUD 图标兜底修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型路径显示名与 buildmode 标签翻译，通用。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/storyteller/divergency_report.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用报告文案 LANG() 化。"
+        },
+        {
+          "path": "strings/i18n/admin_buildmode_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员 buildmode 标签翻译。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 域注册。"
+        },
+        {
+          "path": "strings/i18n/counted_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用数值单位标签翻译。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增条目含 Donator only / Tier {0} Donator only 等赞助者文案，且 diff 截断，需逐条审查。"
+        },
+        {
+          "path": "strings/i18n/en/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除旧 key，随 LANG() 迁移。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用报告标题文案。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_names.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图名翻译修正。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "含“仅限赞助者”“仅限 {0} 级赞助者”等赞助者文案，且 diff 截断，需逐条审查。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "翻译修正，但 diff 截断，需确认无 TianGuan lore 条目。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/strings.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AdminVerbPanel.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/CreateObject.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/search.test.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/search.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnPanel/types.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SpawnSearch.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        },
+        {
+          "path": "tools/i18n/reports/2026-11-17-production-misses.md",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:23:05.621283+00:00",
+      "batch": 4,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -188,6 +1151,23 @@
         "prompt_tokens": 13831,
         "completion_tokens": 1016,
         "total_tokens": 14847
+      }
+    },
+    "2026-11-17": {
+      "total": 9,
+      "decisions": {
+        "KEEP": 3,
+        "REMOVE": 0,
+        "KEEP_FLAG": 1,
+        "REVIEW": 5
+      },
+      "report": "docs/upstream-audit/reports/2026-11-17.md",
+      "audited_at": "2026-12-26T14:23:05.621941+00:00",
+      "batches": 4,
+      "usage": {
+        "prompt_tokens": 73928,
+        "completion_tokens": 6877,
+        "total_tokens": 80805
       }
     }
   }
