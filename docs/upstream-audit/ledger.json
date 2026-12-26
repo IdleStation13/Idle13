@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-11-25",
+  "last_audited_date": "2026-11-27",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -4487,6 +4487,2892 @@
       "audited_at": "2026-12-26T14:50:37.486860+00:00",
       "batch": 1,
       "diff_truncated": true
+    },
+    "410c4107eb8dc3971c9a1693247468fb98cb3cb7": {
+      "sha": "410c4107eb8dc3971c9a1693247468fb98cb3cb7",
+      "short_sha": "410c4107eb",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:42:41+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: soften nicotine withdrawal",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用平衡调整：降低尼古丁戒断心情惩罚、移除戒断耐力消耗并弱化提示颜色，不涉及 TianGuan lore 或品牌。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/datums/mood_events/drug_events.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 mood 数值调整。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/reagents/withdrawal/generic_addictions.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用成瘾戒断逻辑调整，移除耐力惩罚并改用 warning 提示。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文平衡日志，非 lore 文案。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:41.426984+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "b0f610fb1ab3d5d70ca91fc1d729ee2fa08de52f": {
+      "sha": "b0f610fb1ab3d5d70ca91fc1d729ee2fa08de52f",
+      "short_sha": "b0f610fb1a",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:42:59+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: restore Nova moth dash stamina cost",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用平衡调整：恢复 Nova 蛾人冲刺耐力消耗为 37.5，避免满耐力冲刺触发减速，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "modular_zubbers/code/modules/surgery/organs/external/wings.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用蛾人翅膀冲刺耐力数值调整。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文平衡日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:41.427002+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "3b5210044530708c4c5549168fddedc562f1077d": {
+      "sha": "3b5210044530708c4c5549168fddedc562f1077d",
+      "short_sha": "3b52100445",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:43:32+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: restrict shared boulder retrieval to station and mines",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "通用平衡修复：为巨石回收矩阵恢复区域限制，仅空间站和矿区可访问共用矿池，属于通用 gameplay 调整。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/mining/boulder_processing/brm.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 can_access_ore_pool 区域检查，通用采矿平衡。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文平衡日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:41.427007+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "cef9c8e73263172bd6f558d4bce00e939b1c00d5": {
+      "sha": "cef9c8e73263172bd6f558d4bce00e939b1c00d5",
+      "short_sha": "cef9c8e732",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:43:57+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: unlock necropolis tendril chests",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "通用平衡调整：移除死灵城藤蔓宝箱的万能钥匙开启限制并下架矿工商店万能钥匙，属于通用采矿玩法改动，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/orders/order_items/mining/order_mining.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除万能钥匙商品条目。"
+        },
+        {
+          "path": "code/modules/mining/lavaland/necropolis_chests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "藤蔓宝箱改为 PopulateContents 直接生成战利品，移除钥匙交互限制。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文平衡日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:41.427010+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "34f6e5f1506db354cf6dc9d4d13fa484955ff62b": {
+      "sha": "34f6e5f1506db354cf6dc9d4d13fa484955ff62b",
+      "short_sha": "34f6e5f150",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:44:22+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: make five research experiments optional",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "通用平衡调整：将五项科研实验从必做改为可选折扣，涉及生物、机甲、医疗、安保、服务科技节点，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/research/techweb/nodes/biology_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "植物实验改为折扣实验。"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/mech_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "机甲装备扫描实验改为折扣实验。"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/medbay_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "氟哌啶醇实验改为折扣实验。"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/security_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "低当量炸弹实验改为折扣实验。"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/service_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "钓鱼实验改为折扣实验。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文平衡日志。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:41.427013+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "0cfdef051bc1710330a0be9b58f92c6b3d69e76e": {
+      "sha": "0cfdef051bc1710330a0be9b58f92c6b3d69e76e",
+      "short_sha": "0cfdef051b",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:45:32+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: restore standard laser carbine self-charging",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "reason": "通用 balance 调整：恢复标准/连发激光卡宾枪自充能并降低伤害，同时移除 hellfire 激光枪改装套件（通用武器内容，非 TianGuan lore）。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；地图 blackmesa.dmm 的 1 行删除随提交保留。",
+      "files": [
+        {
+          "path": "code/modules/projectiles/guns/energy/laser.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "自充能与伤害倍率调整，通用 balance"
+        },
+        {
+          "path": "code/datums/components/crafting/guncrafting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 hellgun 改装套件定义"
+        },
+        {
+          "path": "code/datums/components/crafting/ranged_weapon.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 hellgun 制作配方"
+        },
+        {
+          "path": "code/modules/cargo/goodies.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 hellgun 补给包"
+        },
+        {
+          "path": "_maps/RandomZLevels/blackmesa.dmm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "随移除 hellgun 的 1 行地图删除"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:49.374873+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "35024f28ad52a59d1f80df964157201fb8c7a057": {
+      "sha": "35024f28ad52a59d1f80df964157201fb8c7a057",
+      "short_sha": "35024f28ad",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:46:29+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "feat: add smithable samurai armor and fit forged katanas",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "通用 gameplay 内容：铁匠锻造武士盔甲配方、刀鞘可收纳锻造武士刀，以及对应中英文文案；不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/reagent_forging/code/crafting_bench_recipes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 samurai 盔甲锻造配方"
+        },
+        {
+          "path": "modular_skyrat/modules/reagent_forging/code/crafting_bench.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "配方加入可选列表"
+        },
+        {
+          "path": "modular_zubbers/code/modules/clothing/suits/costume.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增强化武士盔甲物品与护甲数值"
+        },
+        {
+          "path": "code/datums/storage/subtypes/belts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "刀鞘可收纳锻造武士刀"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用物品文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用物品中文翻译"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:49.374891+00:00",
+      "batch": 2,
+      "diff_truncated": false
+    },
+    "6efbf8ff86e9b85fd1b7d5835919a75dc15f9fae": {
+      "sha": "6efbf8ff86e9b85fd1b7d5835919a75dc15f9fae",
+      "short_sha": "6efbf8ff86",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:48:54+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "feat: preserve cosmetic paper stains through fax and copies",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "TianGuan 自研的纸张装饰性污迹功能（触碰血迹/脏污留下痕迹，并在阅读、传真、复印中保留），属于 QoL/装饰玩法，不绑定 lore；diff 被截断但可见部分均为通用纸张系统。",
+      "keep_flag_reason": "天关自研的纸张装饰/QoL 功能，与 lore 无关。",
+      "suggested_action": "保留并打 KEEP_FLAG 标记；后续可复核 paper.dm 截断部分是否含 lore 文本。",
+      "files": [
+        {
+          "path": "code/__DEFINES/paper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增污迹数据键"
+        },
+        {
+          "path": "code/modules/paperwork/paper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "污迹状态、交互与序列化；patch 截断需复核"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PaperSheet/index.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "纸张 UI 渲染污迹"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PaperSheet/types.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "类型补充"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 balloon 文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:49.374898+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "28ef1157c641945195e4970003489323bae325bf": {
+      "sha": "28ef1157c641945195e4970003489323bae325bf",
+      "short_sha": "28ef1157c6",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:50:32+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(audio): load bundled character voice samples",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "reason": "通用音频 bug fix：为 blooper 子系统内置角色语音样本资源并修复试听/播放逻辑，属于上游 blooper 系统的修复，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；diff 截断部分为样本资源列表，可复核是否含 TianGuan 专属音频。",
+      "files": [
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "内置样本资源列表；patch 截断"
+        },
+        {
+          "path": "modular_zubbers/code/datums/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "play_bloop 预览与空列表保护"
+        },
+        {
+          "path": "modular_zubbers/code/modules/client/preferences/middleware/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "试听调用加 preview 参数"
+        },
+        {
+          "path": "config/bloopers/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "文档更新"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:49.374900+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "5b7024a3ca73d3c7a5a5bffd1770db6141999f34": {
+      "sha": "5b7024a3ca73d3c7a5a5bffd1770db6141999f34",
+      "short_sha": "5b7024a3ca",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:50:45+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(audio): load bundled character voice samples",
+      "decision": "KEEP",
+      "confidence": 0.78,
+      "reason": "与 28ef1157 相同的通用 blooper 音频修复（重复提交），不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；与 28ef1157 内容重复，可合并处理。",
+      "files": [
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "内置样本资源列表；patch 截断"
+        },
+        {
+          "path": "modular_zubbers/code/datums/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "play_bloop 预览与空列表保护"
+        },
+        {
+          "path": "modular_zubbers/code/modules/client/preferences/middleware/blooper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "试听调用加 preview 参数"
+        },
+        {
+          "path": "config/bloopers/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "文档更新"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:49.374903+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "b4f5c33c3dcd1ccf3e88715a66e70a745d7aa0d4": {
+      "sha": "b4f5c33c3dcd1ccf3e88715a66e70a745d7aa0d4",
+      "short_sha": "b4f5c33c3d",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:51:22+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "feat: restore Nova distance peering",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.72,
+      "reason": "恢复 Nova 远眺（Alt+右键移动视野）是通用 QoL/视野功能，不绑定 TianGuan lore；但实现放在 modular_tianguan 命名空间下，属于 TianGuan 自研模块，需打标记后续再决定。",
+      "keep_flag_reason": "TianGuan 自研的通用视野 QoL 功能，与 lore 无关。",
+      "suggested_action": "保留 modular_tianguan/modules/peering/code/peering.dm、tgstation.dme 的 include 及 i18n 字符串；标记为 KEEP_FLAG，后续评估是否迁出 modular_tianguan。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/peering/code/peering.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "远眺功能实现，通用 QoL，无 lore 依赖"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 peering 模块 include"
+        },
+        {
+          "path": "strings/i18n/en/_downstream.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "远眺提示文案，通用"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "远眺提示中文翻译，通用"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 条目，通用"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:56.534605+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "9b5ae95ede7a93e9ea28a9764fd08296f03e19da": {
+      "sha": "9b5ae95ede7a93e9ea28a9764fd08296f03e19da",
+      "short_sha": "9b5ae95ede",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:52:24+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "balance: move bluespace crystals to fixed-price exports",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "蓝空间水晶退出材料市场浮动交易、改为固定基价出口，是通用经济 balance 调整，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留。",
+      "files": [
+        {
+          "path": "code/datums/materials/basemats.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 bluespace 的 tradable 标记"
+        },
+        {
+          "path": "code/modules/cargo/exports/materials.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改为固定价格导出项"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "balance changelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:56.534626+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "3ae068f349eb5a05a63b89359ca31923fc74d85f": {
+      "sha": "3ae068f349eb5a05a63b89359ca31923fc74d85f",
+      "short_sha": "3ae068f349",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:54:08+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "feat: restore flat blank round face marking",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.7,
+      "reason": "恢复旧版空白圆脸（扁平）头部标记是通用角色自定义 QoL，不绑定 lore；但新增标记与图标放在 modular_tianguan 下，属 TianGuan 自研内容。",
+      "keep_flag_reason": "TianGuan 自研的角色自定义标记，与 lore 无关。",
+      "suggested_action": "保留 body_markings.dm 中的 blank_face3 定义及 modular_tianguan/modules/body_markings/icons/blank_face.dmi，标记 KEEP_FLAG。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/dead/new_player/body_markings/body_markings.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 Blank Round Face, Flat 标记定义"
+        },
+        {
+          "path": "modular_tianguan/modules/body_markings/icons/blank_face.dmi",
+          "lore_related": false,
+          "action": "keep",
+          "note": "标记图标资源，无 lore 内容"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:56.534630+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "a1bb0357a5d63f939b0f2a693ba3f0c83898a29d": {
+      "sha": "a1bb0357a5d63f939b0f2a693ba3f0c83898a29d",
+      "short_sha": "a1bb0357a5",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:55:46+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "feat: add TianGuan communications console destinations",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "为通讯台新增 TianGuan 专属联系人：团结联盟地方行政委员会、太阳系联邦防御条约、世界社会主义共和国、大辛迪加国第一独立旅，均为 TianGuan 世界观阵营/lore 绑定内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 communications.dm 中 tianguan_associate_destinations() 及 destination 参数处理、Main.tsx 中 associateDestinations 按钮与弹窗改动、types.ts 字段、changelog 条目；保留原有 CentCom/Syndicate 通讯逻辑。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 UAR/世界社会主义共和国等 lore 联系人及路由逻辑"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/Main.tsx",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UI 按钮与弹窗改为按 lore 联系人发送"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/types.ts",
+          "lore_related": true,
+          "action": "remove",
+          "note": "associateDestinations 字段"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "changelog 描述 lore 联系人"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:56.534634+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "4c8c046ded6d9edcf7c37ff27fd7293427ae2b6b": {
+      "sha": "4c8c046ded6d9edcf7c37ff27fd7293427ae2b6b",
+      "short_sha": "4c8c046ded",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:56:30+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(emotes): restore hiss, growl and alternate bark menu actions",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修复表情面板中 hiss 触发名错误并恢复 bark2/growl 菜单项，是通用 emote 面板 bug fix，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "全部保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 hiss 调用并新增 bark2/growl 菜单项"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bugfix changelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:51:56.534637+00:00",
+      "batch": 3,
+      "diff_truncated": false
+    },
+    "37ce9eba27949c989ba51570ea31f0aa1679797f": {
+      "sha": "37ce9eba27949c989ba51570ea31f0aa1679797f",
+      "short_sha": "37ce9eba27",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:56:35+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(emotes): restore hiss, growl and alternate bark menu actions",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复表情面板中嘶嘶、低吼、大声吠叫等通用表情动作，属于通用 bug fix/QoL，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 emote_panel.dm 的修复；changelog 条目可保留（仅记录通用修复）。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "恢复 hiss 调用并新增 bark2/growl 表情动作，通用表情面板修复。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增一条通用 bugfix 记录。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:02.225164+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "512e9d2ce18ded8e41d29a29a773bf3e0277aecc": {
+      "sha": "512e9d2ce18ded8e41d29a29a773bf3e0277aecc",
+      "short_sha": "512e9d2ce1",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:58:15+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(bitrunning): release the reservation for the current run",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "reason": "修复比特行者量子服务器未释放本次运行地图区域预留的问题，并补充单元测试，属于通用 bug fix。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部代码与测试改动；changelog 条目可保留。",
+      "files": [
+        {
+          "path": "code/datums/lazy_template.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 lazy_load 返回类型为 turf_reservation。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/_parent.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 domain_reservation 字段记录本次预留。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/map_handling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清理时释放并移除本次预留，修复残留。"
+        },
+        {
+          "path": "code/modules/unit_tests/bitrunning.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增重复加载/清理的单元测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增一条通用 bugfix 记录。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:02.225183+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "b1da8cee083b147d2ea68cf29e23f7251b299d2f": {
+      "sha": "b1da8cee083b147d2ea68cf29e23f7251b299d2f",
+      "short_sha": "b1da8cee08",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:58:25+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(bitrunning): release the reservation for the current run",
+      "decision": "KEEP",
+      "confidence": 0.92,
+      "reason": "与上一提交相同的比特行者预留释放修复，属于通用 bug fix，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部代码与测试改动；changelog 条目可保留。",
+      "files": [
+        {
+          "path": "code/datums/lazy_template.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 lazy_load 返回类型为 turf_reservation。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/_parent.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 domain_reservation 字段记录本次预留。"
+        },
+        {
+          "path": "code/modules/bitrunning/server/map_handling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "清理时释放并移除本次预留，修复残留。"
+        },
+        {
+          "path": "code/modules/unit_tests/bitrunning.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增重复加载/清理的单元测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增一条通用 bugfix 记录。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:02.225187+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "c43ef92d5f03e047b3c078b58cf287b42161aadf": {
+      "sha": "c43ef92d5f03e047b3c078b58cf287b42161aadf",
+      "short_sha": "c43ef92d5f",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:59:20+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(paper): render stains on the readable page",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "reason": "修复纸张阅读页面不显示血迹/污渍的 UI 问题，属于通用 QoL/UI 修复，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留两个 tgui 文件的改动。",
+      "files": [
+        {
+          "path": "tgui/packages/tgui/interfaces/PaperSheet/Preview.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "在可读页面渲染血迹/污渍背景层。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/PaperSheet/index.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除窗口层重复的污渍渲染，改由 Preview 处理。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:02.225190+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "d1ffa82f56d722a093018a2f3f2bc40b3e73b402": {
+      "sha": "d1ffa82f56d722a093018a2f3f2bc40b3e73b402",
+      "short_sha": "d1ffa82f56",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:59:51+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(emotes): reuse the existing growl action",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "reason": "复用已有 growl 表情动作并调整表情面板菜单，属于通用表情面板修复/QoL，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 emote_panel.dm 改动；changelog 文案可保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除重复的 growl 动作定义，复用已有动作。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新通用 bugfix 描述文案。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:02.225193+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "0c4adbe6a040658f683e50ae81e872ac046aa366": {
+      "sha": "0c4adbe6a040658f683e50ae81e872ac046aa366",
+      "short_sha": "0c4adbe6a0",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T10:59:57+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "fix(emotes): reuse the existing growl action",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "表情面板的通用修复：移除重复的 growl 动作，复用已有低吼，属于通用 QoL/bugfix，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 emote_panel.dm 的删除改动；changelog 条目为通用 bugfix 文案，可保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除重复的 emote_growl 动作，复用已有低吼"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅更新通用 bugfix 文案"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:07.289280+00:00",
+      "batch": 5,
+      "diff_truncated": false
+    },
+    "d67b751bd5c741e8de783b0ff16af1ff5a5edc2c": {
+      "sha": "d67b751bd5c741e8de783b0ff16af1ff5a5edc2c",
+      "short_sha": "d67b751bd5",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:08:37+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "refactor: isolate shared feedback fixes in downstream modules",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交把 bitrunning 清理逻辑、表情面板动作和 blooper 样本表拆到 modular_zh 下游模块，主体是通用 bugfix/重构，但 modular_zh 命名空间和 character_bloopers 大段样本表来源不清，且 diff 被截断，无法确认是否夹带 TianGuan 特有内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分审查：bitrunning_cleanup 与 emote_panel 的通用修复可保留；character_bloopers 样本表需确认来源与是否含 TianGuan 专有资源后再决定；blooper.dm 的删除需与新增文件对照。",
+      "files": [
+        {
+          "path": "code/modules/bitrunning/server/_parent.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 domain_reservation 字段，逻辑迁至下游模块"
+        },
+        {
+          "path": "code/modules/bitrunning/server/map_handling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "改为调用 release_domain_reservation，通用清理修复"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 modular_zh 测试 include，需确认路径与模块归属"
+        },
+        {
+          "path": "code/modules/unit_tests/bitrunning.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试迁移到下游模块"
+        },
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除 bark2 动作，迁至 modular_zh"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bitrunning 清理逻辑"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup_test.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用单元测试"
+        },
+        {
+          "path": "modular_zh/modules/character_bloopers/code/character_bloopers.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "大段声音样本表，diff 截断，需确认来源与是否含专有资源"
+        },
+        {
+          "path": "modular_zh/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bark2 动作迁移，通用表情功能"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/blooper.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "删除内联样本表，需与新增文件对照确认无丢失"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 modular_zh 模块 include，需确认模块归属"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:07.289300+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "ccfbb418ee368de1762ad8137b455826e0f7febb": {
+      "sha": "ccfbb418ee368de1762ad8137b455826e0f7febb",
+      "short_sha": "ccfbb418ee",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:08:43+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "refactor: isolate feedback changes in downstream modules",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "这是一个大型重构提交，把大量 TianGuan 自研改动从上游文件抽到 modular_tianguan/modular_zh 下游模块。其中既有通用 gameplay/balance（激光枪、尼古丁戒断、科技节点实验、比特行者清理、纸张污渍、武士装备、材料市场、采矿平衡等），也有明确绑定 TianGuan lore 的内容：communications.dm 中的团结联盟/太阳系联邦防御条约/世界社会主义共和国/大辛迪加国第一独立旅联系人，以及 faction_communications 模块。diff 被截断且大量新增模块 patch 被省略，无法逐文件确认边界。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用 gameplay/balance 与 modular_zh 工具类模块；移除或重写 faction_communications 及 communications.dm 中的 TianGuan 阵营联系人 lore；对 modular_tianguan 下各模块逐一确认是否绑定 lore 后再决定。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "包含团结联盟、太阳系联邦防御条约、世界社会主义共和国、大辛迪加国第一独立旅等 TianGuan 阵营联系人 lore"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_communications/code/faction_communications.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "阵营通讯模块，绑定 TianGuan 阵营 lore"
+        },
+        {
+          "path": "modular_tianguan/modules/laser_balance/code/laser_balance.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "激光枪 balance 模块，需确认是否含 lore 文本"
+        },
+        {
+          "path": "modular_tianguan/modules/crew_balance/code/crew_balance.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "船员 balance 模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/materials_market/code/materials_market.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "材料市场模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/mining_balance/code/mining_balance.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "采矿 balance 模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/paper_stains/code/paper_stains.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "纸张污渍 QoL 模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/research_experiments/code/research_experiments.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "科技实验模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/samurai_equipment/code/samurai_equipment.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "武士装备模块，patch 被省略"
+        },
+        {
+          "path": "modular_tianguan/modules/body_markings/code/body_markings.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "身体标记模块，patch 被省略"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "比特行者清理修复，通用 bug fix"
+        },
+        {
+          "path": "modular_zh/modules/bitrunning_cleanup/code/bitrunning_cleanup_test.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应单元测试"
+        },
+        {
+          "path": "modular_zh/modules/character_bloopers/code/character_bloopers.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "角色音效模块，patch 被省略"
+        },
+        {
+          "path": "modular_zh/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "表情面板模块，patch 被省略"
+        },
+        {
+          "path": "code/datums/mood_events/drug_events.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "尼古丁戒断 mood 数值调整，通用 balance"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/biology_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "科技节点实验要求调整，通用 balance"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/mech_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "科技节点实验要求调整，通用 balance"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/medbay_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "科技节点实验要求调整，通用 balance"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/security_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "科技节点实验要求调整，通用 balance"
+        },
+        {
+          "path": "code/modules/research/techweb/nodes/service_nodes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "科技节点实验要求调整，通用 balance"
+        },
+        {
+          "path": "code/modules/bitrunning/server/map_handling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "比特行者区域清理修复"
+        },
+        {
+          "path": "code/modules/bitrunning/server/_parent.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "比特行者区域清理修复"
+        },
+        {
+          "path": "code/modules/unit_tests/bitrunning.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "比特行者测试迁移"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "测试 include 调整"
+        },
+        {
+          "path": "code/modules/mining/lavaland/necropolis_chests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "骷髅钥匙开箱机制，通用 gameplay"
+        },
+        {
+          "path": "code/modules/cargo/goodies.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hellgun 套件商品，通用 gameplay"
+        },
+        {
+          "path": "code/datums/components/crafting/guncrafting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hellgun 套件定义，通用 gameplay"
+        },
+        {
+          "path": "code/datums/components/crafting/ranged_weapon.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hellgun 制作配方，通用 gameplay"
+        },
+        {
+          "path": "code/modules/projectiles/guns/energy/laser.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "激光枪初始化改动，调用 filter_tianguan_laser_recipes，需确认与 lore 无关"
+        },
+        {
+          "path": "code/modules/cargo/exports/materials.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "蓝空间晶体出口调整，通用 balance"
+        },
+        {
+          "path": "code/datums/materials/basemats.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "材料可交易属性，通用 balance"
+        },
+        {
+          "path": "code/modules/mining/boulder_processing/brm.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "共享矿石池访问检查，需确认是否绑定 TianGuan 玩法"
+        },
+        {
+          "path": "code/modules/paperwork/paper.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "纸张污渍逻辑抽离，需确认下游模块内容"
+        },
+        {
+          "path": "code/__DEFINES/paper.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "纸张污渍 define 移除，随模块迁移"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/reagents/withdrawal/generic_addictions.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "尼古丁戒断扩展，patch 被截断"
+        },
+        {
+          "path": "modular_skyrat/modules/reagent_forging/code/crafting_bench_recipes.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "锻造配方抽离，patch 被省略"
+        },
+        {
+          "path": "modular_skyrat/modules/reagent_forging/code/crafting_bench.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "锻造台抽离，patch 被省略"
+        },
+        {
+          "path": "modular_skyrat/modules/emote_panel/code/emote_panel.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "表情面板抽离，patch 被省略"
+        },
+        {
+          "path": "modular_skyrat/modules/customization/modules/mob/dead/new_player/body_markings/body_markings.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "身体标记抽离，patch 被省略"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/blooper.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "blooper 子系统抽离，patch 被省略"
+        },
+        {
+          "path": "modular_zubbers/code/modules/clothing/suits/costume.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "服装抽离，patch 被省略"
+        },
+        {
+          "path": "modular_zubbers/code/modules/surgery/organs/external/wings.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "翅膀器官改动，patch 被省略"
+        },
+        {
+          "path": "_maps/RandomZLevels/blackmesa.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图改动，patch 被省略"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "include 列表调整，需随模块拆分处理"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:21.118740+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "19d4d0ca8d3cf5b66de52bda2478f09a475e7140": {
+      "sha": "19d4d0ca8d3cf5b66de52bda2478f09a475e7140",
+      "short_sha": "19d4d0ca8d",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:09:33+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "refactor: preserve shared laser and forge recipes",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "提交修复 laser_balance 与 samurai_equipment 两个 TianGuan 自研模块的配方过滤/列表合并逻辑。laser_balance 过滤 hellgun 配方、samurai_equipment 合并武士护甲配方，均属 TianGuan 自研 gameplay 模块，但 samurai 装备是否绑定 lore 需确认；且这些模块本身在上一提交中尚未定论。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工确认 laser_balance 与 samurai_equipment 模块是否保留；若保留则本提交的修复一并保留，若移除则本提交一并移除。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/laser_balance/code/laser_balance.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "缓存过滤后的激光配方列表，属 TianGuan 自研 balance 模块"
+        },
+        {
+          "path": "modular_tianguan/modules/samurai_equipment/code/samurai_equipment.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "武士护甲配方列表合并修复，需确认是否绑定 lore"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:21.118757+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "814d968942d1c3d6f0232f7cac081fe1294ed25e": {
+      "sha": "814d968942d1c3d6f0232f7cac081fe1294ed25e",
+      "short_sha": "814d968942",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:21:16+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Restore department ordering for bluespace miners",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.7,
+      "reason": "新增 modular_tianguan/modules/engineering_orders/code/bluespace_miner.dm，为蓝空间矿机套件设置 Engineering 部门订购分组，属 TianGuan 自研但无 lore 绑定的 gameplay/QoL 调整；changelog 条目为中文翻译记录。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该模块并打 KEEP_FLAG 标记，后续再决定是否长期保留；changelog 条目可保留。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/engineering_orders/code/bluespace_miner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "蓝空间矿机套件部门订购分组，无 lore 绑定"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增模块 include"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目，非 lore"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:21.118761+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "681494cd72c17f2d1ed61959f5f4e8a3b6b38309": {
+      "sha": "681494cd72c17f2d1ed61959f5f4e8a3b6b38309",
+      "short_sha": "681494cd72",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:27:21+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Correct the Bulldog shotgun description (#91)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修正 Bulldog 霰弹枪检视描述为半自动单发，并补充中英文 i18n 反向映射，属通用文案/翻译修正，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部文件。",
+      "files": [
+        {
+          "path": "modular_zh/modules/weapon_descriptions/code/bulldog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Bulldog 描述修正"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "英文反向映射"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译映射"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增模块 include"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:21.118764+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "c12ce0408fd95ce13ef8ef2f99a4addba458701f": {
+      "sha": "c12ce0408fd95ce13ef8ef2f99a4addba458701f",
+      "short_sha": "c12ce0408f",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:27:21+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Correct the Bulldog shotgun description (#91)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 681494cd72 内容相同的 Bulldog 描述修正提交（重复/变基版本），同样为通用文案与 i18n 修正，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部文件；若与 681494cd72 重复，可只保留其一。",
+      "files": [
+        {
+          "path": "modular_zh/modules/weapon_descriptions/code/bulldog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Bulldog 描述修正"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "英文反向映射"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文翻译映射"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 条目"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增模块 include"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:21.118769+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "e72414480e72c426418e0e91e8afe40cd601215d": {
+      "sha": "e72414480e72c426418e0e91e8afe40cd601215d",
+      "short_sha": "e72414480e",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:29:07+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Shorten the default emote audio cooldown (#28)",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.9,
+      "reason": "仅将表情音频默认冷却从 5 秒缩短到 3 秒，属于 TianGuan 自研的 QoL/数值调整，不涉及 lore、赞助或 dmrun。",
+      "keep_flag_reason": "TianGuan 自研的通用 QoL 数值调整，与世界观无关。",
+      "suggested_action": "保留该提交；后续如需统一上游行为可再评估。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/emote_audio/code/emote_cooldown.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅设置 manual_specific_emote_audio_cooldown = 3 SECONDS。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增上述模块的 include。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 QoL 变更记录，无 lore 内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:29.291525+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "d505e2fd424f892df3d9e9f5f96ea871d7c565be": {
+      "sha": "d505e2fd424f892df3d9e9f5f96ea871d7c565be",
+      "short_sha": "d505e2fd42",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:38:28+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Restore Sol Federation and Heliostatic flags (#54)",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "新增太阳联邦与静日联盟（Heliostatic）阵营旗帜及 loadout 物品，直接绑定 TianGuan 阵营 lore；静日联盟属于明确要移除的 Heliostatic 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 faction_flags 模块、其图标资源、tgstation.dme 中的 include 以及对应 changelog 条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/faction_flags/code/faction_flags.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "定义 Sol Federation 与 Heliostatic Coalition 旗帜及 loadout 项，绑定阵营 lore。"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_flags/icons/faction_flags.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "上述阵营旗帜图标资源。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 faction_flags 模块 include。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "记录新增太阳联邦与静日联盟旗帜。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:29.291543+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "0f574ebfd4f8637202f481d7280e5bf22960c361": {
+      "sha": "0f574ebfd4f8637202f481d7280e5bf22960c361",
+      "short_sha": "0f574ebfd4",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:43:30+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Preserve heirlooms through quirk refreshes (#33, #37)",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复角色外观刷新时传家宝 quirk 丢失绑定或重复生成物品的通用 bug，并附带单元测试；不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交及其测试。",
+      "files": [
+        {
+          "path": "modular_zh/modules/family_heirloom/code/family_heirloom.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 family_heirloom quirk 刷新修复。"
+        },
+        {
+          "path": "modular_zh/modules/family_heirloom/code/family_heirloom_test.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册上述测试。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 family_heirloom 模块 include。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 记录，无 lore 内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:29.291547+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "a61000334fa5ca24186cb7d82364152c05184881": {
+      "sha": "a61000334fa5ca24186cb7d82364152c05184881",
+      "short_sha": "a61000334f",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:43:30+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Disable full character changes in TianGuan body morphing (#15)",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.85,
+      "reason": "为 body morpher 增加 allow_full_character_change 开关并默认禁用整套角色切换，属于 TianGuan 自研的 balance/功能限制，不绑定 lore。",
+      "keep_flag_reason": "TianGuan 自研的 body morpher balance 调整，与世界观无关。",
+      "suggested_action": "保留该提交；后续可评估是否作为通用 balance 保留。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/body_morpher/code/body_morpher.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 allow_full_character_change 默认 FALSE。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/mob/living/carbon/human/species_types/slimepeople.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "在 begin_character_alteration 中按开关提前返回。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/mob/living/carbon/human/species_types/bodymorpher_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "向 UI 传递开关并拦截对应 action。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BodyMorpher.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "UI 根据开关隐藏整套角色切换选项。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 body_morpher 模块 include。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 balance 记录，无 lore 内容。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:29.291550+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "612957b3391caaa2b9f95d4835d59632394c68e8": {
+      "sha": "612957b3391caaa2b9f95d4835d59632394c68e8",
+      "short_sha": "612957b339",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:45:14+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Send Persistence minebot alerts over Cybersun radio (#75)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "提交同时修改通用 minebot SOS 广播逻辑（可配置 radio implant/channel）和 TianGuan 专属 Persistence 矿机（Cybersun 频道）及两张地图模板；通用部分可保留，但 Persistence 矿机与地图改动是否属于 TianGuan 专属内容需人工确认。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 minebot.dm 与 minebot_ai.dm 中可配置 SOS 频道的通用改动；确认 persistence_minebot 模块及 IceBox/Lavaland persistence 地图模板是否属于 TianGuan 专属内容后再决定保留或移除。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/basic/minebots/minebot.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "将硬编码 mining radio 改为可配置 sos_radio_implant_type/channel，属通用改动。"
+        },
+        {
+          "path": "code/modules/mob/living/basic/minebots/minebot_ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "SOS 广播改用 living_pawn.sos_radio_channel，属通用改动。"
+        },
+        {
+          "path": "modular_tianguan/modules/persistence_minebot/code/persistence_minebot.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "为 Persistence 矿机配置 Cybersun 频道，是否属于 TianGuan 专属内容需确认。"
+        },
+        {
+          "path": "_maps/bubber/automapper/templates/IceBoxStation/iceboxstation_persistence.dmm",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图模板改动，diff 被省略，需确认是否绑定 TianGuan 专属矿机。"
+        },
+        {
+          "path": "_maps/bubber/automapper/templates/lavaland/lavaland_persistence.dmm",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图模板改动，diff 被省略，需确认是否绑定 TianGuan 专属矿机。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 persistence_minebot 模块 include，随模块去留决定。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "记录坚毅号矿机 Molly 的 Cybersun 频道改动，随模块去留决定。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:29.291553+00:00",
+      "batch": 7,
+      "diff_truncated": false
+    },
+    "3670ff26f25a06fdcabe7b9065d16d679b7c9867": {
+      "sha": "3670ff26f25a06fdcabe7b9065d16d679b7c9867",
+      "short_sha": "3670ff26f2",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:46:34+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Preserve heirlooms through quirk refreshes (#33, #37)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修复自我实现/咒裔变身刷新 quirk 时传家宝绑定丢失、重复生成的问题，属于通用 quirk 逻辑 bug fix，不涉及 TianGuan lore 或赞助内容；附带单元测试与中文 changelog。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留：保留 modular_zh/modules/family_heirloom 下的修复与测试、tgstation.dme 与 _unit_tests.dm 的 include，以及 changelog 条目。",
+      "files": [
+        {
+          "path": "modular_zh/modules/family_heirloom/code/family_heirloom.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 quirk 刷新时保留已有 heirloom 绑定的修复"
+        },
+        {
+          "path": "modular_zh/modules/family_heirloom/code/family_heirloom_test.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "对应单元测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册测试 include"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册模块 include"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 说明，非 lore 文本"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:33.841948+00:00",
+      "batch": 8,
+      "diff_truncated": false
+    },
+    "f0b3034b16460fe95550ef83ece3df7367cc2424": {
+      "sha": "f0b3034b16460fe95550ef83ece3df7367cc2424",
+      "short_sha": "f0b3034b16",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:51:06+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Finish cleaning up bandaged limbs after species changes (#37)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修复 bodypart 销毁时 applied_items 列表被 Exited() 置空导致的清理遗漏，属于通用 SS13 代码 bug fix；测试与 changelog 均为通用内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留：保留 _bodyparts.dm 的列表拷贝修复、单元测试及其 include 与 changelog 条目。",
+      "files": [
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bodypart 清理逻辑修复"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/bandaged_species_change.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回归测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册测试 include"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 说明"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:33.841966+00:00",
+      "batch": 8,
+      "diff_truncated": false
+    },
+    "997db9318e423d910a7eb8364d6e6197aedbbba5": {
+      "sha": "997db9318e423d910a7eb8364d6e6197aedbbba5",
+      "short_sha": "997db9318e",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T11:52:00+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Finish cleaning up bandaged limbs after species changes (#37)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 f0b3034b 相同的通用 bodypart 清理修复（重复提交），不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；若与 f0b3034b 重复，可在合并时去重，但内容本身应保留。",
+      "files": [
+        {
+          "path": "code/modules/surgery/bodyparts/_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 bodypart 清理逻辑修复"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/bandaged_species_change.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回归测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册测试 include"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 说明"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:33.841970+00:00",
+      "batch": 8,
+      "diff_truncated": false
+    },
+    "52f74ba267e1b2f8bf6b223be3063134d3c8007d": {
+      "sha": "52f74ba267e1b2f8bf6b223be3063134d3c8007d",
+      "short_sha": "52f74ba267",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T12:28:35+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Port SolFed and Heliostatic faction content (#54)",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "提交标题即“Port SolFed and Heliostatic faction content”，内容为 TianGuan 新增的 SolFed 阵营/机甲/ERT 模块与 Heliostatic Coalition 检查船事件、HC 警察、货币、文书等，均绑定 TianGuan 世界观 lore；同时包含大量 faction_heliostatic/faction_solfed 资源与 i18n 文案。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交：删除 modular_tianguan/modules/faction_heliostatic、faction_solfed、faction_solfed_mechs 目录，_maps/shuttles/tianguan/ert_solfed_* 与 random_ship_hc_police.dmm，strings/tianguan_heliostatic_ships.json、strings/i18n/*/tianguan_factions.json，以及 code/datums/greyscale/json_configs/tianguan/solfed/*；回退 code/modules/asset_cache/assets/mecha.dm 的 insert_solfed_equipment() 调用、modular_tianguan/modules/faction_flags/code/faction_flags.dm 的 SolFed/Heliostatic 旗帜 helper、tgstation.dme 中对应 include、html/changelogs/localization/archive/2026-11.yml 新增条目及 strings/i18n/catalog-domains.json、type_vars.json 中相关条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/antag_datum.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Heliostatic Coalition 检查官 antagonist/team 定义，绑定 lore"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/event.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Heliostatic 随机检查船事件框架"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/hc_police.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "HC 安全检查队事件与 lore 文案"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/documents.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Heliostatic Coalition SOP 文书 lore 文本"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/currency.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Coalition Mark/Shaving 货币 lore"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/ghost_spawner.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "HC Patrol Officer ghost role，绑定 Heliostatic lore"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_solfed/code/ert.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 新增 SolFed ERT 模块"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_solfed/code/equipment.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed 阵营装备"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_solfed_mechs/code/solfed_mechs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed 机甲模块"
+        },
+        {
+          "path": "_maps/shuttles/tianguan/ert_solfed_armory_shuttle.dmm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed ERT 穿梭机地图"
+        },
+        {
+          "path": "_maps/shuttles/tianguan/random_ship_hc_police.dmm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "HC 警察检查船地图"
+        },
+        {
+          "path": "code/modules/asset_cache/assets/mecha.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 insert_solfed_equipment() 调用，依赖 SolFed 机甲资源"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_flags/code/faction_flags.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 SolFed/Heliostatic 旗帜 directional helper"
+        },
+        {
+          "path": "strings/tianguan_heliostatic_ships.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "Heliostatic 船名池 lore 数据"
+        },
+        {
+          "path": "strings/i18n/en/tianguan_factions.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed/Heliostatic 阵营文案"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tianguan_factions.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed/Heliostatic 阵营中文文案"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 SolFed/Heliostatic 内容 changelog 条目"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 faction_heliostatic/faction_solfed 模块 include"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:41.224719+00:00",
+      "batch": 9,
+      "diff_truncated": true
+    },
+    "6822d67d03ab72759b434b9e95f9d29b3d666071": {
+      "sha": "6822d67d03ab72759b434b9e95f9d29b3d666071",
+      "short_sha": "6822d67d03",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T12:49:36+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Restore Ocean Pubby to the map rotation (#79)",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交恢复 Ocean Pubby 海滩地图并加入地图投票，同时新增 modular_tianguan/modules/ocean_pubby 的海洋生成、区域和 turf 定义。地图本身是通用地图内容，但 ocean_pubby 模块与 TianGuan 地图轮换/本地化改动绑定，且 diff 被截断，无法确认是否含 TianGuan lore 文本或依赖。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 _maps/oceanpubby.json 与 oceanpubby.dmm 的地图内容，审查 modular_tianguan/modules/ocean_pubby 下 areas.dm、mapgen.dm、turfs.dm 是否含 lore 或 TianGuan 专属依赖；config/maps.txt 的 TIANGUAN EDIT 注释和 changelog 条目按品牌/本地化策略处理。",
+      "files": [
+        {
+          "path": "_maps/map_files/oceanpubby/oceanpubby.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增地图文件，需确认地图内是否含 TianGuan lore 文本或专属对象。"
+        },
+        {
+          "path": "_maps/oceanpubby.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图配置，通用地图元数据。"
+        },
+        {
+          "path": "config/maps.txt",
+          "lore_related": false,
+          "action": "review",
+          "note": "TIANGUAN EDIT 注释及地图轮换改动，需确认是否保留品牌注释。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "中文 changelog 条目，内容为地图回归，非 lore。"
+        },
+        {
+          "path": "modular_tianguan/modules/ocean_pubby/code/areas.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "海洋区域定义，需确认是否含 TianGuan 专属命名或 lore。"
+        },
+        {
+          "path": "modular_tianguan/modules/ocean_pubby/code/mapgen.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "海洋地图生成器，diff 截断，需确认完整内容。"
+        },
+        {
+          "path": "modular_tianguan/modules/ocean_pubby/code/turfs.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "海洋 turf 定义，diff 截断，需确认完整内容。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ocean_pubby 模块 include，随模块审查结果处理。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:50.861931+00:00",
+      "batch": 10,
+      "diff_truncated": true
+    },
+    "b2e8934d23f61f2ec284157fbad3a65cafd56fa4": {
+      "sha": "b2e8934d23f61f2ec284157fbad3a65cafd56fa4",
+      "short_sha": "b2e8934d23",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T12:51:40+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Fix unconscious radio TTS and Cursekin treatment (#31, #37)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "修复无线电 TTS 在失去意识后仍播放、公告 TTS 与屏幕显示文本不一致，以及 Cursekin/lycan 形态切换时 Undeath 特质和 biotype 处理问题。均为通用 bug fix，涉及 priority_announce.dm、tts.dm、quirks.dm、undead.dm 等通用代码，并附单元测试。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/__HELPERS/priority_announce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "统一公告显示文本与 TTS 文本，通用修复。"
+        },
+        {
+          "path": "code/controllers/subsystem/tts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "无线电 TTS 监听者意识状态检查，通用修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/bandaged_species_change.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 Cursekin/lycan 相关单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tts_controls.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 TTS 与公告覆盖单元测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 条目，非 lore。"
+        },
+        {
+          "path": "modular_zh/modules/tts_expression/code/tts_expression.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 can_receive_radio_speech 与 priority_announcement_visible_body 辅助函数。"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/processing/quirks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "quirk 重载时保留 Undeath 保护，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/lycan_status.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "允许缝合线治疗 lycan 伤口，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/quirks/neutral_quirks/undead.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 biotype 位操作，通用修复。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "8/9 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:50.861950+00:00",
+      "batch": 10,
+      "diff_truncated": false
+    },
+    "9e84d68bb73506f69230561d3940f17ed482edfd": {
+      "sha": "9e84d68bb73506f69230561d3940f17ed482edfd",
+      "short_sha": "9e84d68bb7",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T12:51:56+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Fix unconscious radio TTS and Cursekin treatment (#31, #37)",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "与 b2e8934d23 内容相同，修复无线电 TTS 意识状态、公告 TTS 文本一致性及 Cursekin/lycan Undeath 处理，均为通用 bug fix，并含单元测试。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/__HELPERS/priority_announce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "统一公告显示文本与 TTS 文本，通用修复。"
+        },
+        {
+          "path": "code/controllers/subsystem/tts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "无线电 TTS 监听者意识状态检查，通用修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/bandaged_species_change.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 Cursekin/lycan 相关单元测试。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/tts_controls.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 TTS 与公告覆盖单元测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 bugfix 条目，非 lore。"
+        },
+        {
+          "path": "modular_zh/modules/tts_expression/code/tts_expression.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 can_receive_radio_speech 与 priority_announcement_visible_body 辅助函数。"
+        },
+        {
+          "path": "modular_zubbers/code/controllers/subsystem/processing/quirks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "quirk 重载时保留 Undeath 保护，通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/lycan_status.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "允许缝合线治疗 lycan 伤口，通用修复。"
+        },
+        {
+          "path": "modular_zzplurt/code/datums/quirks/neutral_quirks/undead.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 biotype 位操作，通用修复。"
+        }
+      ],
+      "history_status": "PARTIAL",
+      "history_status_method": "8/9 changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:50.861954+00:00",
+      "batch": 10,
+      "diff_truncated": false
+    },
+    "effe93316132a952ec17574f0a09fa637604dd69": {
+      "sha": "effe93316132a952ec17574f0a09fa637604dd69",
+      "short_sha": "effe933161",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T13:15:07+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Restore TianGuan Star job restrictions (#19)",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "提交恢复 TianGuan Star 职业限制，新增 modular_tianguan/modules/star_jobs/code/star_jobs.dm，将 blueshield、bridge_assistant、nanotrasen_consultant、clown、mime 标记为 tianguan_stars_only。该限制绑定 TianGuan Star 世界观，属于应移除的 TianGuan 专属玩法。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/star_jobs/code/star_jobs.dm 及 tgstation.dme 中对应 include，并删除 changelog 中该条 TianGuan Star 职业限制说明。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/star_jobs/code/star_jobs.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan Star 专属职业限制，绑定 TianGuan 世界观。"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": true,
+          "action": "remove",
+          "note": "移除 star_jobs 模块 include。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan Star 职业限制的 changelog 条目。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:50.861957+00:00",
+      "batch": 10,
+      "diff_truncated": false
+    },
+    "507569036a944706fb9d04b047e7938842e14bdf": {
+      "sha": "507569036a944706fb9d04b047e7938842e14bdf",
+      "short_sha": "507569036a",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T13:19:25+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Fix reported gameplay and crew monitoring bugs",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主题为修复 gameplay 与 crew monitoring 的通用 bug，diff 涉及 alarm、echolocation、squashable、DNA 身高、transhumanist、station alert、motion camera、job_exp、library、mob_spawn、lycan、secmed、pet capsule 等通用模块；中文 changelog 条目也是通用 bugfix 描述，未发现 TianGuan lore、赞助或 dmrun/13.5 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。tgui 两个文件因 patch 被省略，合并前可快速确认其仅为排序/列对齐等通用 UI 修复。",
+      "files": [
+        {
+          "path": "code/datums/alarm.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 alarm 列表按区域对象索引及清理逻辑，通用 bugfix。"
+        },
+        {
+          "path": "code/datums/components/echolocation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复回声定位对开放/封闭地形的 plane/layer 处理。"
+        },
+        {
+          "path": "code/datums/components/squashable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "避免已死亡且带 BUGKILLER_DEATH 特质的生物被再次压扁。"
+        },
+        {
+          "path": "code/datums/dna/blocks/dna_identity_block.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复最高身高 DNA 编码/解码丢失问题。"
+        },
+        {
+          "path": "code/datums/quirks/neutral_quirks/transhumanist.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正超人主义者对矿物身体和硅基/有机评分的判断。"
+        },
+        {
+          "path": "code/datums/station_alert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 station alert 引用与摄像头选择逻辑。"
+        },
+        {
+          "path": "code/game/machinery/camera/motion.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复运动摄像头目标清理与报警取消。"
+        },
+        {
+          "path": "code/modules/jobs/job_exp.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "增加按职位排除经验统计的通用机制。"
+        },
+        {
+          "path": "code/modules/library/book.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复书名输入编码与设置失败处理。"
+        },
+        {
+          "path": "code/modules/library/book_info.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复书名校验与 HTML 编码。"
+        },
+        {
+          "path": "code/modules/mob_spawn/mob_spawn.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 ghost role 种族偏好与受限种族处理；patch 截断但内容为通用 spawn 逻辑。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 均为通用 bugfix 描述，无 TianGuan lore。"
+        },
+        {
+          "path": "modular_skyrat/modules/moretraitoritems/code/traitor_announcer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复伪造优先公告输入中文与 HTML 编码；patch 截断但属通用修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/lycan_status.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复狼形变形时体型放大与恢复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/security/secmed/security_medic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复安保医疗兵经验计入部门但不计入 HoS 资格。"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/modular_items/misc/pet_capsule.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复宠物胶囊生成位置、命名与友方关系；patch 截断但属通用修复。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CrewConsoleBubbers.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "patch 被省略；从提交主题看应为船员监控排序/列对齐修复，建议合并前确认。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/StationAlertConsole.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "patch 被省略；从提交主题看应为 station alert 通用 UI 修复，建议合并前确认。"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:52:58.183455+00:00",
+      "batch": 11,
+      "diff_truncated": true
+    },
+    "37befe946ccc0f603c22a7951c1d1f1616e29482": {
+      "sha": "37befe946ccc0f603c22a7951c1d1f1616e29482",
+      "short_sha": "37befe946c",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T13:19:48+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Fix reported gameplay and crew monitoring bugs",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "reason": "整体是通用 gameplay/监控/UI bug fix：alarm 以区域对象为键、回声定位地形平面、DNA 身高编码、超人主义者石质身体判定、船员监控与安保时长统计、宠物胶囊友方、书名/公告中文输入等，均不绑定 TianGuan lore。个别文件含 tianguan 命名（squashable 的 tianguan_cannot_trample）但只是调用既有通用行为，不新增 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；tgui 两个文件因 patch 被省略，合并前人工确认 CrewConsoleBubbers.tsx 与 StationAlertConsole.jsx 仅为排序/列对齐修复。",
+      "files": [
+        {
+          "path": "code/datums/alarm.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用报警列表键修复"
+        },
+        {
+          "path": "code/datums/components/echolocation.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用地形平面显示修复"
+        },
+        {
+          "path": "code/datums/components/squashable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "调用既有 tianguan_cannot_trample，仅新增死亡蟑螂不压扁判断"
+        },
+        {
+          "path": "code/datums/dna/blocks/dna_identity_block.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 DNA 身高编码修复"
+        },
+        {
+          "path": "code/datums/quirks/neutral_quirks/transhumanist.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 quirk 判定修复"
+        },
+        {
+          "path": "code/datums/station_alert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用监控台修复"
+        },
+        {
+          "path": "code/game/machinery/camera/motion.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用摄像头运动检测修复"
+        },
+        {
+          "path": "code/modules/jobs/job_exp.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用经验统计排除机制"
+        },
+        {
+          "path": "code/modules/library/book.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用书名输入修复"
+        },
+        {
+          "path": "code/modules/library/book_info.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用书名校验修复"
+        },
+        {
+          "path": "code/modules/mob_spawn/mob_spawn.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ghost role 种族偏好修复"
+        },
+        {
+          "path": "modular_skyrat/modules/moretraitoritems/code/traitor_announcer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用公告中文输入修复"
+        },
+        {
+          "path": "modular_zubbers/code/modules/customization/species/lycans/lycan_status.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用狼人形态体型修复"
+        },
+        {
+          "path": "modular_zubbers/code/modules/security/secmed/security_medic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用安保时长统计修复"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/modular_items/misc/pet_capsule.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宠物胶囊修复"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CrewConsoleBubbers.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需确认仅为排序/列对齐"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/StationAlertConsole.jsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需确认仅为报警显示修复"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog 记录通用修复"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:07.016013+00:00",
+      "batch": 12,
+      "diff_truncated": true
+    },
+    "aab84e88befbca4e986f2280c0a72f772d1361a9": {
+      "sha": "aab84e88befbca4e986f2280c0a72f772d1361a9",
+      "short_sha": "aab84e88be",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T13:20:38+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Include the camera flash in PDA photographs (#83)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用摄影/相机功能修复：把闪光灯曝光计入照片，并把 NTOS 相机预览从 jpeg 改为 png。不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/photography/camera/camera.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传递闪光灯原点"
+        },
+        {
+          "path": "code/modules/photography/camera/camera_image_capturing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "照片曝光计算"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/NtosCamera.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "PNG 预览修复"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:07.016031+00:00",
+      "batch": 12,
+      "diff_truncated": false
+    },
+    "20fa956315c79ecb6714bdfaff20642a208afe4d": {
+      "sha": "20fa956315c79ecb6714bdfaff20642a208afe4d",
+      "short_sha": "20fa956315",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T13:20:49+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Include the camera flash in PDA photographs (#83)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "与 aab84e88 相同的通用相机闪光灯/PNG 预览修复，仅 changelog 位置不同，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；与 aab84e88 重复，合并时保留其一即可。",
+      "files": [
+        {
+          "path": "code/modules/photography/camera/camera.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "传递闪光灯原点"
+        },
+        {
+          "path": "code/modules/photography/camera/camera_image_capturing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "照片曝光计算"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/NtosCamera.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "PNG 预览修复"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文 changelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:07.016035+00:00",
+      "batch": 12,
+      "diff_truncated": false
+    },
+    "091d8ae2473efe3179df4e389c12ab2bd6ef00a8": {
+      "sha": "091d8ae2473efe3179df4e389c12ab2bd6ef00a8",
+      "short_sha": "091d8ae247",
+      "author": "mohu19",
+      "committer_date": "2026-11-27T14:46:54+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "uar_officer：恢复团结联盟印章（旧库内容丢失） (#32)",
+      "decision": "REMOVE",
+      "confidence": 0.97,
+      "reason": "恢复 UAR（团结联盟）审查官专属的团结联盟印章物品、精灵表条目、审查官背包携带与变色龙印章外观，属于 TianGuan 特有阵营 lore 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/uar_officer/code/uar_officer.dm 中 /obj/item/stamp/uar 及变色龙覆盖、审查官背包新增项；移除 code/modules/asset_cache/assets/paper.dm 的 uar_stamp 条目；删除 icons/stamp_uar.png 与 readme.md；移除对应 changelog 条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/uar_officer/code/uar_officer.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 印章物品与审查官装备"
+        },
+        {
+          "path": "code/modules/asset_cache/assets/paper.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "uar_stamp 精灵表条目"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_officer/icons/stamp_uar.png",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 印章图"
+        },
+        {
+          "path": "modular_tianguan/modules/uar_officer/readme.md",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR 模块说明"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "团结联盟印章 changelog"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:07.016038+00:00",
+      "batch": 12,
+      "diff_truncated": false
+    },
+    "fd4442d5108a9c5955c308e360dc504560cd2b53": {
+      "sha": "fd4442d5108a9c5955c308e360dc504560cd2b53",
+      "short_sha": "fd4442d510",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T14:47:56+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Separate TianGuan and localization changelogs",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "该提交把更新日志拆成「汉化版更新」与「天关更新」两个页签，并新增 tianguan 归档目录与 UI 文案。其中 AGENTS.md、README、changelog.dm、Changelog.tsx、BubberChangelog.test.tsx 属于通用 changelog 基础设施，但 html/changelogs/tianguan/archive/2026-11.yml 收录了大量 TianGuan 专属 lore/赞助/阵营条目（天关之星、赞助配装、团结联盟、世界社会主义共和国、太阳联邦、静日联盟等），且 localization 归档中删除了这些条目。需要人工拆分：保留通用 changelog 分页机制，移除或改写 tianguan 归档中的 lore 条目。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 AGENTS.md、README.md、changelog.dm、Changelog.tsx、BubberChangelog.test.tsx 及 i18n 文案中的通用分页逻辑；移除 html/changelogs/tianguan/archive/2026-11.yml 中绑定 TianGuan lore/赞助/阵营的条目，或将该归档整体排除。",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志维护说明，通用流程"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/localization_changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 分页单元测试，通用"
+        },
+        {
+          "path": "html/changelogs/localization/README.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "更新日志说明，通用"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "删除的条目中包含 TianGuan lore/赞助内容，需确认拆分后保留哪些通用条目"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增天关归档，含天关之星、赞助配装、团结联盟、世界社会主义共和国、太阳联邦、静日联盟等 lore 条目"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/changelog.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 来源分页逻辑，通用"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 TianGuan updates 文案，属 UI 标签"
+        },
+        {
+          "path": "strings/i18n/tgui-scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "文案作用域登记"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文文案"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文文案"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/BubberChangelog.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 分页测试，通用"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Changelog.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 来源分页 UI，通用"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:15.532197+00:00",
+      "batch": 13,
+      "diff_truncated": true
+    },
+    "d0336da63125d0510196f5e4b8335cf886887f5d": {
+      "sha": "d0336da63125d0510196f5e4b8335cf886887f5d",
+      "short_sha": "d0336da631",
+      "author": "mohu19",
+      "committer_date": "2026-11-27T15:03:49+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "lanhongqiu_pet：蓝红球可戴在头上 + 会自动趴下休息 (#31)",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "该提交为 TianGuan 专属玩家宠物「蓝红球」增加戴头与自动趴下休息功能，位于 modular_tianguan/modules/lanhongqiu_pet，且 readme 明确说明来自天关旧库 TianGuan13，属于 TianGuan 专属内容而非通用 gameplay。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_tianguan/modules/lanhongqiu_pet 下相关改动、对应单元测试与 tianguan 更新日志条目。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/code/lanhongqiu_pet.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 专属宠物蓝红球功能"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/icons/pets.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球宠物图标资源"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/icons/pets_head.dmi",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球戴头图标资源"
+        },
+        {
+          "path": "modular_tianguan/modules/lanhongqiu_pet/readme.md",
+          "lore_related": true,
+          "action": "remove",
+          "note": "模块说明，明确来自 TianGuan13"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/lanhongqiu_pet.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "蓝红球宠物单元测试"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-11.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "天关更新日志条目"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:15.532215+00:00",
+      "batch": 13,
+      "diff_truncated": false
+    },
+    "edc1a99555db38fd3bbbfb0b2cb0093360ea6737": {
+      "sha": "edc1a99555db38fd3bbbfb0b2cb0093360ea6737",
+      "short_sha": "edc1a99555",
+      "author": "sernseek",
+      "committer_date": "2026-11-27T23:26:07+08:00",
+      "audit_date": "2026-11-27",
+      "subject": "Reduce server tick spikes in maps, atmos, and TGUI",
+      "decision": "KEEP",
+      "confidence": 0.88,
+      "reason": "该提交为通用性能优化与 bug fix：地图加载/大气/光照初始化加入 CHECK_TICK 分摊、LINDA 活跃地块批量清理、ERT 队长排序修复、TGUI 负载翻译缓存，以及对应单元测试和汉化更新日志。未绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/__HELPERS/icon_smoothing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "smooth_zlevel 增加 allow_yield 分摊"
+        },
+        {
+          "path": "code/controllers/subsystem/lighting.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "静态光照初始化增加 allow_yield"
+        },
+        {
+          "path": "code/modules/admin/verbs/ert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ERT 队长排序修复"
+        },
+        {
+          "path": "code/modules/atmospherics/environmental/LINDA_turf_tile.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "活跃地块批量清理优化"
+        },
+        {
+          "path": "code/modules/mapping/map_template.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图模板初始化分摊"
+        },
+        {
+          "path": "code/modules/mapping/reader.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "地图读取分摊"
+        },
+        {
+          "path": "code/modules/tgui/tgui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 翻译缓存优化"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_payload_overlay.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译缓存单元测试"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-11.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用性能与修复更新日志"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译查找缓存与 miss 统计优化"
+        }
+      ],
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "all changed paths still exist in IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-26T14:53:15.532219+00:00",
+      "batch": 13,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -4641,6 +7527,23 @@
         "prompt_tokens": 8174,
         "completion_tokens": 860,
         "total_tokens": 9034
+      }
+    },
+    "2026-11-27": {
+      "total": 48,
+      "decisions": {
+        "KEEP": 30,
+        "REMOVE": 6,
+        "KEEP_FLAG": 6,
+        "REVIEW": 6
+      },
+      "report": "docs/upstream-audit/reports/2026-11-27.md",
+      "audited_at": "2026-12-26T14:53:15.533289+00:00",
+      "batches": 13,
+      "usage": {
+        "prompt_tokens": 157797,
+        "completion_tokens": 19885,
+        "total_tokens": 177682
       }
     }
   }
