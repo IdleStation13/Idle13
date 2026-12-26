@@ -57,7 +57,9 @@ It also creates or updates one daily GitHub issue:
 [上游审计] 2026-11-16
 ```
 
-The issue has the summary table and links to the full report and ledger. The full report can be larger than the issue body; the model never reads it.
+The issue has the summary table and links to the full report and ledger. The full report can be larger than the issue body; the model never reads it. Repository Issues must be enabled for issue creation; if they are disabled, the report still lands on the automation branch and the workflow does not fail.
+
+This workflow is manual-only. It does not run on a schedule yet; an empty date audits yesterday, so a scheduled `upstream-audit.yml` invocation can be enabled later if daily incremental auditing is wanted.
 
 ## Candidate scope
 

@@ -18,21 +18,6 @@ on:
         required: false
         default: false
         type: boolean
-  workflow_call:
-    inputs:
-      date:
-        required: false
-        default: ""
-        type: string
-      force:
-        required: false
-        default: false
-        type: boolean
-      dry_run:
-        required: false
-        default: false
-        type: boolean
-
 permissions:
   contents: write
   issues: write

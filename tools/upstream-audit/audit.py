@@ -898,8 +898,11 @@ def main(argv: list[str]) -> int:
             raise SystemExit(f"invalid --date: {args.date}: {exc}")
     else:
         audit_date = (dt.datetime.now(SHANGHAI).date() - dt.timedelta(days=1))
+    today = dt.datetime.now(SHANGHAI).date()
     if audit_date < AUDIT_START:
         raise SystemExit(f"date {audit_date} is before audit start {AUDIT_START}")
+    if audit_date > today:
+        raise SystemExit(f"date {audit_date} is in the future")
 
     data_dir = Path(args.data_dir).resolve()
     data_dir.mkdir(parents=True, exist_ok=True)
