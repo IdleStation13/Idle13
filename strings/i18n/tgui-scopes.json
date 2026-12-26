@@ -14687,12 +14687,6 @@
     "dm:labels",
     "tgui:GhostMenu"
   ],
-  "HUD图标: 关": [
-    "tgui:GuideBrowser"
-  ],
-  "HUD图标: 开": [
-    "tgui:GuideBrowser"
-  ],
   "HUMANS_ONLY": [
     "dm:labels"
   ],
@@ -36825,7 +36819,6 @@
     "tgui:splashscreen",
     "tgui:status_bar",
     "tgui:tgui",
-    "tgui:tianguan_guide_button",
     "tgui:ui_style",
     "tgui:window_flashing"
   ],
@@ -42481,12 +42474,6 @@
   "复用「点唱机上传音乐」（.ogg / .mp3 均可；文件名需 标题+节拍）": [
     "tgui:TianGuanCountdown"
   ],
-  "天关 Wiki 默认在独立阅读窗口打开以绕过站点 X-Frame-Options 限制；先在左侧挑选条目，再点击下方按钮即可浏览。": [
-    "tgui:GuideBrowser"
-  ],
-  "开关左上角 HUD 快捷图标（同步写入游戏偏好设置）": [
-    "tgui:GuideBrowser"
-  ],
   "当前：null（可填 数字 / TRUE / /类型路径 / 文本）": [
     "tgui:TianGuanVVEditor"
   ],
@@ -42510,9 +42497,6 @@
   ],
   "键名（如 new_key）": [
     "tgui:TianGuanVVEditor"
-  ],
-  "默认关闭。勾选后会立即在左上角 HUD 显示「指南浏览器」快捷按钮并在每回合保留；未开启时随时可通过 OOC 栏「指南浏览器」打开目录。": [
-    "tgui:tianguan_guide_button"
   ],
   "📊 No data available": [
     "tgui:AdminTicketStats"

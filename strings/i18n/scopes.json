@@ -17316,7 +17316,6 @@
   "datum.4b5002b7ec9db23c": ["/datum/surgery_operation/limb/reset_compound#on_success()"],
   "datum.4b502bc8f54834b9": ["/datum/quirk/equipping/lungs/exoresp#gain_text"],
   "datum.4b504e0567c35dc7": ["/datum/holocall#Check()"],
-  "datum.4b507c8101a3a6a9": ["/datum/controller/subsystem/tianguan_guide_browser#name"],
   "datum.4b528534bc6fdbc2": ["/datum/controller/global_vars#InitGlobalpart_choice_transhuman()","/datum/controller/global_vars#InitGlobalprosthetic_limb_choice()","/datum/design/rightarm#name"],
   "datum.4b5407d3f0e95583": ["/datum/exploration_site/uncharted_planet#name"],
   "datum.4b54a79c6d824064": ["/datum/uplink_item/ammo_nuclear/special/revolver/heartseeker#desc"],

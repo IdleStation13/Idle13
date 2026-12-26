@@ -7,8 +7,6 @@ GLOBAL_LIST_EMPTY(startup_messages)
 
 /// 侧边栏顶部展示图。按顺序取第一个存在的文件；把 GIF/PNG 丢进模块 icons/ 即可生效。
 #define TG_LOBBY_ART_CANDIDATES list( \
-	"modular_tianguan/modules/tg_lobby/icons/lobby_art.gif", \
-	"modular_tianguan/modules/tg_lobby/icons/lobby_art.png", \
 	"modular_skyrat/modules/title_screen/icons/loading_screen.gif", \
 )
 
@@ -59,62 +57,6 @@ GLOBAL_LIST_EMPTY(startup_messages)
 	transition: left 0.22s ease-out 0.06s;
 }
 
-/* ===================== 侧边栏右下：两个外部跳转 ===================== */
-.tg_extlinks {
-	position: absolute;
-	left: 50vmin;
-	bottom: 3vmin;
-	z-index: 4;
-	display: block;
-	transition: left 0.14s ease-out;
-}
-.tg_ext {
-	display: block;
-	box-sizing: border-box;
-	width: 17vmin;
-	height: 4.4vmin;
-	line-height: 4.4vmin;
-	margin-bottom: 0.5vmin;
-	padding: 0 0.8vmin;
-	text-decoration: none;
-	font-family: "Fixedsys", sans-serif;
-	font-size: 2.2vmin;
-	color: #dcdcdc;
-	text-align: left;
-	white-space: nowrap;
-	overflow: hidden;
-	border: 1px solid rgba(255,255,255,0.20);
-	border-left: none;
-	border-radius: 0 4px 4px 0;
-	background-color: rgba(24, 24, 24, 0.86);
-	background-image: linear-gradient(to right, rgba(255,255,255,0.10), rgba(255,255,255,0.015));
-	box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 2px 0 12px rgba(0,0,0,0.50);
-}
-.tg_ext:hover { color: #fff9c4; border-color: rgba(255,255,255,0.34); }
-.tg_ext img {
-	float: right;
-	height: 3vmin;
-	width: auto;
-	margin-top: 0.7vmin;
-	margin-left: 0.5vmin;
-}
-.tg_ext img.tg_pixel { image-rendering: pixelated; -ms-interpolation-mode: nearest-neighbor; }
-
-@keyframes tg_rainbow {
-	0%   { color: #ff5a5a; }
-	17%  { color: #ffd75a; }
-	33%  { color: #7dff7d; }
-	50%  { color: #5ad7ff; }
-	67%  { color: #9a8cff; }
-	83%  { color: #ff7ad7; }
-	100% { color: #ff5a5a; }
-}
-.tg_ext .tg_rainbow {
-	animation: tg_rainbow 4s linear infinite;
-	text-shadow: 0 0 5px rgba(255,255,255,0.26), 1px 1px 2px black;
-}
-.tg_ext:hover .tg_rainbow { animation-duration: 1.5s; }
-
 .tg_dock {
 	position: absolute;
 	left: 50vmin; top: 0;
@@ -124,7 +66,6 @@ GLOBAL_LIST_EMPTY(startup_messages)
 }
 
 body.tg_collapsed .tg_dock      { left: 0; }
-body.tg_collapsed .tg_extlinks  { left: -20vmin; }
 body.tg_collapsed .tg_side      { left: -51vmin; }
 .tg_handle:after { content: "◀"; }
 body.tg_collapsed .tg_handle:after { content: "▶"; }
@@ -319,13 +260,6 @@ body.tg_collapsed .tg_handle:after { content: "▶"; }
 </style>
 "}
 
-/// 把模块 icons/ 里的图发给客户端，返回可直接放进 <img src> 的短资源名。
-/mob/dead/new_player/proc/tg_lobby_ext_icon(rel_path, rsc_name)
-	if(!client || !fexists(rel_path))
-		return ""
-	src << browse_rsc(file(rel_path), rsc_name)
-	return rsc_name
-
 /mob/dead/new_player/proc/get_title_html()
 	var/dat = SStitle.title_html
 	dat += TG_LOBBY_CSS
@@ -433,12 +367,6 @@ body.tg_collapsed .tg_handle:after { content: "▶"; }
 		dat += {"<a class="tg_handle" href='byond://?src=[text_ref(src)];tg_sidebar_toggle=1' title="收起/展开侧边栏"></a>"}
 		dat += {"</div>"}
 
-		var/wiki_icon = tg_lobby_ext_icon("modular_tianguan/modules/tg_lobby/icons/wiki.png", "tg_ext_wiki.png")
-		var/moneybag_icon = tg_lobby_ext_icon("modular_tianguan/modules/tg_lobby/icons/moneybag.png", "tg_ext_moneybag.png")
-		dat += {"<div class="tg_extlinks">"}
-		dat += {"<a class="tg_ext" href='byond://?src=[text_ref(src)];tg_ext=wiki' title="天关维基（用系统浏览器打开）">天关wiki<img src="[wiki_icon]" alt=""></a>"}
-		dat += {"<a class="tg_ext" href='byond://?src=[text_ref(src)];tg_ext=afdian' title="爱发电 · 支持天关（用系统浏览器打开）"><span class="tg_rainbow">支持我们</span><img class="tg_pixel" src="[moneybag_icon]" alt=""></a>"}
-		dat += {"</div>"}
 
 		dat += {"
 		<script language="JavaScript">

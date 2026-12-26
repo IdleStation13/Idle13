@@ -29,18 +29,6 @@
 		client << output(tg_sidebar_collapsed ? "1" : "0", "title_browser:tg_set_collapsed")
 		return
 
-	if(href_list["tg_ext"])
-		play_lobby_button_sound()
-		var/url
-		switch(href_list["tg_ext"])
-			if("wiki")
-				url = "https://tianguanstation.miraheze.org/wiki/%E9%A6%96%E9%A1%B5"
-			if("afdian")
-				url = "https://afdian.com/a/lanhongqiu"
-		if(url)
-			client << link(url)
-		return
-
 	if(href_list["job_traits"])
 		play_lobby_button_sound()
 		show_job_traits()
