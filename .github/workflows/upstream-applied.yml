@@ -1,0 +1,104 @@
+name: Upstream Applied Ledger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "起始 commit（不含）；留空则使用台账上次扫描位置"
+        required: false
+        default: ""
+        type: string
+      head:
+        description: "结束 commit/ref；留空则 refs/remotes/idle/main"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "只计算，不推送台账分支"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+# Share the audit concurrency group so both workflows never push the ledger at
+# the same time. No cancel-in-progress: a push must not kill an in-flight scan.
+concurrency:
+  group: upstream-audit-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  applied:
+    name: Mark cherry-picked upstream commits applied
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout IdleStation scripts
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/upstream-audit
+
+      - name: Prepare audit data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA_DIR=/tmp/upstream-audit-data
+          rm -rf "$DATA_DIR"
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" "$DATA_BRANCH" >/dev/null 2>&1; then
+            git clone --depth 1 --branch "$DATA_BRANCH" "$AUTH_URL" "$DATA_DIR"
+          else
+            git clone --depth 1 --branch main "$AUTH_URL" "$DATA_DIR"
+            git -C "$DATA_DIR" switch -c "$DATA_BRANCH"
+          fi
+
+      - name: Scan merged commits and update applied ledger
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          AUDIT_DATA_BRANCH: automation/upstream-audit
+          AUDIT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BASE_SHA: ${{ github.event_name == 'push' && github.event.before || inputs.base }}
+          HEAD_REF: ${{ github.event_name == 'push' && github.event.after || inputs.head }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--data-dir /tmp/upstream-audit-data --sync-applied)
+          if [ -n "$BASE_SHA" ]; then
+            args+=(--base "$BASE_SHA")
+          fi
+          if [ -n "$HEAD_REF" ]; then
+            args+=(--head "$HEAD_REF")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 tools/upstream-audit/audit.py "${args[@]}"
+
+      - name: Commit applied ledger to automation branch
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/upstream-audit-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/upstream-audit
+          if git diff --cached --quiet; then
+            echo "No applied-ledger changes"
+            exit 0
+          fi
+          git commit -m "ledger: mark applied upstream commits for ${GITHUB_SHA}"
+          git push origin HEAD:"$DATA_BRANCH"

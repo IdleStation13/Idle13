@@ -198,6 +198,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 分类：`KEEP` / `REMOVE` / `KEEP_FLAG` / `REVIEW`；与 lore 无关的天关功能模块用 `KEEP_FLAG` 暂留。
 - 输出：`automation/upstream-audit` 分支的 `docs/upstream-audit/ledger.json` 与 `reports/`，以及每个审计日的 GitHub Issue。Issues 已开启；如果关闭，workflow 会保留分支报告而不失败。
 - 自动任务只审计前一天 UTC，不会自动补齐历史缺口。历史日期必须手动 `workflow_dispatch` 按天触发。workflow 有 concurrency 组，多个运行会串行；不要一次性排队大量 dispatch，pending run 可能被后续排队取消。
+- 已回移自动标记：`.github/workflows/upstream-applied.yml` 在 `push main`（或手动 `workflow_dispatch`，inputs：`base`、`head`、`dry_run`）时扫描新提交，按 direct-history、`cherry-pick -x` 标记、同 subject + patch-id 识别回移，在 ledger 条目写 `applied` 对象并把 `history_status` 置为 `ALREADY_APPLIED`，同时刷新受影响日报。与每日审计共用 `upstream-audit` concurrency；只改 `automation/upstream-audit` 台账分支，不改源码、不自动合并、不调用模型。台账/审计工具、docs、AGENTS 与 workflow 改动已加入 `package-linux-server.yml` 的 `paths-ignore`，不会触发 Linux 服务端包构建。
 - 不使用 Pullfrog；直接调用 OpenAI-compatible API 是为了严格按批隔离上下文并避免额外 GitHub App/OIDC 依赖。
 - 当前首版阶段只优先处理 TianGuan 特征（品牌/赞助/标题页/外链/服务器名单/TianGuan Star）；审计 `REMOVE` 里的 lore 项属于任务 28 的后续范围，不要现在全量执行。
 

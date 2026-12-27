@@ -27,6 +27,9 @@ on:
     branches: [main]
     paths-ignore:
       - '.github/workflows/**'
+      - 'tools/upstream-audit/**'
+      - 'docs/upstream-audit/**'
+      - 'AGENTS.md'
   workflow_dispatch:
 
 permissions:

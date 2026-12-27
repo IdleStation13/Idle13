@@ -41,6 +41,8 @@ MAX_PATCH_PER_FILE = 2_500
 MAX_PATCH_PER_COMMIT = 20_000
 MAX_ISSUE_TABLE_ROWS = 150
 
+CHERRY_PICK_RE = re.compile(r"cherry[- ]picked from commit ([0-9a-fA-F]{7,40})")
+
 SKIP_PATCH_EXTENSIONS = {
     ".dmi",
     ".png",
@@ -635,6 +637,19 @@ def render_report(date_text: str, entries: list[dict], data_branch: str) -> str:
                 f"- 提交日期：{entry.get('committer_date', '')}",
                 f"- 置信度：{entry.get('confidence', 0)}",
                 f"- 历史状态：{entry.get('history_status', 'UNKNOWN')}（{entry.get('history_status_method', '')}）",
+            ]
+        )
+        applied = entry.get("applied")
+        if isinstance(applied, dict):
+            local_commit = applied.get("local_commit_short") or str(
+                applied.get("local_commit", "")
+            )[:10]
+            lines.append(
+                f"- 应用记录：{applied.get('status', 'APPLIED')} — 本地提交 "
+                f"`{local_commit}`（{applied.get('method', '')}）"
+            )
+        lines.extend(
+            [
                 "",
                 "**理由**",
                 "",
@@ -822,6 +837,16 @@ def audit_day(
                     "batch": index,
                     "diff_truncated": item.get("diff_truncated", False),
                 }
+                previous_entry = ledger["commits"].get(sha) or {}
+                if previous_entry.get("applied"):
+                    meta_entry["applied"] = previous_entry["applied"]
+                    meta_entry["history_status"] = "ALREADY_APPLIED"
+                    meta_entry["history_status_method"] = previous_entry.get(
+                        "history_status_method",
+                        "cherry-pick applied in IdleStation main",
+                    )
+                    if previous_entry.get("applied_history"):
+                        meta_entry["applied_history"] = previous_entry["applied_history"]
                 ledger["commits"][sha] = meta_entry
             print(f"[{date_text}] batch {index}/{len(batches)} done")
 
@@ -860,6 +885,297 @@ def audit_day(
     return True, day_entries_final, batch_count
 
 
+def _is_ancestor(work_dir: Path, older: str, newer: str) -> bool:
+    result = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", older, newer],
+        cwd=str(work_dir),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return result.returncode == 0
+
+
+def _object_exists(work_dir: Path, rev: str) -> bool:
+    result = subprocess.run(
+        ["git", "cat-file", "-e", f"{rev}^{{commit}}"],
+        cwd=str(work_dir),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return result.returncode == 0
+
+
+def resolve_commit(work_dir: Path, rev: str) -> str | None:
+    """Resolve a SHA or branch name in the audit work repo to a full commit SHA."""
+    candidates = [rev]
+    if not rev.startswith("refs/") and not re.fullmatch(r"[0-9a-fA-F]{7,40}", rev):
+        candidates.append(f"refs/remotes/idle/{rev}")
+    for candidate in candidates:
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", f"{candidate}^{{commit}}"],
+            cwd=str(work_dir),
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+    return None
+
+
+def commit_subject(work_dir: Path, sha: str) -> str:
+    return git(["show", "-s", "--format=%s", sha], work_dir).strip()
+
+
+def commit_message(work_dir: Path, sha: str) -> str:
+    return git(["show", "-s", "--format=%B", sha], work_dir)
+
+
+def commit_patch_id(work_dir: Path, sha: str) -> str:
+    """Stable patch id for one non-merge commit; empty when there is no patch."""
+    try:
+        diff = subprocess.run(
+            ["git", "show", "--format=", "--patch", "--no-color", sha],
+            cwd=str(work_dir),
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=300,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    if diff.returncode != 0 or not diff.stdout.strip():
+        return ""
+    try:
+        outcome = subprocess.run(
+            ["git", "patch-id", "--stable"],
+            cwd=str(work_dir),
+            input=diff.stdout,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=300,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    if outcome.returncode != 0:
+        return ""
+    for line in outcome.stdout.splitlines():
+        parts = line.split()
+        if parts:
+            return parts[0]
+    return ""
+
+
+def resolve_ledger_sha(ledger: dict, prefix: str) -> str | None:
+    prefix = prefix.lower()
+    matches = [sha for sha in ledger["commits"] if sha.lower().startswith(prefix)]
+    return matches[0] if len(matches) == 1 else None
+
+
+def choose_scan_base(work_dir: Path, ledger: dict, base: str | None, head: str) -> str | None:
+    """Prefer the last scanned head when it is an older ancestor of the new base.
+
+    This covers a canceled/skipped workflow run: the next push scans from the
+    last recorded position instead of losing the previous push's commits.
+    """
+    if base and set(base) != {"0"} and _object_exists(work_dir, base):
+        previous = (ledger.get("applied_scan") or {}).get("last_scanned_commit")
+        if (
+            previous
+            and previous != base
+            and _object_exists(work_dir, previous)
+            and _is_ancestor(work_dir, previous, head)
+            and _is_ancestor(work_dir, previous, base)
+        ):
+            return previous
+        return base
+    return None
+
+
+def applied_commit_range(work_dir: Path, base: str | None, head: str) -> list[str]:
+    """Return non-merge commits in base..head (oldest first)."""
+    if base:
+        raw = git(["rev-list", "--no-merges", "--reverse", f"{base}..{head}"], work_dir)
+        return raw.split()
+    # No usable base: scan the fetched window since AUDIT_START.
+    raw = git(["log", "--no-merges", "--reverse", "--format=%H%x1f%cI", head], work_dir)
+    commits: list[str] = []
+    for line in raw.splitlines():
+        parts = line.split("\x1f")
+        if len(parts) != 2:
+            continue
+        sha, committer_iso = parts
+        try:
+            committed = dt.datetime.fromisoformat(committer_iso)
+        except ValueError:
+            continue
+        if committed.tzinfo is None:
+            committed = committed.replace(tzinfo=UTC)
+        if committed.astimezone(UTC).date() >= AUDIT_START:
+            commits.append(sha)
+    return commits
+
+
+def mark_entry_applied(
+    entry: dict,
+    local_sha: str,
+    method: str,
+    detected_at: str,
+    run_url: str,
+) -> bool:
+    existing = entry.get("applied") or {}
+    if existing.get("local_commit") == local_sha:
+        return False
+    if existing:
+        entry.setdefault("applied_history", []).append(existing)
+    entry["applied"] = {
+        "status": "APPLIED",
+        "local_commit": local_sha,
+        "local_commit_short": local_sha[:10],
+        "method": method,
+        "detected_at": detected_at,
+        "run_url": run_url,
+    }
+    entry["history_status"] = "ALREADY_APPLIED"
+    if method == "direct-history":
+        entry["history_status_method"] = (
+            "commit is reachable from IdleStation main (applied ledger sync)"
+        )
+    else:
+        entry["history_status_method"] = (
+            f"cherry-pick applied in IdleStation main as {local_sha[:10]} ({method})"
+        )
+    return True
+
+
+def match_applied_commit(
+    work_dir: Path,
+    ledger: dict,
+    local_sha: str,
+    patch_cache: dict[str, str],
+) -> tuple[str | None, str]:
+    if local_sha in ledger["commits"]:
+        return local_sha, "direct-history"
+
+    message = commit_message(work_dir, local_sha)
+    marker = CHERRY_PICK_RE.search(message)
+    if marker:
+        upstream_sha = resolve_ledger_sha(ledger, marker.group(1))
+        if upstream_sha:
+            return upstream_sha, "cherry-pick-x"
+
+    subject = commit_subject(work_dir, local_sha)
+    candidates = [
+        sha
+        for sha, entry in ledger["commits"].items()
+        if entry.get("subject") == subject and sha != local_sha
+    ]
+    if not candidates:
+        return None, ""
+    local_patch = commit_patch_id(work_dir, local_sha)
+    if not local_patch:
+        return None, ""
+    matches: list[str] = []
+    for upstream_sha in candidates:
+        if upstream_sha not in patch_cache:
+            patch_cache[upstream_sha] = commit_patch_id(work_dir, upstream_sha)
+        if patch_cache[upstream_sha] == local_patch:
+            matches.append(upstream_sha)
+    if len(matches) == 1:
+        return matches[0], "patch-id"
+    if len(matches) > 1:
+        print(
+            f"warning: {local_sha[:10]} matches multiple ledger commits by patch-id: "
+            + ", ".join(sha[:10] for sha in matches)
+        )
+    return None, ""
+
+
+def sync_applied_commits(
+    work_dir: Path,
+    data_dir: Path,
+    ledger: dict,
+    base: str | None,
+    head: str,
+    run_url: str,
+    dry_run: bool,
+) -> int:
+    resolved_head = resolve_commit(work_dir, head)
+    if not resolved_head:
+        raise RuntimeError(f"head {head} is not available in the audit work repo")
+    head = resolved_head
+    if base and set(base) != {"0"}:
+        base = resolve_commit(work_dir, base) or base
+    base = choose_scan_base(work_dir, ledger, base, head)
+    if base is None:
+        print(f"warning: no usable base; scanning fetched window since {AUDIT_START}")
+    commits = applied_commit_range(work_dir, base, head)
+    print(
+        f"Applied-ledger scan: {len(commits)} non-merge commit(s) in "
+        f"{base or 'window'}..{head}"
+    )
+    detected_at = dt.datetime.now(UTC).isoformat()
+    patch_cache: dict[str, str] = {}
+    updated_dates: set[str] = set()
+    updated = 0
+    for local_sha in commits:
+        upstream_sha, method = match_applied_commit(work_dir, ledger, local_sha, patch_cache)
+        if not upstream_sha:
+            continue
+        entry = ledger["commits"].get(upstream_sha)
+        if entry is None:
+            continue
+        if mark_entry_applied(entry, local_sha, method, detected_at, run_url):
+            updated += 1
+            if entry.get("audit_date"):
+                updated_dates.add(entry["audit_date"])
+            print(
+                f"  {upstream_sha[:10]} <- {local_sha[:10]} ({method}) "
+                f"[{entry.get('decision', '?')}] {entry.get('subject', '')}"
+            )
+    if not updated:
+        print("No applied-ledger updates")
+        return 0
+
+    data_branch = os.environ.get("AUDIT_DATA_BRANCH", DEFAULT_DATA_BRANCH)
+    report_dir = data_dir / "docs" / "upstream-audit" / "reports"
+    report_writes: list[tuple[Path, str]] = []
+    for date_text in sorted(updated_dates):
+        entries = [
+            entry
+            for entry in ledger["commits"].values()
+            if entry.get("audit_date") == date_text
+        ]
+        report_writes.append(
+            (report_dir / f"{date_text}.md", render_report(date_text, entries, data_branch))
+        )
+
+    if dry_run:
+        print(
+            f"Dry run: {updated} ledger entr{'y' if updated == 1 else 'ies'} would be updated"
+        )
+        return updated
+
+    ledger["applied_scan"] = {
+        "last_scanned_commit": head,
+        "last_scanned_at": detected_at,
+        "run_url": run_url,
+    }
+    report_dir.mkdir(parents=True, exist_ok=True)
+    for path, text in report_writes:
+        path.write_text(text, encoding="utf-8")
+    save_ledger(data_dir, ledger)
+    print(f"Updated {updated} ledger entr{'y' if updated == 1 else 'ies'}")
+    return updated
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -881,11 +1197,50 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Only prepare compact batch input; do not call the LLM.",
     )
+    parser.add_argument(
+        "--sync-applied",
+        action="store_true",
+        help="Mark ledger commits applied when they are merged cherry-picks or direct history.",
+    )
+    parser.add_argument(
+        "--base",
+        help="Exclusive base commit for --sync-applied (default: last scanned or fetched window).",
+    )
+    parser.add_argument(
+        "--head",
+        default="refs/remotes/idle/main",
+        help="Inclusive head ref/commit for --sync-applied (default: refs/remotes/idle/main).",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="For --sync-applied: compute updates and reports but do not save them.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str]) -> int:
     args = parse_args(argv)
+    if args.sync_applied:
+        data_dir = Path(args.data_dir).resolve()
+        data_dir.mkdir(parents=True, exist_ok=True)
+        work_dir = (
+            Path(args.work_dir).resolve()
+            if args.work_dir
+            else Path(tempfile.mkdtemp(prefix="upstream-applied-git-"))
+        )
+        ensure_work_repo(work_dir)
+        ledger = load_ledger(data_dir)
+        sync_applied_commits(
+            work_dir,
+            data_dir,
+            ledger,
+            args.base,
+            args.head or "refs/remotes/idle/main",
+            os.environ.get("AUDIT_RUN_URL", ""),
+            args.dry_run,
+        )
+        return 0
     if args.date:
         try:
             audit_date = dt.date.fromisoformat(args.date)

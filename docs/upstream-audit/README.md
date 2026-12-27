@@ -86,12 +86,47 @@ This includes direct `sernseek` commits, merged PR commits, and commits from non
 History status uses a best-effort file-presence heuristic:
 
 - `NOT_APPLIED`: not reachable from IdleStation main
-- `ALREADY_APPLIED`: in history and all changed paths still exist
+- `ALREADY_APPLIED`: in history and all changed paths still exist, or applied as a cherry-pick detected by the applied-ledger workflow
 - `PARTIAL`: some changed paths still exist
 - `REMOVED`: none of the changed paths exist
 - `UNKNOWN`: insufficient information
 
 This is not a proof that the exact patch still exists. The ledger records the method so reviewers know.
+
+## Automatic applied status on main merges
+
+The workflow `.github/workflows/upstream-applied.yml` runs on every push to `main` (and on manual `workflow_dispatch`). It never edits source code, never merges upstream, and never calls the model. It only updates the audit ledger on `automation/upstream-audit`.
+
+For each non-merge commit in the scanned range it checks:
+
+1. **direct history** — the commit SHA itself is in the ledger;
+2. **`cherry-pick -x` marker** — the commit message contains `cherry picked from commit <sha>`;
+3. **patch-id** — same subject as a ledger commit and identical `git patch-id --stable` diff.
+
+On a match the ledger entry gets an `applied` object:
+
+```json
+"applied": {
+  "status": "APPLIED",
+  "local_commit": "<IdleStation commit SHA>",
+  "local_commit_short": "<10 chars>",
+  "method": "cherry-pick-x|patch-id|direct-history",
+  "detected_at": "<UTC ISO time>",
+  "run_url": "<Actions run URL>"
+}
+```
+
+It also sets `history_status` to `ALREADY_APPLIED`, records the detection in `history_status_method`, and refreshes the affected daily report. `ledger.applied_scan` stores the last scanned head so a later run can catch up after a canceled push. Re-auditing a commit (`force`) preserves an existing `applied` record instead of overwriting it with the file-presence heuristic.
+
+A normal `git cherry-pick -x <sha>` is detected by marker even when the patch was adjusted during conflict resolution. A plain cherry-pick (no `-x`) is detected when the subject and patch-id still match upstream; if the patch or subject was changed, mark it manually or re-run `workflow_dispatch` after review. Squash merges with a new message and rewritten patch are not detected automatically.
+
+Manual use:
+
+- `base` (exclusive): start commit; leave empty to scan the fetched window since the audit start, or the workflow uses the last scanned head when available
+- `head`: end commit/ref; leave empty for `refs/remotes/idle/main`
+- `dry_run`: compute without pushing the ledger branch
+
+The workflow shares the `upstream-audit` concurrency group with the daily audit, so ledger pushes are serialized.
 
 ## Decisions
 
