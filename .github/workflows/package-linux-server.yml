@@ -314,6 +314,10 @@ jobs:
           bucket="${{ secrets.R2_BUCKET }}"
           short="${{ steps.deps.outputs.short }}"
 
+          # 先去掉 secret 里可能的空白/引号（复制粘贴常见）
+          endpoint="$(printf '%s' "$endpoint" | xargs 2>/dev/null || true)"
+          bucket="$(printf '%s' "$bucket" | xargs 2>/dev/null || true)"
+
           check_nonempty() {
             if [ -z "$2" ]; then
               echo "::error title=Missing secret::$1 is empty — set it in Settings → Secrets and variables → Actions"; exit 1
@@ -332,8 +336,15 @@ jobs:
             */*) echo "::error title=Bad R2_BUCKET::must be just the bucket name, got: $bucket"; exit 1 ;;
           esac
 
+          host="$(printf '%s' "$endpoint" | sed -E 's#^https?://##; s#/.*$##')"
+          echo "R2 endpoint host: $host"
+          echo "R2 bucket: $bucket"
+          if ! getent hosts "$host" >/dev/null 2>&1; then
+            echo "::error title=R2 DNS failed::cannot resolve $host — check R2_ENDPOINT (should be https://<account_id>.r2.cloudflarestorage.com)"
+            exit 1
+          fi
+
           aws --version > aws-ver.log 2>&1; cat aws-ver.log
-          echo "endpoint host: $(printf '%s' "$endpoint" | sed -E 's#(https?://)[^/]+#\1***#')  bucket: $bucket"
 
           upload() {
             echo "+ aws $*"

@@ -1,0 +1,97 @@
+name: R2 smoke test (Idle13)
+
+# 手动触发，只验证 R2 secrets / 端点 DNS / 桶 / 上传 / 公开域 / RSC 的纯 HTTP 域
+# 不编译、不打包，几秒到几十秒跑完。改完 R2 secrets 先跑这个，别直接跑整条打包流水线。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r2-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+    steps:
+      - name: Check R2 secrets, DNS, bucket, upload, public URLs
+        shell: bash
+        run: |
+          set -uo pipefail
+          endpoint="${{ secrets.R2_ENDPOINT }}"
+          bucket="${{ secrets.R2_BUCKET }}"
+          pub="${{ secrets.R2_PUBLIC_BASE }}"
+          rscbase="${{ secrets.R2_RSC_BASE }}"
+
+          for v in endpoint bucket pub rscbase; do
+            val="${!v}"
+            if [ -z "$val" ]; then
+              echo "::error title=Missing secret::\$$v is empty"; exit 1
+            fi
+          done
+
+          # 去掉复制粘贴可能带的空白 / 引号
+          endpoint="$(printf '%s' "$endpoint" | xargs 2>/dev/null || true)"
+          bucket="$(printf '%s' "$bucket" | xargs 2>/dev/null || true)"
+          pub="$(printf '%s' "$pub" | xargs 2>/dev/null || true)"; pub="${pub%/}"
+          rscbase="$(printf '%s' "$rscbase" | xargs 2>/dev/null || true)"; rscbase="${rscbase%/}"
+
+          case "$endpoint" in
+            http://*|https://*) ;;
+            *) endpoint="https://$endpoint" ;;
+          esac
+          endpoint="${endpoint%/}"
+          case "$bucket" in
+            */*) echo "::error title=Bad bucket::must be just the name, got $bucket"; exit 1 ;;
+          esac
+
+          host="$(printf '%s' "$endpoint" | sed -E 's#^https?://##; s#/.*$##')"
+          echo "endpoint host: $host"
+          echo "bucket: $bucket"
+          echo "public base: $pub"
+          echo "rsc base: $rscbase"
+
+          if ! getent hosts "$host" >/dev/null 2>&1; then
+            echo "::error title=DNS failed::cannot resolve $host — R2_ENDPOINT should be https://<account_id>.r2.cloudflarestorage.com"
+            exit 1
+          fi
+
+          aws --version
+          echo "--- head-bucket ---"
+          if ! aws s3api head-bucket --bucket "$bucket" --endpoint-url "$endpoint" > head.log 2>&1; then
+            cat head.log
+            tail -10 head.log | while IFS= read -r l; do [ -n "$l" ] && echo "::error title=head-bucket failed::${l:0:800}"; done
+            exit 1
+          fi
+          echo "head-bucket OK"
+
+          echo "--- upload smoke file ---"
+          echo "r2 smoke $(date -u +%FT%TZ)" > smoke.txt
+          if ! aws s3 cp smoke.txt "s3://$bucket/idle13/smoke/smoke.txt" --endpoint-url "$endpoint" > up.log 2>&1; then
+            cat up.log
+            tail -10 up.log | while IFS= read -r l; do [ -n "$l" ] && echo "::error title=upload failed::${l:0:800}"; done
+            exit 1
+          fi
+          cat up.log
+          echo "upload OK"
+
+          echo "--- read back via HTTPS public base ---"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$pub/idle13/smoke/smoke.txt")
+          echo "GET $pub/idle13/smoke/smoke.txt -> $code"
+          [ "$code" = "200" ] || { echo "::error title=public base failed::got HTTP $code from $pub"; exit 1; }
+
+          echo "--- RSC base must be plain HTTP (no redirect) ---"
+          rcode=$(curl -s -o /dev/null -w '%{http_code}' "$rscbase/idle13/smoke/smoke.txt")
+          echo "GET $rscbase/idle13/smoke/smoke.txt -> $rcode"
+          case "$rcode" in
+            301|302|303|307|308)
+              echo "::error title=RSC base redirects::HTTP $rcode — BYOND cannot follow HTTPS redirects; R2_RSC_BASE must serve plain HTTP"
+              exit 1 ;;
+          esac
+
+          echo "R2 smoke test OK"
