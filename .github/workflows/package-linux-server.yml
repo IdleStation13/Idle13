@@ -25,6 +25,8 @@ name: Package Linux server (Idle Station)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:

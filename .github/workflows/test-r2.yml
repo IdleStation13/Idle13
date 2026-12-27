@@ -5,6 +5,10 @@ name: R2 smoke test (Idle13)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/test-r2.yml'
 
 permissions:
   contents: read
