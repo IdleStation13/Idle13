@@ -322,6 +322,16 @@ jobs:
           check_nonempty R2_ENDPOINT "$endpoint"
           check_nonempty R2_BUCKET "$bucket"
 
+          # 容忍 R2_ENDPOINT 忘写 scheme / 末尾带斜杠；bucket 只接受纯桶名
+          case "$endpoint" in
+            http://*|https://*) ;;
+            *) echo "NOTE: R2_ENDPOINT has no scheme, assuming https://"; endpoint="https://$endpoint" ;;
+          esac
+          endpoint="${endpoint%/}"
+          case "$bucket" in
+            */*) echo "::error title=Bad R2_BUCKET::must be just the bucket name, got: $bucket"; exit 1 ;;
+          esac
+
           aws --version > aws-ver.log 2>&1; cat aws-ver.log
           echo "endpoint host: $(printf '%s' "$endpoint" | sed -E 's#(https?://)[^/]+#\1***#')  bucket: $bucket"
 
