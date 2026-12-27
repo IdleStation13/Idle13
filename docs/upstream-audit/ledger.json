@@ -21418,12 +21418,20 @@
           "note": "通用外观/高度缩放修复，与 TianGuan lore 无关。"
         }
       ],
-      "history_status": "NOT_APPLIED",
-      "history_status_method": "commit is not reachable from IdleStation main",
+      "history_status": "ALREADY_APPLIED",
+      "history_status_method": "cherry-pick applied in IdleStation main as fa5ab17292 (cherry-pick-x)",
       "model": "deepseek-v4.1-flash",
       "audited_at": "2026-12-27T04:57:01.851890+00:00",
       "batch": 5,
-      "diff_truncated": false
+      "diff_truncated": false,
+      "applied": {
+        "status": "APPLIED",
+        "local_commit": "fa5ab172921f25130f14461ba01fc41ecae46e7a",
+        "local_commit_short": "fa5ab17292",
+        "method": "cherry-pick-x",
+        "detected_at": "2026-12-27T19:53:04.120919+00:00",
+        "run_url": "https://github.com/IdleStation13/Idle13/actions/runs/52162667052"
+      }
     }
   },
   "audited_dates": {
@@ -21971,5 +21979,10 @@
         "total_tokens": 72997
       }
     }
+  },
+  "applied_scan": {
+    "last_scanned_commit": "24a6d288981d3be6c3cea15e411f6952e03045b6",
+    "last_scanned_at": "2026-12-27T19:53:04.120919+00:00",
+    "run_url": "https://github.com/IdleStation13/Idle13/actions/runs/52162667052"
   }
 }
