@@ -1,6 +1,6 @@
 # NOTICE
 
-Idle Station (`Idle13`) is an independent community fork of the Space Station 13 **BYOND 13** codebase. It is not affiliated with, sponsored by, or endorsed by TianGuan13, SPLURT, Bubberstation, Skyrat, /tg/station, or any other upstream project. Idle Station has its own lore and rules; TianGuan13 is a code lineage, not Idle Station's setting.
+Idle Station (`Idle13`) is a /tg/station branch independently maintained by the community. It is not affiliated with, sponsored by, or endorsed by TianGuan13, SPLURT, Bubberstation, Skyrat, /tg/station, or any other upstream project. Idle Station has its own lore and rules; TianGuan13 is a code lineage, not Idle Station's setting.
 
 ## License summary
 
@@ -25,7 +25,7 @@ For a deployed build, publish the exact commit or tag used to build it together 
 
 ## Upstream lineage and attribution
 
-Idle Station is based on TianGuan13's BYOND 13 line. The broader lineage is:
+Idle Station's code is based on TianGuan13's Space Station 13 codebase. The broader lineage is:
 
 ```text
 /tg/station

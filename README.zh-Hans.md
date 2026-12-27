@@ -4,7 +4,7 @@
 
 # Idle Station
 
-**一个由社区独立维护、正在建立自身 lore 与规则的 BYOND 13 分支。**
+**一个由社区独立维护、正在建立自身 lore 与规则的 /tg/station 分支。**
 
 [English](README.md) | **简体中文**
 
@@ -16,17 +16,17 @@
 |---|---|
 | 项目名 | Idle Station（`Idle13`） |
 | 仓库 | [`IdleStation13/Idle13`](https://github.com/IdleStation13/Idle13) |
-| 基础 | 天关13（TianGuan13）的 BYOND 13 线（仅代码谱系） |
+| 基础 | 天关13（TianGuan13）的 Space Station 13 代码库（仅代码谱系） |
 | 设定 | Idle Station 自己的 lore 与规则；天关13 的 lore 将被完全移除 |
-| 运行时 | 原版 BYOND 13（目标版本：516.1693）；**不使用 dmrun** |
+| 运行时 | 原版 BYOND（目标版本：516.1693）；**不使用 dmrun** |
 | 内容 | **游戏内 ERP-free**；仍有上游代码/资源残留；严格 SFW 清理列入后续待办 |
 | 许可 | 代码 AGPL-3.0；资源 CC-BY-SA 3.0（部分为 CC-BY-NC-SA 3.0） |
-| 隶属 | 独立维护；与天关13 完全切割；不是天关官方项目 |
+| 隶属 | 由社区独立维护的 /tg/station 分支；与天关13 完全切割；不是天关官方项目 |
 | 状态 | 预发布 / 清理阶段 |
 
 ## Idle Station 是什么？
 
-Idle Station 是一个由社区独立维护的 Space Station 13 **BYOND 13** 分支。它从天关13（TianGuan13）的 13 代码库出发；天关13 是 SPLURT 的中文下游，并移除了显式 ERP 代码。成立背景是：天关13 已宣布关闭其 13 服务器，并将开发重心转向 **13.5 / dmrun**。Idle Station 希望在原版 BYOND 上保留一个 13 代码库。
+Idle Station 是一个由社区独立维护、正在建立自身 lore 与规则的 /tg/station 分支。它的当前代码从天关13（TianGuan13）的 Space Station 13 代码库出发；天关13 是 SPLURT 的中文下游，并移除了显式 ERP 代码。成立背景是：天关13 已宣布关闭其 13 服务器，并将开发重心转向 **13.5 / dmrun**。Idle Station 希望在原版 BYOND 上保留一个 Space Station 13 代码库。
 
 Idle Station 与天关13 是**完全切割**的关系，而不是改名后的延续。这不仅仅是移除只服务于 13.5 的 dmrun 集成，以及天关专属身份、赞助和品牌元素：天关13 的 lore 将被完全移除，Idle Station 将拥有自己的 lore 与规则。对于来自天关13 的内容，本项目**选择性保留**，而不是整体继承——玩法改动、修复和中文界面只在与 Idle Station 自身的设计、内容边界和审核规则相符时才保留。权威的保留标准写在 [AGENTS.md](AGENTS.md)。目标是提供一个稳定、可自托管、仍可接受经审核上游修复的 13 代码库。
 
@@ -34,7 +34,7 @@ Idle Station **不是**天关13 的官方继任项目。它由独立维护者维
 
 ## 为什么保留 13？
 
-13 线稳定、熟悉，仍有活跃玩家。13.5 / dmrun 正在积极开发中，目前不适合我们的上线需求。这不是对 13.5 的否定：想玩 13.5 的玩家请使用上游项目。本分支明确以原版 BYOND 13 为目标，不支持 dmrun。
+13 线稳定、熟悉，仍有活跃玩家。13.5 / dmrun 正在积极开发中，目前不适合我们的上线需求。这不是对 13.5 的否定：想玩 13.5 的玩家请使用上游项目。本分支明确以原版 BYOND 为目标，不支持 dmrun。
 
 感谢天关团队及其贡献者在 13 线上的工作，也祝 13.5 顺利。这份致谢针对代码及其作者，不代表 Idle Station 延续天关13 的 lore、设定或身份。
 
@@ -68,7 +68,7 @@ Idle Station 独立维护，与以下项目或其维护者**没有隶属、赞�
 | [Bubberstation](https://github.com/Bubberstation/Bubberstation) | TG 系代码库，SPLURT 的父代码库。 |
 | [SPLURT-Station/S.P.L.U.R.T-tg](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg) | Bubberstation 的 18+ 下游；天关13 的直接上游，也是许多后续分支代码、内容和系统的来源。 |
 | [TianguanStation/Tianguan13](https://github.com/TianguanStation/Tianguan13) | 天关13，SPLURT 的中文下游；移除显式 ERP，加入天关模块。它是 Idle Station 的直接**代码基础**；其 lore、设定与身份不会被延续。 |
-| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | 本仓库：独立分支；选择性保留经审核的天关13 玩法与本地化工作，同时正在完成与天关13 lore、身份和规则的完全切割。 |
+| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | 本仓库：由社区独立维护的 /tg/station 分支；选择性保留经审核的天关13 玩法与本地化工作，同时正在完成与天关13 lore、身份和规则的完全切割。 |
 
 SPLURT 和 SPLURT-zh 是两个不同的项目：**SPLURT 是上游代码库，SPLURT-zh 是天关13 的专门中文翻译分支**。SPLURT-zh 不是天关13 的父项目，也不是 Idle Station 的祖先。SPLURT-zh 同时从 `sernseek/Bubberstation` 移植中文运行时、工具和译文。
 
@@ -82,7 +82,7 @@ SPLURT 是 18+ 代码库，包含显式成人内容。Idle Station **不直接�
 
 | 方面 | Idle Station 的决定 |
 |---|---|
-| 运行时 | 原版 BYOND 13；不使用 dmrun、不支持 13.5。 |
+| 运行时 | 原版 BYOND；不使用 dmrun、不支持 13.5。 |
 | 玩法与本地化 | 按 [AGENTS.md](AGENTS.md) 中的保留标准，选择性保留天关13 的玩法改动、修复和中文界面；不整体继承天关13 内容。 |
 | Lore 与规则 | Idle Station 将拥有自己的 lore 与规则；天关13 的 lore 将作为完全切割的一部分被完全移除。 |
 | 品牌与身份 | 使用 Idle Station 自己的名称和字标；移除天关赞助者限定配装门槛（符合条件的配装对所有玩家开放）、天关专属玩偶、蓝红球私人宠物、活动奖品、TianGuan Star 显示、标题页天关 wiki/爱发电链接、天关 logo、指南浏览器外链。 |
@@ -107,7 +107,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 ### Phase 0 — 仓库与历史
 
 - [x] 创建独立组织和仓库。
-- [x] 基于天关13 的 13 线建立 fork，并保留完整上游历史。
+- [x] 基于天关13 的 Space Station 13 代码线建立 /tg/station 分支，并保留完整上游历史。
 
 ### v0.1 — 清理 13 核心
 
@@ -155,7 +155,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 
 ## 开发与构建
 
-- **运行时目标：** 原版 BYOND 13，目前目标版本 **BYOND 516.1693**。
+- **运行时目标：** 原版 BYOND，目前目标版本 **BYOND 516.1693**。
 - **入口：** `tgstation.dme`。
 - **构建工具链：** 原版 DreamMaker / 项目构建脚本。不需要也不支持 dmrun。
 - **中文本地化：** 运行时在 `modular_zh/modules/i18n/`，译文在 `strings/i18n/`，工具在 `tools/i18n/`。
@@ -205,7 +205,7 @@ Idle Station 建立在许多上游项目和贡献者的工作之上：
 
 本项目处于清理阶段。大改动请先开 issue。
 
-- `main` 保持在原版 BYOND 13 上；不要加入 dmrun 或 13.5 专用代码。
+- `main` 保持在原版 BYOND 上；不要加入 dmrun 或 13.5 专用代码。
 - 不要新增成人内容。
 - 不要直接合并 SPLURT 或 SPLURT-zh；回移必须经过审核，并遵守当前内容边界。
 - 代码贡献按 AGPL-3.0 接受；资源贡献必须许可兼容并正确署名。

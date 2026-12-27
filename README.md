@@ -4,7 +4,7 @@
 
 # Idle Station
 
-**An independent, community-maintained BYOND 13 fork, building its own lore and rules.**
+**A /tg/station branch independently maintained by the community, building its own lore and rules.**
 
 **English** | [简体中文](README.zh-Hans.md)
 
@@ -16,17 +16,17 @@
 |---|---|
 | Project | Idle Station (`Idle13`) |
 | Repository | [`IdleStation13/Idle13`](https://github.com/IdleStation13/Idle13) |
-| Base | TianGuan13's BYOND 13 line (code lineage only) |
+| Base | TianGuan13's Space Station 13 codebase (code lineage only) |
 | Setting | Idle Station's own lore and rules; TianGuan13's lore will be removed completely |
-| Runtime | Stock BYOND 13 (target: 516.1693); **no dmrun** |
+| Runtime | Stock BYOND (target: 516.1693); **no dmrun** |
 | Content | **ERP-free gameplay**; residual upstream code/assets remain; strict SFW cleanup is backlog |
 | License | AGPL-3.0 code; CC-BY-SA 3.0 assets (some CC-BY-NC-SA 3.0) |
-| Affiliation | Independent; complete split from TianGuan13; not an official TianGuan project |
+| Affiliation | Independently community-maintained /tg/station branch; complete split from TianGuan13; not an official TianGuan project |
 | Status | Pre-release / cleanup in progress |
 
 ## What is Idle Station?
 
-Idle Station is a community-maintained, independent fork of the Space Station 13 **BYOND 13** line. Its starting point is the 13 codebase of **TianGuan13**, a Chinese downstream of SPLURT that removed explicit ERP code. It exists because TianGuan13 has announced the closure of its 13 server and a move to **13.5 / dmrun**; Idle Station keeps a 13 codebase alive on stock BYOND.
+Idle Station is a /tg/station branch independently maintained by the community, and is building its own lore and rules. Its current code starts from the Space Station 13 codebase of **TianGuan13**, a Chinese downstream of SPLURT that removed explicit ERP code. It exists because TianGuan13 has announced the closure of its 13 server and a move to **13.5 / dmrun**; Idle Station keeps a Space Station 13 codebase alive on stock BYOND.
 
 Idle Station is a **complete split** from TianGuan13, not a renamed continuation. This means more than removing the 13.5-only dmrun integration and TianGuan-specific identity, sponsorship, and brand elements: TianGuan13's lore will be removed completely, and Idle Station will have its own lore and rules. TianGuan13-derived content is retained **selectively**, not wholesale — gameplay changes, fixes, and Chinese localization are kept only where they fit Idle Station's own design, content boundary, and review rules. The authoritative retention criteria are documented in [AGENTS.md](AGENTS.md). The goal is a stable, self-hostable 13 codebase that can still receive reviewed upstream fixes.
 
@@ -34,7 +34,7 @@ Idle Station is **not** an official successor to TianGuan13. It is independently
 
 ## Why keep 13?
 
-The 13 line is stable, familiar, and still has an active player base. 13.5 / dmrun is under active development and is not currently suitable for our production needs. This is not a judgment on 13.5: if you want to run 13.5, use the upstream project. This branch deliberately targets stock BYOND 13 and does not support dmrun.
+The 13 line is stable, familiar, and still has an active player base. 13.5 / dmrun is under active development and is not currently suitable for our production needs. This is not a judgment on 13.5: if you want to run 13.5, use the upstream project. This branch deliberately targets stock BYOND and does not support dmrun.
 
 We are grateful to the TianGuan team and its contributors for their work on the 13 line, and we wish them success with 13.5. This credit covers code and its authors; it does not mean that Idle Station continues TianGuan13's lore, setting, or identity.
 
@@ -50,7 +50,7 @@ Idle Station is independently maintained. It is **not** maintained, sponsored, o
 
 The names *TianGuan*, *SPLURT*, *Bubberstation*, *Skyrat*, and */tg/station* are used only to describe lineage and give credit. We do not use upstream logos as our identity and do not imply endorsement.
 
-The upstream projects are not responsible for this fork. Please report Idle Station bugs and support requests here, not to upstream maintainers. If a problem also exists in upstream, report it there separately.
+The upstream projects are not responsible for this branch. Please report Idle Station bugs and support requests here, not to upstream maintainers. If a problem also exists in upstream, report it there separately.
 
 ## Upstream lineage
 
@@ -68,7 +68,7 @@ The upstream projects are not responsible for this fork. Please report Idle Stat
 | [Bubberstation](https://github.com/Bubberstation/Bubberstation) | A TG-derived codebase; the parent codebase of SPLURT. |
 | [SPLURT-Station/S.P.L.U.R.T-tg](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg) | 18+ downstream of Bubberstation; the direct upstream of TianGuan13 and the source of much of the code, content, and systems found in later forks. |
 | [TianguanStation/Tianguan13](https://github.com/TianguanStation/Tianguan13) | TianGuan13, a Chinese downstream of SPLURT. It removes explicit ERP and adds TianGuan modular content. It is the direct **code base** of Idle Station; its lore, setting, and identity are not carried forward. |
-| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | This repository: an independent fork that selectively retains reviewed TianGuan13-derived gameplay and localization work and is completing a full split from TianGuan13's lore, identity, and rules. |
+| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | This repository: a community-maintained /tg/station branch that selectively retains reviewed TianGuan13-derived gameplay and localization work and is completing a full split from TianGuan13's lore, identity, and rules. |
 
 SPLURT and SPLURT-zh are different projects: **SPLURT is the upstream codebase, while SPLURT-zh is TianGuan13's dedicated Chinese translation branch**. SPLURT-zh is not the parent of TianGuan13 and not an ancestor of Idle Station. It also ports Chinese runtime, tools, and translations from `sernseek/Bubberstation`.
 
@@ -76,13 +76,13 @@ SPLURT is an 18+ codebase and contains explicit adult content. Idle Station does
 
 The complete upstream Git history is preserved for attribution and synchronization. History is not rewritten.
 
-## What this fork changes
+## What this branch changes
 
 The following summarizes the v0.1 cleanup target and the longer-term full split. Cleanup is still in progress.
 
 | Area | Idle Station |
 |---|---|
-| Runtime | Stock BYOND 13. No dmrun, no 13.5 runtime. |
+| Runtime | Stock BYOND. No dmrun, no 13.5 runtime. |
 | Gameplay and localization | Selectively retain TianGuan13-derived gameplay changes, fixes, and Chinese localization that meet the retention criteria in [AGENTS.md](AGENTS.md). Do not carry over TianGuan13 content wholesale. |
 | Lore and rules | Idle Station will have its own lore and rules. TianGuan13's lore will be removed completely as part of the full split. |
 | Branding and identity | Use Idle Station branding. Remove TianGuan sponsor-only loadout restrictions (eligible items become available to everyone), remove TianGuan-exclusive plushies, the Lanhongqiu private pet, and event prizes, and remove TianGuan Star display, title-page wiki/Afdian links, TianGuan logo, and guide-browser links. |
@@ -155,7 +155,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 
 ## Development
 
-- **Runtime target:** stock BYOND 13, currently targeting **BYOND 516.1693**.
+- **Runtime target:** stock BYOND, currently targeting **BYOND 516.1693**.
 - **Entry point:** `tgstation.dme`.
 - **Build toolchain:** stock DreamMaker / the project build scripts. dmrun is not required and is not supported.
 - **Chinese localization:** runtime in `modular_zh/modules/i18n/`, translations in `strings/i18n/`, tooling in `tools/i18n/`.
@@ -172,7 +172,7 @@ This repository is a downstream of AGPL-licensed code. It must remain license-co
 | Game code | **GNU AGPL-3.0**. Code predating the upstream's 2014 license boundary is under **GPLv3**. See [`LICENSE`](LICENSE) and [`GPLv3.txt`](GPLv3.txt). |
 | Art, icons, sounds, and other assets | **CC-BY-SA 3.0** unless otherwise noted. Some assets may be **CC-BY-NC-SA 3.0**; those restrict commercial use. |
 | TGS DMAPI | MIT, as stated in the upstream files. |
-| `sernseek/dmrun` | MIT. This fork does not use or ship the dmrun runtime. |
+| `sernseek/dmrun` | MIT. This branch does not use or ship the dmrun runtime. |
 | New contributions | Code under AGPL-3.0; assets under a compatible CC-BY-SA/CC-BY-NC-SA license with proper attribution. |
 
 Important obligations:
@@ -205,7 +205,7 @@ Upstream names and logos remain the property of their respective owners and are 
 
 This project is in its cleanup phase. For large changes, please open an issue first.
 
-- Keep `main` on stock BYOND 13. Do not add dmrun or 13.5-only code.
+- Keep `main` on stock BYOND. Do not add dmrun or 13.5-only code.
 - Do not add new adult content.
 - Do not merge SPLURT or SPLURT-zh directly. Backports must be reviewed and must respect the current content boundary.
 - Code contributions are accepted under AGPL-3.0. Asset contributions must be license-compatible and properly credited.
