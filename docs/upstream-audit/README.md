@@ -141,23 +141,30 @@ Pages:
 
 The site is generated from `ledger.json`, not from the Markdown reports or GitHub Issues. Issues stay the historical audit snapshot; Pages reflects current applied status, so a commit cherry-picked after its audit day still shows as applied on that day's page.
 
-The workflow triggers when **Upstream Audit** or **Upstream Applied Ledger** completes (`workflow_run`, because `GITHUB_TOKEN` pushes to the automation branch do not trigger `push` workflows), on manual `workflow_dispatch`, and on a 6-hour safety schedule. The repository Pages source is configured as **GitHub Actions**.
+The workflow triggers when **Upstream Audit**, **Upstream Applied Ledger**, or **Upstream Audit Handled** completes (`workflow_run`, because `GITHUB_TOKEN` pushes to the automation branch do not trigger `push` workflows), on manual `workflow_dispatch`, and on a 6-hour safety schedule. The repository Pages source is configured as **GitHub Actions**.
 
-## Automatic issue closure
+## Automatic issue closure and handled markers
 
-`.github/workflows/upstream-issues.yml` runs after **Upstream Audit** or **Upstream Applied Ledger** completes, on manual `workflow_dispatch`, and on a 6-hour safety schedule. It reads the ledger, matches issues titled `[上游审计] YYYY-MM-DD`, and applies the day rule in `tools/upstream-audit/day_status.py`.
+`.github/workflows/upstream-issues.yml` runs after **Upstream Audit**, **Upstream Applied Ledger**, or **Upstream Audit Handled** completes, on manual `workflow_dispatch`, and on a 6-hour safety schedule. It reads the ledger, matches issues titled `[上游审计] YYYY-MM-DD`, and applies the day rule in `tools/upstream-audit/day_status.py`.
 
-A day is auto-closable when **every commit in that day is done** (`history_status` is `ALREADY_APPLIED` or the entry has an `applied` cherry-pick record), regardless of decision, **or** when every commit in the day is `REMOVE` (even if unapplied, because REMOVE commits are not meant to be backported):
+Audit days before **2026-12-26** are inherited TianGuan history. Their `history_status` heuristic (`ALREADY_APPLIED` / `PARTIAL` / `REMOVED`) is not evidence that the Idle Station project handled them.
 
-- only `KEEP` and all applied → close
-- `KEEP` + `KEEP_FLAG`: stay open until all `KEEP_FLAG` commits are also applied, then close
-- with `REMOVE` or `REVIEW`: all of those commits must also be applied before close
-- all `REMOVE` → close even when unapplied
-- any other unapplied commit → stay open; the day page lists the unapplied counts by decision
+Completion rules:
 
-When the rule matches, the bot closes the issue with `state_reason=completed` and a short comment linking to the day page. Closed issues are not reopened automatically. Days that do not match the rule are left for manual closing.
+- An explicit `handled` marker (`status=DONE`) makes **any commit done on any date, regardless of decision**. It is the final "tested and accepted, unlikely to change again" marker and is preserved across re-audits.
+- Otherwise a `KEEP` commit is auto-done only when `history_status=ALREADY_APPLIED` (or it has an `applied` record). A `KEEP` with `PARTIAL` / `REMOVED` is not auto-done.
+- `KEEP_FLAG` / `REMOVE` / `REVIEW` require the explicit `handled` marker, even after a 2026-12-26 backport (an `applied` record alone is not final completion).
+- A day whose commits are **all `REMOVE`** closes even without markers, because REMOVE commits are not meant to be backported.
+- Otherwise the day closes only when **every commit is done**.
 
-The Pages index has an `Issue` column and each day page shows the auto-close result and reasons. The shared rule lives in `tools/upstream-audit/day_status.py`.
+Handled marker usage:
+
+- On that day's audit issue, comment: `/handled <sha-prefix> [DONE] [note]` (requires write access to the repository). Example: `/handled ff5c6fb9 DONE`.
+- Or run **Upstream Audit Handled** manually with `sha` and optional `note` inputs.
+- The marker is stored in the ledger entry as `handled: {status, by, via, at, note, run_url}`, refreshes the daily report, triggers Pages/Issues workflows, and the bot replies on the issue comment.
+- Pages shows it as `已处理 · 测试通过`. A non-KEEP commit that was backported but not marked is shown as `已回移 · 待处理标记` and does not count as final completion.
+
+When the rule matches, the bot closes the issue with `state_reason=completed` and a short comment linking to the day page. Days that do not match the rule are left for manual closing; previously closed issues are not automatically reopened.
 
 ## Decisions
 

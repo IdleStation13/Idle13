@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from day_status import day_status, is_done  # noqa: E402
+from day_status import day_status, is_done, is_handled  # noqa: E402
 
 UPSTREAM_REPO = "TianguanStation/Tianguan13"
 DEFAULT_REPO = "IdleStation13/Idle13"
@@ -114,21 +114,43 @@ def decision_badge(decision: str) -> str:
 
 
 def status_key(entry: dict) -> str:
+    if is_handled(entry):
+        return "handled"
     if isinstance(entry.get("applied"), dict):
         return "applied"
     return str(entry.get("history_status") or "UNKNOWN")
 
 
 def status_badge(entry: dict) -> str:
+    decision = str(entry.get("decision") or "REVIEW")
     applied = entry.get("applied")
     hs = str(entry.get("history_status") or "UNKNOWN")
     method = esc(entry.get("history_status_method") or "")
+    if is_handled(entry):
+        handled = entry.get("handled") or {}
+        by = handled.get("by") or ""
+        note = handled.get("note") or ""
+        extra = f" · 标记 {esc(by)}" + (f"（{esc(note)}）" if note else "")
+        return (
+            '<span class="badge badge-done">已处理 · 测试通过</span> '
+            f'<span class="muted">{esc(hs)} · {method}{extra}</span>'
+        )
     if isinstance(applied, dict):
         local = applied.get("local_commit_short") or str(applied.get("local_commit") or "")[:10]
         verb = esc(applied.get("method") or "")
+        if decision == "KEEP":
+            return (
+                '<span class="badge badge-done">已应用 · 回移</span> '
+                f'<span class="muted">本地 <code>{esc(local)}</code> · {verb}</span>'
+            )
         return (
-            '<span class="badge badge-done">已应用 · 回移</span> '
+            '<span class="badge badge-warn">已回移 · 待处理标记</span> '
             f'<span class="muted">本地 <code>{esc(local)}</code> · {verb}</span>'
+        )
+    if decision != "KEEP":
+        return (
+            '<span class="badge badge-warn">未标记处理</span> '
+            f'<span class="muted">{esc(hs)} · {method}</span>'
         )
     label, cls = STATUS_LABELS.get(hs, (hs, "pending"))
     suffix = f' <span class="muted">{esc(hs)} · {method}</span>' if method else f' <span class="muted">{esc(hs)}</span>'
@@ -323,6 +345,7 @@ def render_index(
     decisions = Counter(str(e.get("decision") or "REVIEW") for e in entries)
     done = sum(1 for e in entries if is_done(e))
     explicit = sum(1 for e in entries if isinstance(e.get("applied"), dict))
+    handled_count = sum(1 for e in entries if is_handled(e))
     by_date: dict[str, list[dict]] = defaultdict(list)
     for entry in entries:
         by_date[str(entry.get("audit_date") or "unknown")].append(entry)
@@ -363,7 +386,7 @@ def render_index(
             "<tr>"
             f'<td><a href="days/{esc(date)}.html">{esc(date)}</a></td>'
             f'<td>{evaluation["total"]}</td><td>{evaluation["done"]}</td>'
-            f'<td>{evaluation["applied"]}</td><td>{evaluation["pending"]}</td>'
+            f'<td>{evaluation["applied"]}</td><td>{evaluation["handled"]}</td><td>{evaluation["pending"]}</td>'
             f'<td>{d_decisions.get("KEEP", 0)}</td><td>{d_decisions.get("REMOVE", 0)}</td>'
             f'<td>{d_decisions.get("KEEP_FLAG", 0)}</td><td>{d_decisions.get("REVIEW", 0)}</td>'
             f'<td title="{esc(reasons)}">{issue_badge}</td>'
@@ -371,7 +394,7 @@ def render_index(
         )
     days_table = (
         '<div class="panel"><table><thead><tr>'
-        "<th>审计日</th><th>提交</th><th>已应用</th><th>自动回移</th><th>待处理</th>"
+        "<th>审计日</th><th>提交</th><th>已完成</th><th>自动回移</th><th>显式标记</th><th>未完成</th>"
         "<th>KEEP</th><th>REMOVE</th><th>KEEP_FLAG</th><th>REVIEW</th><th>Issue</th>"
         "</tr></thead><tbody>" + "".join(day_rows) + "</tbody></table></div>"
         if day_rows
@@ -418,15 +441,16 @@ def render_index(
 </p>
 {cards([
     (str(total), "提交总数"),
-    (str(done), "已应用"),
-    (str(explicit), "其中自动回移"),
-    (str(total - done), "待处理"),
+    (str(done), "已完成"),
+    (str(explicit), "自动回移"),
+    (str(handled_count), "显式标记"),
+    (str(total - done), "未完成"),
     (str(len(dates)), "审计日数"),
 ])}
 <h2>结论分布</h2>
 <div class="panel">
 {decision_bars(decisions, total)}
-<p class="muted">“已应用” = 台账 history_status 为 ALREADY_APPLIED，或已有 applied 自动回移记录；“待处理”为其余状态（包含 REMOVE / REVIEW 等，不等于都可以直接 cherry-pick）。</p>
+<p class="muted">“已完成” = KEEP 的 history_status 为 ALREADY_APPLIED 或有 applied 回移记录，或任意提交带有显式 handled=DONE 标记；KEEP_FLAG / REMOVE / REVIEW 即使有回移记录也必须显式标记后才算最终完成。全 REMOVE 的日期即使未应用也会关闭。</p>
 </div>
 <h2>每日审计</h2>
 {days_table}
@@ -450,9 +474,10 @@ def render_day(
     cards_html = cards(
         [
             (str(evaluation["total"]), "当日提交"),
-            (str(evaluation["done"]), "已应用"),
+            (str(evaluation["done"]), "已完成"),
             (str(evaluation["applied"]), "自动回移"),
-            (str(evaluation["pending"]), "待处理"),
+            (str(evaluation["handled"]), "显式标记"),
+            (str(evaluation["pending"]), "未完成"),
             (str(decisions.get("KEEP", 0)), "KEEP"),
             (str(decisions.get("REMOVE", 0)), "REMOVE"),
             (str(decisions.get("KEEP_FLAG", 0)), "KEEP_FLAG"),

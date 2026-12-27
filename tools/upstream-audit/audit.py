@@ -648,6 +648,13 @@ def render_report(date_text: str, entries: list[dict], data_branch: str) -> str:
                 f"- 应用记录：{applied.get('status', 'APPLIED')} — 本地提交 "
                 f"`{local_commit}`（{applied.get('method', '')}）"
             )
+        handled = entry.get("handled")
+        if isinstance(handled, dict) and handled.get("status") == "DONE":
+            lines.append(
+                f"- 处理标记：DONE — by {handled.get('by', '')} via "
+                f"{handled.get('via', '')} at {handled.get('at', '')}"
+                + (f" — {handled.get('note', '')}" if handled.get("note") else "")
+            )
         lines.extend(
             [
                 "",
@@ -847,6 +854,8 @@ def audit_day(
                     )
                     if previous_entry.get("applied_history"):
                         meta_entry["applied_history"] = previous_entry["applied_history"]
+                if previous_entry.get("handled"):
+                    meta_entry["handled"] = previous_entry["handled"]
                 ledger["commits"][sha] = meta_entry
             print(f"[{date_text}] batch {index}/{len(batches)} done")
 

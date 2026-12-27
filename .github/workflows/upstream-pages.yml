@@ -4,7 +4,7 @@ on:
   workflow_run:
     # GITHUB_TOKEN pushes to automation/upstream-audit do not trigger `push`
     # workflows, so deploy when the ledger-writing workflows complete instead.
-    workflows: ["Upstream Audit", "Upstream Applied Ledger"]
+    workflows: ["Upstream Audit", "Upstream Applied Ledger", "Upstream Audit Handled"]
     types: [completed]
   workflow_dispatch:
   schedule:

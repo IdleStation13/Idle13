@@ -1,0 +1,142 @@
+name: Upstream Audit Handled
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "上游提交 SHA（7-40 位前缀）"
+        required: true
+        type: string
+      note:
+        description: "可选备注"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+# Share the ledger-write concurrency group with audit/applied workflows.
+concurrency:
+  group: upstream-audit-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue != null &&
+       github.event.issue.pull_request == null &&
+       startsWith(github.event.comment.body, '/handled'))
+    name: Mark upstream commit handled
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout IdleStation scripts
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/upstream-audit
+
+      - name: Prepare audit data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA_DIR=/tmp/upstream-audit-data
+          rm -rf "$DATA_DIR"
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" "$DATA_BRANCH" >/dev/null 2>&1; then
+            git clone --depth 1 --branch "$DATA_BRANCH" "$AUTH_URL" "$DATA_DIR"
+          else
+            git clone --depth 1 --branch main "$AUTH_URL" "$DATA_DIR"
+            git -C "$DATA_DIR" switch -c "$DATA_BRANCH"
+          fi
+
+      - name: Check commenter permission
+        if: github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.event.comment.user.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          perm=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${ACTOR}/permission" --jq .permission 2>/dev/null || echo none)
+          case "$perm" in
+            admin|maintain|write) echo "Allowed: $ACTOR ($perm)" ;;
+            *) echo "::error::Commenter $ACTOR has permission $perm; /handled requires write access"; exit 1 ;;
+          esac
+
+      - name: Update handled marker
+        id: update
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          AUDIT_DATA_BRANCH: automation/upstream-audit
+          AUDIT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          DISPATCH_SHA: ${{ inputs.sha }}
+          DISPATCH_NOTE: ${{ inputs.note }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--data-dir /tmp/upstream-audit-data --by "$ACTOR" --result-file /tmp/handled-result.json)
+          if [ "$EVENT_NAME" = "issue_comment" ]; then
+            args+=(--via issue-comment --issue-title "$ISSUE_TITLE" --comment-body "$COMMENT_BODY")
+          else
+            args+=(--via workflow_dispatch --sha "$DISPATCH_SHA" --note "$DISPATCH_NOTE")
+          fi
+          python3 tools/upstream-audit/mark_handled.py "${args[@]}"
+
+      - name: Commit handled marker to audit branch
+        if: steps.update.outcome == 'success'
+        env:
+          DATA_BRANCH: automation/upstream-audit
+          ACTOR: ${{ github.actor }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/upstream-audit-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/upstream-audit
+          if git diff --cached --quiet; then
+            echo "No handled-ledger changes"
+            exit 0
+          fi
+          git commit -m "ledger: mark upstream commit handled by ${ACTOR}"
+          git push origin HEAD:"$DATA_BRANCH"
+
+      - name: Comment result on audit issue
+        if: always() && github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/handled-result.json ]; then
+            exit 0
+          fi
+          python3 - <<'PY' > /tmp/handled-comment.txt
+          import json
+          with open('/tmp/handled-result.json', encoding='utf-8') as handle:
+              data = json.load(handle)
+          print(data.get('comment') or data.get('error') or '')
+          PY
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file /tmp/handled-comment.txt
+
+      - name: Fail on marker error
+        if: steps.update.outcome == 'failure'
+        shell: bash
+        run: exit 1

@@ -4,7 +4,7 @@ on:
   workflow_run:
     # The audit/applied workflows push ledger changes with GITHUB_TOKEN, which
     # does not trigger push workflows; run after they complete instead.
-    workflows: ["Upstream Audit", "Upstream Applied Ledger"]
+    workflows: ["Upstream Audit", "Upstream Applied Ledger", "Upstream Audit Handled"]
     types: [completed]
   workflow_dispatch:
   schedule:
