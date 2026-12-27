@@ -128,6 +128,21 @@ Manual use:
 
 The workflow shares the `upstream-audit` concurrency group with the daily audit, so ledger pushes are serialized.
 
+## Static GitHub Pages site
+
+`.github/workflows/upstream-pages.yml` renders the ledger on `automation/upstream-audit` into a self-contained static site with `tools/upstream-audit/render_site.py` and deploys it to GitHub Pages at <https://idlestation13.github.io/Idle13/>.
+
+Pages:
+
+- `index.html` — latest ledger summary: decision counts, applied/pending counts, per-day table, recent applied commits, and the applied-scan status
+- `days/YYYY-MM-DD.html` — one audit day with decision, reason, files, and the current applied/completion status
+- `commits.html` — all commits with client-side filters for decision, status, date, and search
+- `ledger.json` — a copy of the raw ledger
+
+The site is generated from `ledger.json`, not from the Markdown reports or GitHub Issues. Issues stay the historical audit snapshot; Pages reflects current applied status, so a commit cherry-picked after its audit day still shows as applied on that day's page.
+
+The workflow triggers when **Upstream Audit** or **Upstream Applied Ledger** completes (`workflow_run`, because `GITHUB_TOKEN` pushes to the automation branch do not trigger `push` workflows), on manual `workflow_dispatch`, and on a 6-hour safety schedule. The repository Pages source is configured as **GitHub Actions**.
+
 ## Decisions
 
 - `KEEP`: generic upstream content, fixes, balance, performance, translations, QoL

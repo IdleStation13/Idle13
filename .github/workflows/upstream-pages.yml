@@ -1,0 +1,75 @@
+name: Upstream Audit Pages
+
+on:
+  workflow_run:
+    # GITHUB_TOKEN pushes to automation/upstream-audit do not trigger `push`
+    # workflows, so deploy when the ledger-writing workflows complete instead.
+    workflows: ["Upstream Audit", "Upstream Applied Ledger"]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    # Safety refresh; normal updates are driven by workflow_run above.
+    - cron: "20 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Render audit site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout IdleStation scripts
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/upstream-audit
+
+      - name: Fetch latest audit ledger
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: automation/upstream-audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA_DIR=/tmp/upstream-audit-data
+          rm -rf "$DATA_DIR"
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --depth 1 --branch "$DATA_BRANCH" "$AUTH_URL" "$DATA_DIR"
+
+      - name: Render static site
+        env:
+          AUDIT_DATA_BRANCH: automation/upstream-audit
+        run: |
+          set -euo pipefail
+          python3 tools/upstream-audit/render_site.py \
+            --data-dir /tmp/upstream-audit-data \
+            --out "$GITHUB_WORKSPACE/site"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy audit site
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
