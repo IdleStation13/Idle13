@@ -127,7 +127,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 基线标签：`baseline/tianguan-2026-12-25` → `35cc6f56676d84506d31e00ad7f24023ac327ea8`。
 - 基线标签是上游参考点，不是 Release。
 - 当前 `main` 已包含 dmrun 移除（`c2c87e61`）、README 勾选（`02ab514b`）、上游审计系统（PR #2）、每日 UTC schedule（PR #3）以及 v1 清理（#8–#15）。
-- `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）及其后的 release 文档提交；此前 PR #2 合并提交 `9763ea65`、PR #3 合并提交 `0a675964`。
+- `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）、release 文档记录，以及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；此前 PR #2 合并提交 `9763ea65`、PR #3 合并提交 `0a675964`。
 - 当前仓库历史很长，本地是 shallow + partial clone + sparse-checkout。不要在没有确认网络和空间的情况下做全量 clone。
 
 ### 本地 sparse-checkout
@@ -210,12 +210,12 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - **用户最新目标**：尽快产出能开服的版本；先移除 TianGuan 特征；lore 首版暂留，`[#28]` 延后且不再是首版 blocker。**最终必须完全切割**：彻底移除 TianGuan13 lore，Idle Station 建立自己的 lore 与规则；TianGuan13 内容按本文件选择性保留。
 
 - 生产仓库：
-  - `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）及其后的 release 文档提交。
+  - `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）、release 文档记录，以及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）。
   - PR #2 合并提交 `9763ea65`：手动按日审计、分批、ledger、Issue。
   - PR #3：每日 UTC 00:00 schedule，日期口径改为 UTC。
   - 之前的 `c2c87e61`（删除 `modular_dmrun/`）和 `02ab514b`（README 勾选）仍在历史中。
   - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`tools/upstream-audit/`、`docs/upstream-audit/`。
-  - 本地当前 `release/v1` 与 `main` 均已包含 v1 清理提交 `6fb038e2` 及其后的 release 文档；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；首个 idle-* Release `idle-2026-12-27` 已发布（pack run 52084639792，本地测试包）；两份 AGENTS 内容一致，README 中英文同步。
+  - 本地当前 `release/v1` 与 `main` 均已包含 v1 清理提交 `6fb038e2`、release 文档记录及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；首个 idle-* Release `idle-2026-12-27` 已发布（pack run 52084639792，本地测试包）；两份 AGENTS 内容一致，README 中英文同步。
 - 上游审计：
   - 历史回填已完成：2026-11-16 到 2026-12-25 共 31 个有提交的日期，277 个候选提交，31 个审计 Issue。
   - 回填分类汇总：KEEP 128 / REMOVE 47 / KEEP_FLAG 44 / REVIEW 58。
@@ -229,7 +229,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - Pack：
   - 仓库已改名为 `rrrrrede1/idle13-server-pack`。
   - README/launcher/docs 完成 Idle Station 迁移。
-  - 当前 pack `main`：`a210887`（大厅标题背景与资源清单更新）。
+  - 当前 pack `main`：`39c9469`（README 身份与 BYOND 术语修正；此前 `a210887` 为大厅标题背景与资源清单更新）。
   - 构建只手动触发；没有自动同步、没有 PAT。
 - 任务状态要点（必须重新拉取 Todudi）：
   - Todudi 已拆分项目：project 1「Idle13 v1」只保留首版任务与已完成历史；project 2「Idle13 中后期」承接中后期任务，全部不阻塞 v1。
