@@ -309,19 +309,42 @@ jobs:
           AWS_DEFAULT_REGION: auto
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
         run: |
-          set -euo pipefail
+          set -uo pipefail
           endpoint="${{ secrets.R2_ENDPOINT }}"
           bucket="${{ secrets.R2_BUCKET }}"
           short="${{ steps.deps.outputs.short }}"
 
-          aws --version
-          # 先传两个包，最后传 manifest（manifest 是“指针”）
-          aws s3 cp "idle13-rsc-${short}.zip" "s3://${bucket}/idle13/rsc/idle13-rsc-${short}.zip" \
-            --endpoint-url "$endpoint" --only-show-errors
-          aws s3 cp "idle13-server-${short}.tar.gz" "s3://${bucket}/idle13/server/idle13-server-${short}.tar.gz" \
-            --endpoint-url "$endpoint" --only-show-errors
-          aws s3 cp manifest.json "s3://${bucket}/idle13/manifest.json" \
-            --endpoint-url "$endpoint" --only-show-errors --content-type application/json
+          check_nonempty() {
+            if [ -z "$2" ]; then
+              echo "::error title=Missing secret::$1 is empty — set it in Settings → Secrets and variables → Actions"; exit 1
+            fi
+          }
+          check_nonempty R2_ENDPOINT "$endpoint"
+          check_nonempty R2_BUCKET "$bucket"
+
+          aws --version > aws-ver.log 2>&1; cat aws-ver.log
+          echo "endpoint host: $(printf '%s' "$endpoint" | sed -E 's#(https?://)[^/]+#\1***#')  bucket: $bucket"
+
+          upload() {
+            echo "+ aws $*"
+            if aws "$@" > aws.log 2>&1; then
+              cat aws.log
+            else
+              rc=$?
+              cat aws.log
+              tail -15 aws.log | while IFS= read -r l; do
+                [ -n "$l" ] && echo "::error title=R2 upload failed::${l:0:800}"
+              done
+              exit "$rc"
+            fi
+          }
+          # 先传两个包，最后传 manifest（manifest 是“指针”）；只用 --endpoint-url（v1/v2 都有）
+          upload s3 cp "idle13-rsc-${short}.zip" "s3://${bucket}/idle13/rsc/idle13-rsc-${short}.zip" \
+            --endpoint-url "$endpoint"
+          upload s3 cp "idle13-server-${short}.tar.gz" "s3://${bucket}/idle13/server/idle13-server-${short}.tar.gz" \
+            --endpoint-url "$endpoint"
+          upload s3 cp manifest.json "s3://${bucket}/idle13/manifest.json" \
+            --endpoint-url "$endpoint"
 
       - name: Summary
         shell: bash
