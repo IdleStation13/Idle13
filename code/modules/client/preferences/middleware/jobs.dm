@@ -93,7 +93,6 @@
 		jobs[job.title] = list(
 			"description" = lang_localize_job_description(job), // ZH EDIT - i18n: 拆基础句+opt-in 后缀分别反查（ORIGINAL: "description" = job.description,）
 			"department" = department_name,
-			"tianguan_star" = job.tianguan_stars_only, // TIANGUAN EDIT ADDITION
 			"mentors_only" = job.mentors_only, // TIANGUAN EDIT ADDITION
 			"alt_titles" = job.alt_titles, // SKYRAT EDIT
 		)
@@ -135,9 +134,6 @@
 /datum/preference_middleware/jobs/get_ui_static_data(mob/user)
 	var/list/data = list()
 	// TIANGUAN EDIT ADDITION START
-	if(SSplayer_ranks.is_tianguan_star(user.client))
-		data["is_tianguan_star"] = TRUE
-	data["tianguan_star_restrictions"] = GLOB.tianguan_star_restrictions
 	if(user.client && SSplayer_ranks.is_mentor(user.client))
 		data["is_mentor"] = TRUE
 	// TIANGUAN EDIT ADDITION END

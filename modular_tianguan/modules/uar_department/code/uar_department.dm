@@ -41,7 +41,6 @@
 	config_tag = "UAR_INSPECTOR"
 	rpg_title = "Inspector"
 	species_whitelist = list(SPECIES_HUMAN = 1)
-	tianguan_stars_only = TRUE
 	allow_bureaucratic_error = FALSE
 
 /datum/outfit/job/uar_inspector

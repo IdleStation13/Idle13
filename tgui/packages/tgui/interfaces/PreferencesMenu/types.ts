@@ -58,7 +58,6 @@ export type Species = {
   lore: string[];
   icon: string;
   sort_bottom: BooleanLike;
-  tianguan_stars_only: BooleanLike;
   //BUBBER EDIT ADD: Sort_bottom, whether a species is sorted to the bottom of the list.
 
   use_skintones: BooleanLike;
@@ -93,7 +92,6 @@ export type Department = {
 export type Job = {
   description: string;
   department: string;
-  tianguan_star?: boolean;
   mentors_only?: boolean; // TIANGUAN EDIT ADDITION
   // SKYRAT EDIT
   alt_titles?: string[];
@@ -263,8 +261,6 @@ export type PreferencesMenuData = {
   quirks_balance: number;
   positive_quirk_count: number;
   species_restricted_jobs?: string[];
-  is_tianguan_star?: BooleanLike;
-  tianguan_star_restrictions?: BooleanLike;
   is_mentor?: BooleanLike; // TIANGUAN EDIT ADDITION
   ckey: string;
   // SKYRAT EDIT END

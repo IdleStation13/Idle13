@@ -119,10 +119,6 @@
 	if(CONFIG_GET(flag/usewhitelist))
 		load_whitelist()
 
-	// TIANGUAN EDIT ADDITION START
-	GLOB.tianguan_star_restrictions = CONFIG_GET(flag/enable_tianguan_star_restrictions)
-	// TIANGUAN EDIT ADDITION END
-
 	loaded = TRUE
 
 	if (Master)

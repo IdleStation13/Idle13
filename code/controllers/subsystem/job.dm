@@ -116,7 +116,7 @@ SUBSYSTEM_DEF(job)
 
 	overflow_jobs = list()
 	for (var/datum/job/check_job in joinable_occupations)
-		if (!check_job.allow_bureaucratic_error || check_job.tianguan_stars_only || check_job.mentors_only)
+		if (!check_job.allow_bureaucratic_error || check_job.mentors_only)
 			continue
 		overflow_jobs += check_job
 	return overflow_jobs
@@ -1008,9 +1008,6 @@ SUBSYSTEM_DEF(job)
 
 	//SKYRAT EDIT ADDITION BEGIN - CUSTOMIZATION
 	// TIANGUAN EDIT ADDITION BEGIN
-	if(GLOB.tianguan_star_restrictions && possible_job.tianguan_stars_only && !SSplayer_ranks.is_tianguan_star(player.client))
-		job_debug("[debug_prefix] Error: [get_job_unavailable_error_message(JOB_NOT_TIANGUAN_STAR, possible_job.title)], Player: [player][add_job_to_log ? ", Job: [possible_job]" : ""]")
-		return JOB_NOT_TIANGUAN_STAR
 	if(possible_job.mentors_only && (!player.client || !SSplayer_ranks.is_mentor(player.client)))
 		job_debug("[debug_prefix] Error: [get_job_unavailable_error_message(JOB_NOT_MENTOR, possible_job.title)], Player: [player][add_job_to_log ? ", Job: [possible_job]" : ""]")
 		return JOB_NOT_MENTOR

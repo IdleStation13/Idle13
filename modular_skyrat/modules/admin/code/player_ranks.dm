@@ -1,6 +1,6 @@
 // ZH EDIT - I18N CODEMOD - 玩家可见字符串已改写为 LANG()；请勿手改 key，见 modular_zh/modules/i18n/readme.md
 /// The list of the available special player ranks
-#define SKYRAT_PLAYER_RANKS list("Donator", "Mentor", "TianGuan Star")
+#define SKYRAT_PLAYER_RANKS list("Donator", "Mentor")
 
 ADMIN_VERB(manage_player_ranks, R_ADMIN, "管理玩家等级", "Manage who has the special player ranks while the server is running.", ADMIN_CATEGORY_MAIN)
 	if(!check_rights(R_ADMIN))

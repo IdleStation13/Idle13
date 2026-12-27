@@ -253,18 +253,6 @@ function JobRow(props: JobRowProps) {
       </Stack>
     );
     // TIANGUAN EDIT ADDITION START
-  } else if (
-    data.tianguan_star_restrictions &&
-    job.tianguan_star &&
-    !data.is_tianguan_star
-  ) {
-    rightSide = (
-      <Stack align="center" height="100%" pr={1}>
-        <Stack.Item grow textAlign="right">
-          <b>TianGuan Stars Only</b>
-        </Stack.Item>
-      </Stack>
-    );
   } else if (job.mentors_only && !data.is_mentor) {
     rightSide = (
       <Stack align="center" height="100%" pr={1}>

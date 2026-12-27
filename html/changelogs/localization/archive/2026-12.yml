@@ -88,3 +88,5 @@
   - config: 移除了 Discord、Wiki、规则、GitHub、旧中文 wiki 镜像与天关外链配置；相关链接暂时留空，未配置时对应入口不再显示。
   - rscdel: 移除了 SOP 手册、规则页、面谈问题、ICECATS 策略页和 Revenant/Mafia 提示中的天关或旧 wiki 链接。
   - config: 服务器 MOTD 改为 Idle Station 欢迎页。
+  - rscdel: 移除了 TianGuan Star 职业与物种限制：蓝盾、桥助理、纳米传讯顾问、小丑、默剧、团结联盟审查官和弱魔像不再要求天关之星身份；原有年龄、经验时长与导师门槛保留。
+  - rscdel: 移除了玩家偏好与管理界面的 TianGuan Star 标识、限制开关和管理员等级列表中的 TianGuan Star 选项。
