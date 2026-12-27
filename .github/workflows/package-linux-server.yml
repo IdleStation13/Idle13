@@ -1,0 +1,314 @@
+name: Package Linux server (Idle Station)
+
+# 触发：push 到 main 自动出包；也可手动。
+#
+# 产物（都上传到 Cloudflare R2，顺序：先包、最后 manifest）：
+#   idle13/server/idle13-server-<sha>.tar.gz   服务端运行目录（不含 config/、data/）
+#   idle13/rsc/idle13-rsc-<sha>.zip            客户端资源包（tgstation.rsc 的 zip，BYOND preload_rsc 用）
+#   idle13/manifest.json                       指针：commit / byond / db 版本 / 两个包的 url+sha256+size
+#
+# 需要本仓 Secrets：
+#   R2_ENDPOINT              https://<accountid>.r2.cloudflarestorage.com
+#   R2_BUCKET                桶名（与 SS14 共用那个即可）
+#   R2_ACCESS_KEY_ID
+#   R2_SECRET_ACCESS_KEY
+#   R2_PUBLIC_BASE           https 公开域，如 https://cdn.szpu.ac.cn
+#   R2_RSC_BASE              **HTTP** 公开域（BYOND 不支持 HTTPS！如 http://rsc.szpu.ac.cn）
+#
+# 注意：
+# - 编译用 BYOND 516.1693（dependencies.sh 的 1689 会被抬到 ≥1693，原因见打包仓 workflow 注释）
+# - 编译前要打两个补丁（从打包仓 rrrrrede1/idle13-server-pack 取 scripts/patch-*.ps1）：
+#     patch-lobby.ps1（zzplurt 覆盖大厅）、patch-compile.ps1（上游两处编译错）
+# - Linux 下 PRELOAD_RSC 必须是 0 才会用 EXTERNAL_RSC_URLS（客户端走 R2）
+# - 服务端包**不含 config/、data/**；真正的配置在 CT 的 /opt/idle13/config，更新永远不会覆盖它
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-linux-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OUT_DIR: out/Idle13_Server
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Read versions
+        id: deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          source dependencies.sh
+          if [ "$BYOND_MAJOR" = "516" ] && [ "$BYOND_MINOR" -lt 1693 ]; then
+            echo "NOTE: dependencies.sh pins $BYOND_MAJOR.$BYOND_MINOR -> using 516.1693"
+            BYOND_MINOR=1693
+          fi
+          DB_MAJOR=$(sed -n 's/^#define DB_MAJOR_VERSION \([0-9][0-9]*\).*/\1/p' code/__DEFINES/subsystems.dm | head -1)
+          DB_MINOR=$(sed -n 's/^#define DB_MINOR_VERSION \([0-9][0-9]*\).*/\1/p' code/__DEFINES/subsystems.dm | head -1)
+          echo "byond_major=$BYOND_MAJOR" >> "$GITHUB_OUTPUT"
+          echo "byond=$BYOND_MAJOR.$BYOND_MINOR" >> "$GITHUB_OUTPUT"
+          echo "bun=$BUN_VERSION" >> "$GITHUB_OUTPUT"
+          echo "rust_g=$RUST_G_VERSION" >> "$GITHUB_OUTPUT"
+          echo "dreamluau=$DREAMLUAU_VERSION" >> "$GITHUB_OUTPUT"
+          echo "db_major=$DB_MAJOR" >> "$GITHUB_OUTPUT"
+          echo "db_minor=$DB_MINOR" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "byond=$BYOND_MAJOR.$BYOND_MINOR bun=$BUN_VERSION db=$DB_MAJOR.$DB_MINOR sha=$(git rev-parse HEAD)"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.deps.outputs.bun }}
+
+      - name: Install i386 runtime libs (BYOND is 32-bit)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libc6:i386 libstdc++6:i386 zlib1g:i386 unzip zip
+
+      - name: Fetch BYOND ${{ steps.deps.outputs.byond }} (Linux)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver="${{ steps.deps.outputs.byond }}"
+          major="${{ steps.deps.outputs.byond_major }}"
+          url="https://byond-builds.dm-lang.org/${major}/${ver}_byond_linux.zip"
+          curl -fsSL --retry 3 -m 180 -o /tmp/byond.zip "$url"
+          mkdir -p byond
+          unzip -q -o /tmp/byond.zip -d byond
+          test -f byond/byond/bin/DreamMaker
+          ( cd byond/byond && make here >/dev/null )
+          echo "BYOND ok: $ver"
+
+      - name: Fetch packaging scripts (patch-lobby / patch-compile)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/rrrrrede1/idle13-server-pack.git pack
+          test -f pack/scripts/patch-lobby.ps1
+          test -f pack/scripts/patch-compile.ps1
+
+      - name: Build tgui & tgfont
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd tgui
+          bun install --frozen-lockfile
+          bun run tgui:build
+          cd packages/tgfont
+          bun run tgfont:build
+          cd "$GITHUB_WORKSPACE"
+          n=$(ls -1 tgui/public | wc -l)
+          echo "tgui/public files = $n"
+          test "$n" -ge 10
+          test -f tgui/packages/tgfont/dist/tgfont.css
+
+      - name: Patch lobby + compile errors + PRELOAD_RSC
+        shell: bash
+        run: |
+          set -euo pipefail
+          pwsh -NoProfile -File pack/scripts/patch-lobby.ps1 -SrcDir .
+          pwsh -NoProfile -File pack/scripts/patch-compile.ps1 -SrcDir .
+          # 客户端资源走 R2：PRELOAD_RSC 必须为 0
+          grep -n '^#define PRELOAD_RSC' code/_compile_options.dm
+          sed -i 's/^#define PRELOAD_RSC 1/#define PRELOAD_RSC 0/' code/_compile_options.dm
+          grep -n '^#define PRELOAD_RSC' code/_compile_options.dm
+          grep -q '^#define PRELOAD_RSC 0' code/_compile_options.dm
+
+      - name: Compile DM
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/byond/byond/bin:${LD_LIBRARY_PATH:-}"
+          export DM_EXE="$GITHUB_WORKSPACE/byond/byond/bin/DreamMaker"
+          bun tools/build/build.ts dm
+          for f in tgstation.dmb tgstation.rsc; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+            echo "$f = $(stat -c %s "$f") bytes"
+          done
+
+      - name: Assemble deploy tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/out"
+          rm -rf "$out"
+          mkdir -p "$out"
+          bash tools/deploy.sh "$out"
+
+          # runtime dirs deploy.sh 不管（与 Windows 一键包的清单保持一致）
+          for rel in html interface/fonts modular_zh/modules/i18n/fonts \
+                     tgui/packages/tgui-escape-menu/styles \
+                     modular_tianguan/modules/tg_lobby/sound \
+                     modular_skyrat/modules/title_screen/icons; do
+            if [ -d "$rel" ]; then
+              mkdir -p "$out/$rel"
+              cp -a "$rel/." "$out/$rel/"
+              echo "runtime assets: $rel"
+            else
+              echo "WARN missing runtime dir: $rel"
+            fi
+          done
+
+          # 所有 sound/ 目录（rust_g 算音频时长要读磁盘）
+          find . -path ./.git -prune -o -name node_modules -prune -o \
+               -type d -name sound -print0 | while IFS= read -r -d '' d; do
+            rel="${d#./}"
+            [ "$rel" = "sound" ] && continue
+            mkdir -p "$out/$rel"
+            cp -a "$rel/." "$out/$rel/" 2>/dev/null || true
+          done
+
+          # Linux 原生库
+          curl -fsSL --retry 3 -m 180 -o "$out/librust_g.so" \
+            "https://github.com/tgstation/rust-g/releases/download/${{ steps.deps.outputs.rust_g }}/librust_g.so"
+          curl -fsSL --retry 3 -m 180 -o "$out/libdreamluau.so" \
+            "https://github.com/tgstation/dreamluau/releases/download/${{ steps.deps.outputs.dreamluau }}/libdreamluau.so" || true
+          chmod 755 "$out"/librust_g.so "$out"/libdreamluau.so 2>/dev/null || true
+
+          # SQL 文件（CT 首启建库用）
+          mkdir -p "$out/sql"
+          cp SQL/*.sql "$out/sql/" 2>/dev/null || true
+
+          {
+            echo "commit=${{ steps.deps.outputs.sha }}"
+            echo "short=${{ steps.deps.outputs.short }}"
+            echo "byond=${{ steps.deps.outputs.byond }}"
+            echo "db_major=${{ steps.deps.outputs.db_major }}"
+            echo "db_minor=${{ steps.deps.outputs.db_minor }}"
+            echo "built_at=$(date -u +%FT%TZ)"
+          } > "$out/VERSION"
+
+          du -sh "$out"
+
+      - name: Smoke test (Linux DreamDaemon)
+        shell: bash
+        run: |
+          set -uo pipefail
+          out="$GITHUB_WORKSPACE/out"
+          dd="$GITHUB_WORKSPACE/byond/byond/bin/DreamDaemon"
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/byond/byond/bin:${LD_LIBRARY_PATH:-}"
+
+          # 冒烟用一份临时 config/data，跑完删掉（不污染包）
+          cp -a config "$out/config"
+          mkdir -p "$out/data"
+          printf '\nSERVERNAME Idle Station CI Smoke\nI18N_SERVER_LOCALE zh-Hans\n' >> "$out/config/config.txt"
+
+          ( cd "$out" && "$dd" tgstation.dmb -port 1338 -trusted -log smoke.log -verbose > smoke-console.log 2>&1 & echo $! > "$GITHUB_WORKSPACE/smoke.pid" )
+          deadline=$(( $(date +%s) + 8*60 ))
+          ok=0
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            if grep -q 'Initializations complete within' "$out/smoke.log" 2>/dev/null; then ok=1; break; fi
+            if ! kill -0 "$(cat "$GITHUB_WORKSPACE/smoke.pid")" 2>/dev/null; then
+              echo "DreamDaemon exited early"; break
+            fi
+            sleep 5
+          done
+          kill "$(cat "$GITHUB_WORKSPACE/smoke.pid")" 2>/dev/null || true
+          sleep 2
+          if [ "$ok" != "1" ]; then
+            echo "=== smoke.log tail ==="; tail -50 "$out/smoke.log" 2>/dev/null || true
+            echo "=== console tail ==="; tail -50 "$out/smoke-console.log" 2>/dev/null || true
+            exit 1
+          fi
+          echo "smoke test OK: $(grep 'Initializations complete within' "$out/smoke.log" | tail -1)"
+
+          rm -rf "$out/config" "$out/data" "$out/smoke.log" "$out/smoke-console.log" \
+                 "$out/tgstation.dyn.rsc" "$out/tgstation.dyn.rsc.lk" "$out/tgstation.rsc.lk"
+
+      - name: Package server tarball + client RSC zip + manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="${{ steps.deps.outputs.sha }}"
+          short="${{ steps.deps.outputs.short }}"
+          out="$GITHUB_WORKSPACE/out"
+
+          # 服务端包：config/ 只作为首次部署的种子（CT 的 /opt/idle13/config 是持久目录，
+          # 更新器 rsync 时跳过它，永远不会被覆盖）；data/ 不进包
+          rm -rf "$out/config" "$out/data"
+          cp -a "$GITHUB_WORKSPACE/config" "$out/config"
+          rm -f "$out/config/resources.txt"   # 该文件由 updater 按 manifest 写入
+          tar -C "$out" --exclude='./data' \
+              -czf "idle13-server-${short}.tar.gz" .
+
+          # 客户端资源包：zip 里放 tgstation.rsc（名字必须与服务器一致）
+          ( cd "$out" && zip -q -9 "$GITHUB_WORKSPACE/idle13-rsc-${short}.zip" tgstation.rsc )
+
+          python3 - <<PY
+          import json, hashlib, os
+          base = "$GITHUB_WORKSPACE"
+          def info(name):
+              p = os.path.join(base, name)
+              return {"name": name, "size": os.path.getsize(p),
+                      "sha256": hashlib.sha256(open(p,'rb').read()).hexdigest()}
+          server = info("idle13-server-${short}.tar.gz")
+          rsc = info("idle13-rsc-${short}.zip")
+          pub = "${{ secrets.R2_PUBLIC_BASE }}".rstrip("/")
+          rscbase = "${{ secrets.R2_RSC_BASE }}".rstrip("/")
+          m = {
+            "commit": "${sha}",
+            "short": "${short}",
+            "byond": "${{ steps.deps.outputs.byond }}",
+            "db": {"major": int("${{ steps.deps.outputs.db_major }}"), "minor": int("${{ steps.deps.outputs.db_minor }}")},
+            "built_at": "$(date -u +%FT%TZ)",
+            "source": "https://github.com/${{ github.repository }}/commit/${sha}",
+            "server": {**server, "url": f"{pub}/idle13/server/{server['name']}"},
+            "rsc": {**rsc, "url": f"{rscbase}/idle13/rsc/{rsc['name']}"},
+          }
+          json.dump(m, open("manifest.json","w"), ensure_ascii=False, indent=2)
+          print(json.dumps(m, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload to R2
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+        run: |
+          set -euo pipefail
+          endpoint="${{ secrets.R2_ENDPOINT }}"
+          bucket="${{ secrets.R2_BUCKET }}"
+          short="${{ steps.deps.outputs.short }}"
+
+          aws --version
+          # 先传两个包，最后传 manifest（manifest 是“指针”）
+          aws s3 cp "idle13-rsc-${short}.zip" "s3://${bucket}/idle13/rsc/idle13-rsc-${short}.zip" \
+            --endpoint-url "$endpoint" --only-show-errors
+          aws s3 cp "idle13-server-${short}.tar.gz" "s3://${bucket}/idle13/server/idle13-server-${short}.tar.gz" \
+            --endpoint-url "$endpoint" --only-show-errors
+          aws s3 cp manifest.json "s3://${bucket}/idle13/manifest.json" \
+            --endpoint-url "$endpoint" --only-show-errors --content-type application/json
+
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "### Idle13 Linux server package"
+            echo "- commit: \`${{ steps.deps.outputs.sha }}\`"
+            echo "- BYOND: \`${{ steps.deps.outputs.byond }}\`"
+            echo "- DB schema: \`${{ steps.deps.outputs.db_major }}.${{ steps.deps.outputs.db_minor }}\`"
+            echo "- manifest: \`${{ secrets.R2_PUBLIC_BASE }}/idle13/manifest.json\`"
+            echo "- rsc url: \`${{ secrets.R2_RSC_BASE }}/idle13/rsc/idle13-rsc-${{ steps.deps.outputs.short }}.zip\`"
+          } >> "$GITHUB_STEP_SUMMARY"
