@@ -147,12 +147,24 @@ jobs:
       - name: Compile DM
         shell: bash
         run: |
-          set -euo pipefail
-          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/byond/byond/bin:${LD_LIBRARY_PATH:-}"
-          export DM_EXE="$GITHUB_WORKSPACE/byond/byond/bin/DreamMaker"
-          bun tools/build/build.ts dm
+          set -uo pipefail
+          export BYOND_SYSTEM="$GITHUB_WORKSPACE/byond/byond"
+          export PATH="$BYOND_SYSTEM/bin:$PATH"
+          export LD_LIBRARY_PATH="$BYOND_SYSTEM/bin:${LD_LIBRARY_PATH:-}"
+          export DM_EXE="$BYOND_SYSTEM/bin/DreamMaker"
+          if bun tools/build/build.ts dm > compile.log 2>&1; then
+            cat compile.log
+          else
+            rc=$?
+            cat compile.log
+            # 失败原因写进 check-run annotations（公开仓库未登录也能通过 API 读到）
+            tail -30 compile.log | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=Compile DM failed::${line}"
+            done
+            exit "$rc"
+          fi
           for f in tgstation.dmb tgstation.rsc; do
-            test -f "$f" || { echo "missing $f"; exit 1; }
+            test -f "$f" || { echo "::error title=Compile DM failed::missing $f"; exit 1; }
             echo "$f = $(stat -c %s "$f") bytes"
           done
 
