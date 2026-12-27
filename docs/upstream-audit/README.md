@@ -135,13 +135,29 @@ The workflow shares the `upstream-audit` concurrency group with the daily audit,
 Pages:
 
 - `index.html` — latest ledger summary: decision counts, applied/pending counts, per-day table, recent applied commits, and the applied-scan status
-- `days/YYYY-MM-DD.html` — one audit day with decision, reason, files, and the current applied/completion status
+- `days/YYYY-MM-DD.html` — one audit day with decision, reason, files, the current applied/completion status, and the Issue auto-close state
 - `commits.html` — all commits with client-side filters for decision, status, date, and search
 - `ledger.json` — a copy of the raw ledger
 
 The site is generated from `ledger.json`, not from the Markdown reports or GitHub Issues. Issues stay the historical audit snapshot; Pages reflects current applied status, so a commit cherry-picked after its audit day still shows as applied on that day's page.
 
 The workflow triggers when **Upstream Audit** or **Upstream Applied Ledger** completes (`workflow_run`, because `GITHUB_TOKEN` pushes to the automation branch do not trigger `push` workflows), on manual `workflow_dispatch`, and on a 6-hour safety schedule. The repository Pages source is configured as **GitHub Actions**.
+
+## Automatic issue closure
+
+`.github/workflows/upstream-issues.yml` runs after **Upstream Audit** or **Upstream Applied Ledger** completes, on manual `workflow_dispatch`, and on a 6-hour safety schedule. It reads the ledger, matches issues titled `[上游审计] YYYY-MM-DD`, and applies the day rule in `tools/upstream-audit/day_status.py`.
+
+A day is auto-closable only when **every commit is `KEEP` and every commit is done** (`history_status` is `ALREADY_APPLIED` or the entry has an `applied` cherry-pick record). In that case the bot closes the issue with `state_reason=completed` and a short comment linking to the day page. Closed issues are not reopened automatically.
+
+Possible day states (a day can have several keep-open reasons at once):
+
+- **可自动关闭** — all commits `KEEP`, all done (for example 2026-11-16)
+- **保持开启** — one or more `KEEP` commits are not applied yet
+- **保持开启** — contains `REMOVE`
+- **保持开启** — contains `KEEP_FLAG`
+- **保持开启** — contains `REVIEW`
+
+The Pages index has an `Issue` column and each day page shows the auto-close result and reasons. The rule is intentionally conservative; broaden it in `day_status.py` if the closure policy changes.
 
 ## Decisions
 

@@ -19,6 +19,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from day_status import day_status, is_done  # noqa: E402
+
 UPSTREAM_REPO = "TianguanStation/Tianguan13"
 DEFAULT_REPO = "IdleStation13/Idle13"
 DECISIONS = ("KEEP", "REMOVE", "KEEP_FLAG", "REVIEW")
@@ -114,10 +117,6 @@ def status_key(entry: dict) -> str:
     if isinstance(entry.get("applied"), dict):
         return "applied"
     return str(entry.get("history_status") or "UNKNOWN")
-
-
-def is_done(entry: dict) -> bool:
-    return bool(entry.get("applied")) or entry.get("history_status") == "ALREADY_APPLIED"
 
 
 def status_badge(entry: dict) -> str:
@@ -352,22 +351,28 @@ def render_index(
     day_rows = []
     for date in dates:
         day_entries = by_date.get(date, [])
-        d_decisions = Counter(str(e.get("decision") or "REVIEW") for e in day_entries)
-        day_done = sum(1 for e in day_entries if is_done(e))
-        day_explicit = sum(1 for e in day_entries if isinstance(e.get("applied"), dict))
-        day_pending = len(day_entries) - day_done
+        evaluation = day_status(day_entries)
+        d_decisions = evaluation["decisions"]
+        issue_badge = (
+            '<span class="badge badge-done">可自动关闭</span>'
+            if evaluation["closable"]
+            else '<span class="badge badge-pending">保持开启</span>'
+        )
+        reasons = "；".join(evaluation["reasons"])
         day_rows.append(
             "<tr>"
             f'<td><a href="days/{esc(date)}.html">{esc(date)}</a></td>'
-            f'<td>{len(day_entries)}</td><td>{day_done}</td><td>{day_explicit}</td><td>{day_pending}</td>'
+            f'<td>{evaluation["total"]}</td><td>{evaluation["done"]}</td>'
+            f'<td>{evaluation["applied"]}</td><td>{evaluation["pending"]}</td>'
             f'<td>{d_decisions.get("KEEP", 0)}</td><td>{d_decisions.get("REMOVE", 0)}</td>'
             f'<td>{d_decisions.get("KEEP_FLAG", 0)}</td><td>{d_decisions.get("REVIEW", 0)}</td>'
+            f'<td title="{esc(reasons)}">{issue_badge}</td>'
             "</tr>"
         )
     days_table = (
         '<div class="panel"><table><thead><tr>'
         "<th>审计日</th><th>提交</th><th>已应用</th><th>自动回移</th><th>待处理</th>"
-        "<th>KEEP</th><th>REMOVE</th><th>KEEP_FLAG</th><th>REVIEW</th>"
+        "<th>KEEP</th><th>REMOVE</th><th>KEEP_FLAG</th><th>REVIEW</th><th>Issue</th>"
         "</tr></thead><tbody>" + "".join(day_rows) + "</tbody></table></div>"
         if day_rows
         else '<div class="panel muted">暂无审计记录</div>'
@@ -440,26 +445,36 @@ def render_day(
     data_branch: str,
 ) -> str:
     entries = sorted(entries, key=lambda e: str(e.get("committer_date") or ""))
-    total = len(entries)
-    decisions = Counter(str(e.get("decision") or "REVIEW") for e in entries)
-    done = sum(1 for e in entries if is_done(e))
-    explicit = sum(1 for e in entries if isinstance(e.get("applied"), dict))
+    evaluation = day_status(entries)
+    decisions = evaluation["decisions"]
     cards_html = cards(
         [
-            (str(total), "当日提交"),
-            (str(done), "已应用"),
-            (str(explicit), "自动回移"),
-            (str(total - done), "待处理"),
+            (str(evaluation["total"]), "当日提交"),
+            (str(evaluation["done"]), "已应用"),
+            (str(evaluation["applied"]), "自动回移"),
+            (str(evaluation["pending"]), "待处理"),
             (str(decisions.get("KEEP", 0)), "KEEP"),
             (str(decisions.get("REMOVE", 0)), "REMOVE"),
             (str(decisions.get("KEEP_FLAG", 0)), "KEEP_FLAG"),
             (str(decisions.get("REVIEW", 0)), "REVIEW"),
         ]
     )
+    if evaluation["closable"]:
+        issue_html = (
+            '<span class="badge badge-done">可自动关闭</span> '
+            '<span class="muted">全部提交均为 KEEP 且已应用</span>'
+        )
+    else:
+        reasons = "；".join(evaluation["reasons"]) or "存在未完成项"
+        issue_html = (
+            '<span class="badge badge-pending">保持开启</span> '
+            f'<span class="muted">{esc(reasons)}</span>'
+        )
     body = f"""
 <p><a href="../index.html">← 返回总览</a></p>
 <h1>上游审计 · {esc(date)}</h1>
 <p class="muted">数据来自 <code>{esc(data_branch)}</code> 的 ledger.json；本页随台账回移状态自动刷新。</p>
+<div class="panel"><strong>Issue 自动关闭：</strong>{issue_html}</div>
 {cards_html}
 {''.join(entry_card(e, repo) for e in entries) if entries else '<div class="panel muted">该审计日暂无提交记录</div>'}
 """
