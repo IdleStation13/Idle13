@@ -128,6 +128,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 基线标签是上游参考点，不是 Release。
 - 当前 `main` 已包含 dmrun 移除（`c2c87e61`）、README 勾选（`02ab514b`）、上游审计系统（PR #2）、每日 UTC schedule（PR #3）以及 v1 清理（#8–#15）。
 - `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）、release 文档记录，以及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；此前 PR #2 合并提交 `9763ea65`、PR #3 合并提交 `0a675964`。
+- 2026-12-27 审计/CI 进展：`24a6d288` 台账自动标记已回移；`54ff63a9` GitHub Pages 静态审计站点 + 禁用 30 个上游残留 workflow；`f1d6ea8c` Issue 自动关闭；`591790a1` 关闭规则调整；`1a627ef6` 显式 `handled` 标记与继承历史规则；当前 `main` = `1a627ef6`。
 - 当前仓库历史很长，本地是 shallow + partial clone + sparse-checkout。不要在没有确认网络和空间的情况下做全量 clone。
 
 ### 本地 sparse-checkout
@@ -189,7 +190,11 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - `workflow_dispatch`：`date`（UTC，留空=昨天）、`force`、`dry_run`。
 - 模型与凭据：阿里云百炼 OpenAI-compatible API，`deepseek-v4.1-flash`；密钥是 `DASHSCOPE_API_KEY` secret，绝不写入仓库。
 - 代码与策略：
-  - `tools/upstream-audit/audit.py` — 候选筛选、分批、API 调用、报告与 ledger。
+  - `tools/upstream-audit/audit.py` — 候选筛选、分批、API 调用、报告与 ledger；含 `--sync-applied`。
+  - `tools/upstream-audit/day_status.py` — 日级完成/自动关闭规则（继承历史边界、handled 标记、全 REMOVE）。
+  - `tools/upstream-audit/render_site.py` — 从 ledger 生成 GitHub Pages 静态站点。
+  - `tools/upstream-audit/sync_issues.py` — 按日状态自动关闭 `[上游审计]` Issue。
+  - `tools/upstream-audit/mark_handled.py` — 写入单个提交的显式 `handled=DONE` 标记。
   - `tools/upstream-audit/POLICY.md` — 分类规则。
   - `tools/upstream-audit/SCHEMA.json` — 输出 JSON Schema。
   - `docs/upstream-audit/README.md` — 使用说明。
@@ -199,7 +204,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 输出：`automation/upstream-audit` 分支的 `docs/upstream-audit/ledger.json` 与 `reports/`，以及每个审计日的 GitHub Issue。Issues 已开启；如果关闭，workflow 会保留分支报告而不失败。
 - 自动任务只审计前一天 UTC，不会自动补齐历史缺口。历史日期必须手动 `workflow_dispatch` 按天触发。workflow 有 concurrency 组，多个运行会串行；不要一次性排队大量 dispatch，pending run 可能被后续排队取消。
 - 已回移自动标记：`.github/workflows/upstream-applied.yml` 在 `push main`（或手动 `workflow_dispatch`，inputs：`base`、`head`、`dry_run`）时扫描新提交，按 direct-history、`cherry-pick -x` 标记、同 subject + patch-id 识别回移，在 ledger 条目写 `applied` 对象并把 `history_status` 置为 `ALREADY_APPLIED`，同时刷新受影响日报。与每日审计共用 `upstream-audit` concurrency；只改 `automation/upstream-audit` 台账分支，不改源码、不自动合并、不调用模型。台账/审计工具、docs、AGENTS 与 workflow 改动已加入 `package-linux-server.yml` 的 `paths-ignore`，不会触发 Linux 服务端包构建。
-- 静态查看页：`.github/workflows/upstream-pages.yml` 用 `tools/upstream-audit/render_site.py` 从 ledger 生成静态站点并部署 GitHub Pages（https://idlestation13.github.io/Idle13/）：`index.html` 总览与最新台账、`days/YYYY-MM-DD.html` 每日详情与已应用状态、`commits.html` 全部提交筛选、`ledger.json` 原件。触发：Upstream Audit / Upstream Applied Ledger `workflow_run` 完成后、手动、每 6 小时兜底；Pages 源为 GitHub Actions。Issue 保留为历史审计快照，已应用状态以 Pages/ledger 为准。总览含 Issue 自动关闭列，每日页显示当前可关闭/保持开启及原因。
+- 静态查看页：`.github/workflows/upstream-pages.yml` 用 `tools/upstream-audit/render_site.py` 从 ledger 生成静态站点并部署 GitHub Pages（https://idlestation13.github.io/Idle13/）：`index.html` 总览与最新台账、`days/YYYY-MM-DD.html` 每日详情与完成状态、`commits.html` 全部提交筛选、`ledger.json` 原件。触发：Upstream Audit / Upstream Applied Ledger / Upstream Audit Handled `workflow_run` 完成后、手动、每 6 小时兜底；Pages 源为 GitHub Actions。Issue 保留为历史审计快照，完成状态以 Pages/ledger 为准。总览含 Issue 自动关闭列，每日页显示当前可关闭/保持开启及原因。
 - Issue 自动关闭与显式处理标记：`.github/workflows/upstream-issues.yml` 在 Upstream Audit / Upstream Applied Ledger / Upstream Audit Handled 完成后、手动、每 6 小时兜底运行；按 `tools/upstream-audit/day_status.py`。审计日 `< 2026-12-26` 为继承历史，`history_status` 启发式不能当作已处理。完成规则：显式 `handled=DONE` 标记让任意提交在所有日期/结论下最终完成（真正测试成功，重审保留）；否则 KEEP 仅 `ALREADY_APPLIED` 或 applied 记录才算完成（PARTIAL/REMOVED 不算）；KEEP_FLAG/REMOVE/REVIEW 必须显式标记，即使有 applied 记录也不算最终完成；当天全 REMOVE 即使未应用也关闭；其余需当天全部完成。显式标记：在对应 `[上游审计] YYYY-MM-DD` Issue 评论 `/handled <sha前缀> [DONE] [备注]`（需仓库写权限），或手动运行 `.github/workflows/upstream-handled.yml`（inputs：`sha`、`note`）；写入 ledger 的 `handled` 对象并刷新日报/Pages/Issue；之前关闭的 Issue 不自动重开。
 - CI 精简（2026-12-27）：只保留 `package-linux-server.yml`、`test-r2.yml`、`upstream-audit.yml`、`upstream-applied.yml`、`upstream-pages.yml`、`upstream-issues.yml`、`upstream-handled.yml`；其余上游残留 workflow（ci_suite 及其复用/依赖、autowiki、compile_changelogs、discord、labeler、stale、test_merge_bot、tgs_test、update_tgs_dmapi、upstream_sync、generate_documentation 等）已改名为 `.yml.disabled`。不要恢复无用上游 CI；需要旧 dmdoc 时再单独评估。
 - 不使用 Pullfrog；直接调用 OpenAI-compatible API 是为了严格按批隔离上下文并避免额外 GitHub App/OIDC 依赖。
@@ -218,14 +223,14 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - PR #2 合并提交 `9763ea65`：手动按日审计、分批、ledger、Issue。
   - PR #3：每日 UTC 00:00 schedule，日期口径改为 UTC。
   - 之前的 `c2c87e61`（删除 `modular_dmrun/`）和 `02ab514b`（README 勾选）仍在历史中。
-  - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`tools/upstream-audit/`、`docs/upstream-audit/`。
+  - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`upstream-applied.yml`、`upstream-pages.yml`、`upstream-issues.yml`、`upstream-handled.yml`，以及 `tools/upstream-audit/audit.py`、`day_status.py`、`render_site.py`、`sync_issues.py`、`mark_handled.py` 与 `docs/upstream-audit/`；当前 `main` = `1a627ef6`。
   - 本地当前 `release/v1` 与 `main` 均已包含 v1 清理提交 `6fb038e2`、release 文档记录及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；任务 27 已完成：首个 idle-* Release `idle-2026-12-27` 已发布（pack run 52084639792，本地测试包），用户已确认本地测试无问题；两份 AGENTS 内容一致，README 中英文同步。
 - 上游审计：
-  - 历史回填已完成：2026-11-16 到 2026-12-25 共 31 个有提交的日期，277 个候选提交，31 个审计 Issue。
-  - 回填分类汇总：KEEP 128 / REMOVE 47 / KEEP_FLAG 44 / REVIEW 58。
+  - 已覆盖 2026-11-16 到 2026-12-26 共 32 个有提交日期、291 个候选提交、32 个审计 Issue；分类汇总 KEEP 134 / REMOVE 51 / KEEP_FLAG 47 / REVIEW 59。
   - 9 个空日期无提交：11.23、11.26、12.02、12.06、12.08、12.09、12.10、12.13、12.16。
-  - 2026-12-26 尚未审计，计划由 12-27 00:00 UTC（北京时间 08:00）的自动任务审计。
-  - 11.25 第一次运行卡住，取消后重试成功；其余运行成功。
+  - 2026-12-26 已审计；除用户手动回移 `ff5c6fb9`（本地 `fa5ab172`，ledger `applied`）外，其余 13 个仍未应用。
+  - GitHub Pages 静态查看页已上线：https://idlestation13.github.io/Idle13/（GitHub Actions 部署；`index.html`、`days/YYYY-MM-DD.html`、`commits.html`、`ledger.json`；`workflow_run` 触发构建部署，手动与每 6 小时兜底）。
+  - Issue 自动关闭与显式标记规则见第 3 节；当前 32 个审计 Issue 中 6 个关闭（11-16、11-18、11-24、11-25、11-29、12-17），26 个开启；2026-12-27 曾把旧关闭的 19 个全部重开后再按新规则重关，并删除历史 25 条 bot 评论（0 条残留）。
   - 数据在 `automation/upstream-audit` 分支，不在 `main`；Issues 已开启。
 - 验证构建：
   - 首个 Release：`idle-2026-12-27`（本地测试包，pack run 52084639792，source main / 6fb038e2）；Build tgui & tgfont、Compile DM、资源审计、真实启动 smoke 全部通过；资产含 `Idle13-Server-6fb038e2-win64.zip`、`Idle13-Source-6fb038e2.zip`、`SHA256SUMS.txt`。
@@ -239,7 +244,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - Todudi 已拆分项目：project 1「Idle13 v1」只保留首版任务与已完成历史；project 2「Idle13 中后期」承接中后期任务，全部不阻塞 v1。
   - project 1：当前没有未完成的 v1 blocker；`[#27]` 为 v1 最终任务并已完成；首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，用户已确认本地测试无问题；正式部署/手动改服名待用户执行；`[#8]`、`[#9]`、`[#10]`（含子任务 #54）、`[#15]` 已完成并验证；`[#11]` 已完成；`[#6]` 已完成但仅限 runtime 移除（彻底清理见 `[#43]`）。
   - project 1 已完成：5、6、7、8、9、10、11、12、14、15、17–24、26、27、39–42（14/39–42 为上游审计系统；26 首次构建；27 为 v1 最终发布与用户本地测试确认；11 为 NOTICE/CREDITS + README/AGENTS；10 含子任务 54）。
-  - project 2：`[#13]` CI、`[#16]` 严格 SFW、`[#25]` 旧 Release、`[#28]` lore 完全切割（30–34）、`[#29]` 翻译统一（35–38）；新增 `[#43]` 彻底移除 dmrun、`[#44]` SPLURT 独立上游审计与审核回移（48–50）、`[#45]` TianGuan 13 最终快照/上游策略（51–53）、`[#46]` 本地化独立维护、`[#47]` Idle Station 自有 lore/设定/规则（子任务 55–56）。均未完成。
+  - project 2：`[#13]` CI、`[#16]` 严格 SFW、`[#25]` 旧 Release、`[#28]` lore 完全切割（30–34）、`[#29]` 翻译统一（35–38）、`[#43]` 彻底移除 dmrun、`[#44]` SPLURT 独立上游审计与审核回移（48–50）、`[#45]` TianGuan 13 最终快照/上游策略（51–53）、`[#46]` 本地化独立维护、`[#47]` Idle Station 自有 lore/设定/规则（子任务 55–56）等均未完成；新增并已完成 `[#57]` 台账合并自动标记、`[#58]` GitHub Pages 静态查看页、`[#59]` 精简上游残留 CI、`[#60]` Issue 自动关闭与显式标记。
   - `[#25]` 已移至 project 2；`[#27]` 完成后阻塞已解除（旧 `server-*` Release 可处理）。
   - `[#28]` 首版可暂留 lore、不阻塞 v1，但最终必须完成完全切割；`[#29]` 未设为 blocker。
 - 已知文档不一致：
@@ -285,7 +290,7 @@ Todudi 目前有两个项目：
 | 10 | v1 | 清理服务器名单与外部配置 | 已完成（8f0c0e0f，pack run 52005265384）；含子任务 #54 |
 | 11 | v1 | 添加 AGPL NOTICE/CREDITS 并重写 README/AGENTS | 已完成（NOTICE/CREDITS 已创建；README/AGENTS 已更新并提交） |
 | 12 | v1 | 将 pack 改造为 Idle Station 专用 | 已完成 |
-| 14 | v1 | 上游同步与审计台账 | 已完成；PR #2/#3，历史回填 31 天，31 个 Issue |
+| 14 | v1 | 上游同步与审计台账 | 已完成；PR #2/#3；历史回填后 2026-12-26 已审计，共 32 天 / 291 提交 / 32 Issue |
 | 15 | v1 | 处理 TianGuan Star | 已完成（cd95004a，pack run 52080262355）；职业/物种 Star 门槛与可见显示已移除；时间/经验/导师门槛保留；等级后端保留但未启用 |
 | 23 | v1 | 停用 CT124/移除自动同步 | 已完成 |
 | 26 | v1 | 首次 Idle Station 构建/启动验证 | 已完成 |
@@ -297,7 +302,7 @@ Todudi 目前有两个项目：
 | 29 | 中后期 | 统一游戏内中文译名 | 未开始；子任务 35–38；project 2 |
 | 39 | v1 | 审计范围与分类策略 | 已完成 |
 | 40 | v1 | 审计 bot（阿里云 DeepSeek） | 已完成；PR #2/#3；每天 00:00 UTC |
-| 41 | v1 | 按日历史回填与增量 | 已完成；31 天 / 277 提交 / 31 Issue |
+| 41 | v1 | 按日历史回填与增量 | 已完成；历史回填后 2026-12-26 已审计，共 32 天 / 291 提交 / 32 Issue |
 | 42 | v1 | 阿里云百炼 API Key | 已完成；`DASHSCOPE_API_KEY` secret |
 | 43 | 中后期 | 彻底移除 dmrun：残留文件、配置、测试与死钩子 | 新增；未开始；project 2 |
 | 44 | 中后期 | SPLURT 独立上游审计与审核回移通道 | 新增；未开始；子任务 48–50；project 2 |
@@ -307,10 +312,14 @@ Todudi 目前有两个项目：
 | 54 | v1 | 清理剩余 TianGuan wiki 外链（SOP 书、AntagInfoRules、config） | 已完成（8f0c0e0f，pack run 52005265384） |
 | 55 | 中后期 | 补写 Idle Station 自有 wiki、服务器规则与官方链接（回填空 URL） | #47 子任务；未开始；project 2 |
 | 56 | 中后期 | 补写 Idle Station 各部门 SOP 手册内容（回填 SOP 书链接） | #47 子任务；未开始；project 2 |
+| 57 | 中后期 | 上游台账：合并到 main 后自动标记已回移 commit（CI） | 已完成（24a6d288）；push main/workflow_dispatch 写 applied |
+| 58 | 中后期 | 上游审计：基于台账生成 GitHub Pages 静态查看页并自动更新 | 已完成（54ff63a9）；Pages https://idlestation13.github.io/Idle13/ |
+| 59 | 中后期 | 清理未使用的上游残留 CI workflow | 已完成（54ff63a9）；30 个改名为 .yml.disabled |
+| 60 | 中后期 | 上游审计：Issue 自动关闭与 Pages 日状态 | 已完成（f1d6ea8c/591790a1/1a627ef6）；6 关闭 26 开启，显式 handled 标记 |
 
 ### Todudi 标题与界面规则（2026-12-26 最新）
 
-- 所有 Todudi 任务标题统一使用 `[#<id>]` 前缀；当前 ID 范围 5–56。引用任务时用 `[#8]`、`[#27]`、`[#44]` 这种形式。
+- 所有 Todudi 任务标题统一使用 `[#<id>]` 前缀；当前 ID 范围 5–60。引用任务时用 `[#8]`、`[#27]`、`[#44]`、`[#60]` 这种形式。
 - 项目拆分：project 1「Idle13 v1」任务已全部完成；`[#27]` 是 v1 最终任务（`[#12]` 的子任务）并已完成。project 2「Idle13 中后期」显示中后期任务（#13、#16、#28、#29、#43–#47 等）。
 - 项目主列表默认只显示顶层未完成任务（`task_show_completed=false`）；已完成任务和子任务默认不显示。`[#17]`–`[#27]` 属于 `[#12]`；`[#30]`–`[#34]` 属于 `[#28]`；`[#35]`–`[#38]` 属于 `[#29]`；`[#39]`–`[#42]` 属于 `[#14]`/`[#40]`；`[#48]`–`[#50]` 属于 `[#44]`；`[#51]`–`[#53]` 属于 `[#45]`；`[#54]` 属于 `[#10]`；`[#55]`–`[#56]` 属于 `[#47]`。
 - v1 blockers：无；首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，用户已确认本地测试无问题，v1 完成；正式部署待用户执行；`[#28]` 首版暂缓不阻塞。project 2 的任务不阻塞 v1。
@@ -429,8 +438,9 @@ Todudi 目前有两个项目：
 - 查看结果：
   - GitHub Issues（每个审计日一个 `[上游审计] YYYY-MM-DD`）
   - `automation/upstream-audit` 分支的 `docs/upstream-audit/ledger.json` 和 `reports/`
-- 自动任务只审计前一天；不自动补历史缺口。2026-12-26 留给下一次自动任务。
+- 自动任务只审计前一天；不自动补历史缺口。2026-12-26 已审计，以后继续由每日 schedule 审计前一天 UTC。
 - 11.25 第一次运行曾卡住，取消后重试成功；遇到单次卡住先检查 run log，再取消并重试该日期。
+- 查看完成状态与 Issue 自动关闭：Pages 站点、`automation/upstream-audit` 的 ledger/日报；继承历史（`audit_date < 2026-12-26`）的 REMOVE/REVIEW/KEEP_FLAG 需要显式 `/handled <sha前缀> [DONE] [备注]` 标记（或手动运行 `upstream-handled.yml`），才能算最终完成。
 
 ### Pack / Release
 
@@ -465,7 +475,7 @@ Todudi 目前有两个项目：
 - **把 `git clone --no-checkout` 临时仓库留在工作区**：VS Code 会把空工作树显示成数万条“暂存删除”。审计脚本在系统临时目录运行；本地测试完必须清理，不要放在 `Idle13project\_tmp`。
 - **以为 schedule 能补历史**：schedule 只审计前一个 UTC 日；历史日期要手动按天 `workflow_dispatch`。
 - **一次排多个审计 dispatch**：concurrency 组会串行，pending run 可能被后续排队取消；要等一个完成再触发下一个。
-- **把审计 `history_status` 当精确证据**：目前是文件存在性启发式，不是 patch 完全比对。
+- **把审计 `history_status` 当精确证据**：目前是文件存在性启发式，不是 patch 完全比对；`audit_date < 2026-12-26` 的 `ALREADY_APPLIED` / `PARTIAL` / `REMOVED` 只是 fork 继承历史与模块删除的结果，不能当作用户已处理；REMOVE / REVIEW / KEEP_FLAG 需要显式 `handled=DONE`。
 - **再次引入 Pullfrog**：当前审计是直接调用 OpenAI-compatible API；不要为了“agent 平台”再增加 GitHub App/OIDC。
 - **删除 `automation/upstream-audit` 分支**：它保存 ledger 和报告；不要当作临时分支删掉。
 - **以为审计能自动改代码**：它只生成分类/报告/Issue，不自动回移、不自动合并。
@@ -503,4 +513,5 @@ Todudi 目前有两个项目：
 - Todudi：**project 1「Idle13 v1」只保留首版任务，最终任务 `[#27]`；中后期任务在 project 2「Idle13 中后期」**。
 - dmrun：**#6 只完成 runtime 移除；彻底清理在 #43（中后期）**。
 - 上游审计：**每天 00:00 UTC 自动审计前一天；数据在 `automation/upstream-audit`；只报告不合并**。
+- 审计页面/关闭：**Pages https://idlestation13.github.io/Idle13/；Issue 仅在当天全部完成或全 REMOVE 时自动关闭；继承历史（<2026-12-26）的 KEEP_FLAG/REMOVE/REVIEW 必须显式 `/handled <sha> [DONE] [备注]` 才算最终完成；已关闭 Issue 不自动重开**。
 - 跟踪：**Todudi 是任务状态唯一来源**。
