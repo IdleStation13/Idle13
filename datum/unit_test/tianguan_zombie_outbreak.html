@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>/datum/unit_test/tianguan_zombie_outbreak - /tg/ Station 13</title></head><body><header><a href="index.html">/tg/ Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>tianguan_zombie_outbreak <aside>/<a href="datum.html">datum</a>/<a href="datum/unit_test.html">unit_test</a>/<a href="datum/unit_test/tianguan_zombie_outbreak.html">tianguan_zombie_outbreak</a></aside> <a href="https://github.com/IdleStation13/Idle13/blob/145d093938b776f947fbcca779fa540312565439/code/modules/unit_tests/~tianguan/zombie_outbreak.dm#L7"><img src="git.png" width="16" height="16" title="code/modules/unit_tests/~tianguan/zombie_outbreak.dm 7"></a></h1><p>回归验证 PR #46（三阶段僵尸感染、阻滞剂、喷涌性大出血、快速转化与尸潮 AI）：</p>
+<ol>
+<li>阻滞剂合成、阶段速率乘数、清除太空西林及 2u 过量自清；</li>
+<li>阶段三全身撕裂伤遇止血触发喷涌性大出血（3 倍上限出血量）；</li>
+<li>Romero（含 converts_living）与 HNZ1 的死亡转化、治愈取消定时器、重复信号无报错、僵尸耐力免疫；</li>
+<li>尸潮热点缓存字符串键不越界、弱引用与 Destroy 清理、relay_attackers 反击、目标上限 4、
+远距第三阶段拖拽先寻路移动、玩家召集/解除/尸潮技能，以及健康扫描显示。</li>
+</ol></main><footer>tgstation.dme <a href="https://github.com/IdleStation13/Idle13/tree/145d093938b776f947fbcca779fa540312565439">145d093</a> (main) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

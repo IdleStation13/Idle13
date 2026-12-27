@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_tianguan/modules/uar_officer/readme.md - /tg/ Station 13</title></head><body><header><a href="index.html">/tg/ Station 13</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>modular_tianguan/modules/uar_officer/readme.md <a href="https://github.com/IdleStation13/Idle13/blob/145d093938b776f947fbcca779fa540312565439/modular_tianguan/modules/uar_officer/readme.md"><img src="git.png" width="16" height="16" title="modular_tianguan/modules/uar_officer/readme.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>https://github.com/TianguanStation/Tianguan13/pull/32</p>
+<h2 id="团结联盟印章-uar-officer-模块">团结联盟印章（UAR_OFFICER 模块）</h2>
+<p>Module ID: <code>UAR_OFFICER</code></p>
+<h3 id="description">Description:</h3>
+<p>团结联盟审查官（UAR Inspector）的整套装备与身份件模块：制服/帽子/手套/靴子、耳机、PDA、行政 ID、UAR 与 WSR 国旗、招聘信标、指挥售货机补充，以及<strong>团结联盟印章</strong>（<code>/obj/item/stamp/uar</code>，可盖在公文上，审查官开局携带）。</p>
+<p>印章继承上游 <code>/obj/item/stamp</code>，盖章机制完全沿用上游（左键点纸、右键速盖、<code>MODE_STAMPING</code>）。三处外观分工：</p>
+<table><thead><tr><th>出现位置</th><th>用哪张图</th><th>实现</th></tr></thead><tbody>
+<tr><td>物品图标（背包 / 地上 / 手持托盘）</td><td>上游 <code>icons/obj/service/bureaucracy.dmi</code> 的 <code>stamp-hos</code>（安保主管红章）</td><td><code>icon</code> / <code>icon_state</code></td></tr>
+<tr><td>纸张<strong>物品图标</strong>上的小印记</td><td>上游 <code>paper_stamp-hos</code>（红色斜矩形）</td><td><code>add_stamp()</code> 按 <code>paper_&lt;icon_state&gt;</code> 取</td></tr>
+<tr><td>纸面<strong>窗口</strong>（TGUI PaperSheet）里的大印记</td><td>模块自带 <code>icons/stamp_uar.png</code>（121×54，与上游印章同画布、1:1）</td><td>覆盖 <code>get_writing_implement_details()</code>，<code>stamp_class = icon_class_name(&quot;uar_stamp&quot;)</code></td></tr>
+</tbody></table>
+<h3 id="tg-proc-file-changes">TG Proc/File Changes:</h3>
+<ul>
+<li><code>code/modules/asset_cache/assets/paper.dm</code>：<code>/datum/asset/spritesheet/simple/stamps</code> 的 <code>assets</code> 表新增一条 <code>&quot;uar_stamp&quot; = 'modular_tianguan/modules/uar_officer/icons/stamp_uar.png'</code>（带 <code>TIANGUAN EDIT ADDITION</code> 标记；只是往列表里追加一项，既有条目未改）。必须动 core 的原因：<code>assets</code> 是声明式 var list，模块内追加只能整表重声明，那要把上游约 50 条印章条目全部抄一遍，上游新增印章就漂。</li>
+</ul>
+<h3 id="modular-overrides">Modular Overrides:</h3>
+<ul>
+<li><code>/obj/item/stamp/chameleon/get_writing_implement_details()</code>：变色龙印章选中团结联盟外观时，纸面窗口使用联盟章图。</li>
+</ul>
+<h3 id="defines">Defines:</h3>
+<ul>
+<li>N/A</li>
+</ul>
+<h3 id="included-files-that-are-not-contained-in-this-module">Included files that are not contained in this module:</h3>
+<ul>
+<li><code>code/modules/asset_cache/assets/paper.dm</code>：纸面窗口大图必须走 stamps 精灵表（见上「TG Proc/File Changes」）。</li>
+<li><code>code/modules/paperwork/stamps.dm</code>：上游 <code>/obj/item/stamp</code> 基类与其 <code>get_writing_implement_details()</code>。</li>
+</ul>
+<h3 id="credits">Credits:</h3>
+<ul>
+<li>原始实现：天关旧库 TianGuan13（commit <code>7e53669</code>「团结联盟印章：审查官开局携带，外观沿用上游红色印章，纸面窗口用联盟印章图」）</li>
+<li>迁移回本库：mohu19</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/IdleStation13/Idle13/tree/145d093938b776f947fbcca779fa540312565439">145d093</a> (main) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>
