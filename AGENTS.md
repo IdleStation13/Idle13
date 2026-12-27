@@ -128,7 +128,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 基线标签是上游参考点，不是 Release。
 - 当前 `main` 已包含 dmrun 移除（`c2c87e61`）、README 勾选（`02ab514b`）、上游审计系统（PR #2）、每日 UTC schedule（PR #3）以及 v1 清理（#8–#15）。
 - `main` 已包含 v1 清理提交 `6fb038e2`（fast-forward 合自 `release/v1`）、release 文档记录，以及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；此前 PR #2 合并提交 `9763ea65`、PR #3 合并提交 `0a675964`。
-- 2026-12-27 审计/CI 进展：`24a6d288` 台账自动标记已回移；`54ff63a9` GitHub Pages 静态审计站点 + 禁用 30 个上游残留 workflow；`f1d6ea8c` Issue 自动关闭；`591790a1` 关闭规则调整；`1a627ef6` 显式 `handled` 标记与继承历史规则；当前 `main` = `1a627ef6`。
+- 2026-12-27 审计/CI 进展：`24a6d288` 台账自动标记已回移；`54ff63a9` GitHub Pages 静态审计站点 + 禁用 30 个上游残留 workflow；`f1d6ea8c` Issue 自动关闭；`591790a1` 关闭规则调整；`1a627ef6` 显式 `handled` 标记与继承历史规则；审计/CI 逻辑截至 `1a627ef6`（后续文档提交以 git log 为准）。
 - 当前仓库历史很长，本地是 shallow + partial clone + sparse-checkout。不要在没有确认网络和空间的情况下做全量 clone。
 
 ### 本地 sparse-checkout
@@ -223,7 +223,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - PR #2 合并提交 `9763ea65`：手动按日审计、分批、ledger、Issue。
   - PR #3：每日 UTC 00:00 schedule，日期口径改为 UTC。
   - 之前的 `c2c87e61`（删除 `modular_dmrun/`）和 `02ab514b`（README 勾选）仍在历史中。
-  - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`upstream-applied.yml`、`upstream-pages.yml`、`upstream-issues.yml`、`upstream-handled.yml`，以及 `tools/upstream-audit/audit.py`、`day_status.py`、`render_site.py`、`sync_issues.py`、`mark_handled.py` 与 `docs/upstream-audit/`；当前 `main` = `1a627ef6`。
+  - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`upstream-applied.yml`、`upstream-pages.yml`、`upstream-issues.yml`、`upstream-handled.yml`，以及 `tools/upstream-audit/audit.py`、`day_status.py`、`render_site.py`、`sync_issues.py`、`mark_handled.py` 与 `docs/upstream-audit/`；审计/CI 逻辑截至 `1a627ef6`（后续文档提交以 git log 为准）。
   - 本地当前 `release/v1` 与 `main` 均已包含 v1 清理提交 `6fb038e2`、release 文档记录及 README/AGENTS/NOTICE 身份与 BYOND 术语修正（`ff040668`）；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；任务 27 已完成：首个 idle-* Release `idle-2026-12-27` 已发布（pack run 52084639792，本地测试包），用户已确认本地测试无问题；两份 AGENTS 内容一致，README 中英文同步。
 - 上游审计：
   - 已覆盖 2026-11-16 到 2026-12-26 共 32 个有提交日期、291 个候选提交、32 个审计 Issue；分类汇总 KEEP 134 / REMOVE 51 / KEEP_FLAG 47 / REVIEW 59。
