@@ -84,6 +84,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
             libc6:i386 libstdc++6:i386 zlib1g:i386 unzip zip
+          # libbyond.so 的 DT_NEEDED 里有 libcurl.so.4 —— 缺了 DreamMaker 起不来（编译步骤秒挂）
+          sudo apt-get install -y -qq --no-install-recommends libcurl4t64:i386 \
+            || sudo apt-get install -y -qq --no-install-recommends libcurl4:i386
 
       - name: Fetch BYOND ${{ steps.deps.outputs.byond }} (Linux)
         shell: bash
@@ -97,6 +100,13 @@ jobs:
           unzip -q -o /tmp/byond.zip -d byond
           test -f byond/byond/bin/DreamMaker
           ( cd byond/byond && make here >/dev/null )
+          # 32 位依赖自检（缺库要在这里就报出来，不要等到 compile 步骤只说 exit 1）
+          export LD_LIBRARY_PATH="$PWD/byond/byond/bin:${LD_LIBRARY_PATH:-}"
+          ldd byond/byond/bin/libbyond.so > /tmp/byond-ldd.txt 2>&1 || true
+          cat /tmp/byond-ldd.txt
+          if grep -q 'not found' /tmp/byond-ldd.txt; then
+            echo "missing 32-bit libs:"; grep 'not found' /tmp/byond-ldd.txt; exit 1
+          fi
           echo "BYOND ok: $ver"
 
       - name: Fetch packaging scripts (patch-lobby / patch-compile)
