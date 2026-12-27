@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Shared day-level status rules for the upstream audit ledger.
 
-A day is auto-closable only when every commit is a KEEP and every commit is
-done (history_status ALREADY_APPLIED or an applied cherry-pick record). All
-other days stay open with explicit reasons.
+A day is auto-closable when every commit in that day is done (history_status
+ALREADY_APPLIED or an applied cherry-pick record), regardless of decision.
+A day whose commits are all REMOVE is also closable even when unapplied,
+because REMOVE commits are not meant to be backported. Any other day with an
+unapplied commit stays open.
 """
 
 from __future__ import annotations
@@ -22,30 +24,33 @@ def day_status(entries: list[dict]) -> dict:
     decisions = Counter(str(e.get("decision") or "REVIEW") for e in entries)
     done = sum(1 for e in entries if is_done(e))
     applied = sum(1 for e in entries if isinstance(e.get("applied"), dict))
-    pending_keep = sum(
-        1
-        for e in entries
-        if str(e.get("decision") or "REVIEW") == "KEEP" and not is_done(e)
+    pending = total - done
+    pending_by_decision = Counter(
+        str(e.get("decision") or "REVIEW") for e in entries if not is_done(e)
     )
     reasons: list[str] = []
-    if pending_keep:
-        reasons.append(f"{pending_keep} 个 KEEP 未应用")
-    if decisions.get("REMOVE", 0):
-        reasons.append(f"{decisions['REMOVE']} 个 REMOVE")
-    if decisions.get("KEEP_FLAG", 0):
-        reasons.append(f"{decisions['KEEP_FLAG']} 个 KEEP_FLAG")
-    if decisions.get("REVIEW", 0):
-        reasons.append(f"{decisions['REVIEW']} 个 REVIEW")
+    for key in DECISIONS:
+        count = pending_by_decision.get(key, 0)
+        if count:
+            reasons.append(f"{count} 个 {key} 未应用")
 
-    closable = total > 0 and decisions.get("KEEP", 0) == total and done == total
+    all_done = total > 0 and pending == 0
+    all_remove = total > 0 and decisions.get("REMOVE", 0) == total
+    closable = all_done or all_remove
+    if all_done:
+        close_reason = "全部提交均已应用"
+    elif all_remove:
+        close_reason = "当天全部为 REMOVE（无需回移）"
+    else:
+        close_reason = ""
     return {
         "closable": closable,
+        "close_reason": close_reason,
         "total": total,
         "done": done,
-        "pending": total - done,
+        "pending": pending,
         "applied": applied,
         "decisions": {key: decisions.get(key, 0) for key in DECISIONS},
-        "pending_keep": pending_keep,
         "reasons": reasons,
     }
 
@@ -53,10 +58,7 @@ def day_status(entries: list[dict]) -> dict:
 def day_issue_body(date_text: str, entries: list[dict], site_url: str = "") -> str:
     status = day_status(entries)
     if status["closable"]:
-        text = (
-            f"该审计日（{date_text}）全部提交均为 KEEP 且已应用"
-            "（history_status=ALREADY_APPLIED 或已有自动回移记录），自动关闭。"
-        )
+        text = f"该审计日（{date_text}）{status['close_reason']}，自动关闭。"
     else:
         reasons = "、".join(status["reasons"]) or "存在未完成项"
         text = f"该审计日（{date_text}）暂不满足自动关闭条件：{reasons}。"

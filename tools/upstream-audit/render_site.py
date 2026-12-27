@@ -462,7 +462,7 @@ def render_day(
     if evaluation["closable"]:
         issue_html = (
             '<span class="badge badge-done">可自动关闭</span> '
-            '<span class="muted">全部提交均为 KEEP 且已应用</span>'
+            f'<span class="muted">{esc(evaluation.get("close_reason") or "全部提交均已应用")}</span>'
         )
     else:
         reasons = "；".join(evaluation["reasons"]) or "存在未完成项"

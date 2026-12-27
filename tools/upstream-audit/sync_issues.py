@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Auto-close completed daily upstream-audit issues.
 
-A day is eligible only when every commit is KEEP and every commit is done
-(history_status ALREADY_APPLIED or has an applied cherry-pick record). Issues
-are closed with a short bot comment; non-eligible open issues are left alone
-and closed issues are never reopened automatically.
+A day is eligible only when every commit in that day is done
+(history_status ALREADY_APPLIED or has an applied cherry-pick record),
+regardless of its decision. Issues are closed with a short bot comment;
+non-eligible open issues are left alone and closed issues are never
+reopened automatically.
 """
 
 from __future__ import annotations

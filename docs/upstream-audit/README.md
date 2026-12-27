@@ -147,17 +147,17 @@ The workflow triggers when **Upstream Audit** or **Upstream Applied Ledger** com
 
 `.github/workflows/upstream-issues.yml` runs after **Upstream Audit** or **Upstream Applied Ledger** completes, on manual `workflow_dispatch`, and on a 6-hour safety schedule. It reads the ledger, matches issues titled `[上游审计] YYYY-MM-DD`, and applies the day rule in `tools/upstream-audit/day_status.py`.
 
-A day is auto-closable only when **every commit is `KEEP` and every commit is done** (`history_status` is `ALREADY_APPLIED` or the entry has an `applied` cherry-pick record). In that case the bot closes the issue with `state_reason=completed` and a short comment linking to the day page. Closed issues are not reopened automatically.
+A day is auto-closable when **every commit in that day is done** (`history_status` is `ALREADY_APPLIED` or the entry has an `applied` cherry-pick record), regardless of decision, **or** when every commit in the day is `REMOVE` (even if unapplied, because REMOVE commits are not meant to be backported):
 
-Possible day states (a day can have several keep-open reasons at once):
+- only `KEEP` and all applied → close
+- `KEEP` + `KEEP_FLAG`: stay open until all `KEEP_FLAG` commits are also applied, then close
+- with `REMOVE` or `REVIEW`: all of those commits must also be applied before close
+- all `REMOVE` → close even when unapplied
+- any other unapplied commit → stay open; the day page lists the unapplied counts by decision
 
-- **可自动关闭** — all commits `KEEP`, all done (for example 2026-11-16)
-- **保持开启** — one or more `KEEP` commits are not applied yet
-- **保持开启** — contains `REMOVE`
-- **保持开启** — contains `KEEP_FLAG`
-- **保持开启** — contains `REVIEW`
+When the rule matches, the bot closes the issue with `state_reason=completed` and a short comment linking to the day page. Closed issues are not reopened automatically. Days that do not match the rule are left for manual closing.
 
-The Pages index has an `Issue` column and each day page shows the auto-close result and reasons. The rule is intentionally conservative; broaden it in `day_status.py` if the closure policy changes.
+The Pages index has an `Issue` column and each day page shows the auto-close result and reasons. The shared rule lives in `tools/upstream-audit/day_status.py`.
 
 ## Decisions
 
