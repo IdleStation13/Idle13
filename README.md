@@ -121,7 +121,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 
 ### v0.2 — self-hostable
 
-- [x] Publish a server pack repository (manual builds only; no official Release yet).
+- [x] Publish a server pack repository (manual builds only); first idle-* release package (idle-2026-12-27) published for local testing.
 - [x] Add consolidated AGPL notices, credits, and a source-offer link ([NOTICE.md](NOTICE.md), [CREDITS.md](CREDITS.md)).
 - [ ] Add CI for stock BYOND compilation, no-dmrun checks, unit tests, and boot smoke tests.
 - [x] Add `baseline/` tags and an upstream sync ledger.
@@ -159,7 +159,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 - **Entry point:** `tgstation.dme`.
 - **Build toolchain:** stock DreamMaker / the project build scripts. dmrun is not required and is not supported.
 - **Chinese localization:** runtime in `modular_zh/modules/i18n/`, translations in `strings/i18n/`, tooling in `tools/i18n/`.
-- **Server packaging:** manual GitHub Actions builds in [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack); no official Idle Station Release yet. Artifact builds are used for validation.
+- **Server packaging:** manual GitHub Actions builds in [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack); the first Idle Station release package (`idle-2026-12-27`) is published for local testing. Formal production deployment and server naming are pending. Artifact builds are used for validation.
 
 The server runtime is Chinese-first; code identifiers remain English. Translation changes should follow the existing i18n tooling and tests.
 

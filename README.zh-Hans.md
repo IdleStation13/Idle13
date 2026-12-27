@@ -121,7 +121,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 
 ### v0.2 — 可自托管
 
-- [x] 发布独立的服务器打包仓库（仅手动构建；尚无正式 Release）。
+- [x] 发布独立的服务器打包仓库（仅手动构建）；首个 idle-* 发布包（idle-2026-12-27）已发布用于本地测试。
 - [x] 补充 AGPL 声明、CREDITS 和源码提供链接（[NOTICE.md](NOTICE.md)、[CREDITS.md](CREDITS.md)）。
 - [ ] 增加 CI：原版 BYOND 编译、无 dmrun 检查、单元测试、启动冒烟测试。
 - [x] 添加 `baseline/` tag 和上游同步台账。
@@ -159,7 +159,7 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 - **入口：** `tgstation.dme`。
 - **构建工具链：** 原版 DreamMaker / 项目构建脚本。不需要也不支持 dmrun。
 - **中文本地化：** 运行时在 `modular_zh/modules/i18n/`，译文在 `strings/i18n/`，工具在 `tools/i18n/`。
-- **服务器打包：** 使用 [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack) 中的手动 GitHub Actions 构建；尚无正式 Idle Station Release，Artifact 构建用于验证。
+- **服务器打包：** 使用 [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack) 中的手动 GitHub Actions 构建；首个 Idle Station 发布包（`idle-2026-12-27`）已发布用于本地测试，正式部署与服务器名称待定。Artifact 构建用于验证。
 
 服务端默认中文；代码标识符保持英文。翻译改动应遵循现有 i18n 工具和测试流程。
 

@@ -31,7 +31,7 @@
 - 先去除 **TianGuan 特征**：品牌/名称/logo、赞助与蓝红球宠物、标题页/wiki/Afdian/guide_browser、服务器名单与外部配置、TianGuan Star 的显示和名单限制等。
 - **最终目标是完全切割**：Idle Station 将拥有自己的 lore 与规则；TianGuan13 的 lore 将被完全移除，不得把 TianGuan13 的背景故事当作 Idle Station 自己的设定延续。
 - **首版进度安排**：为尽快开服，lore 及 lore 绑定玩法可以暂时保留；`[#28]` 延后，不是首个开服版本的 blocker。但这只是临时过渡，不代表放弃完全切割。
-- 当前首个可开服版本的阻断项：无；`[#27]` 是 v1 最终任务（首个可开服版本 / 首个 idle-* Release），等待用户明确要求后发布。lore 清理后续再做，但最终必须完成。
+- 当前首个可开服版本的阻断项：无；`[#27]` 是 v1 最终任务（首个可开服版本 / 首个 idle-* Release）；首个 idle-* Release（`idle-2026-12-27`，本地测试包）已发布，等待用户本地测试与正式部署/手动改服名。lore 清理后续再做，但最终必须完成。
 - 天关内容按本文件第 6 节的“TianGuan 内容的选择性保留标准”审查，不整体继承。
 - Todudi 已拆分项目：project 1「Idle13 v1」只保留首版任务；中后期任务已放到 project 2「Idle13 中后期」，不要把中后期任务塞回 v1。
 
@@ -97,7 +97,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 不直接合并 SPLURT 或 SPLURT-zh。
 - 不自动合并上游到生产分支；回移必须经过审查。
 - 上游审计只做分类和报告，不自动回移、不自动合并；`KEEP` 仍需人工处理。
-- 发布前必须完成 `[#27]` 的所有 blocker。当前首版没有未完成的 blocker；`[#27]` 是 v1 最终任务。`[#28]`（lore）按最新用户要求首版暂缓，不作为首版 blocker，但最终必须完成 TianGuan13 lore 的完全移除，并建立 Idle Station 自己的 lore 与规则。
+- 发布前必须完成 `[#27]` 的所有 blocker。当前首版没有未完成的 blocker；`[#27]` 是 v1 最终任务；首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，等待用户本地测试与正式部署。`[#28]`（lore）按最新用户要求首版暂缓，不作为首版 blocker，但最终必须完成 TianGuan13 lore 的完全移除，并建立 Idle Station 自己的 lore 与规则。
 - 未获用户明确指示，不发布 Release、不改 Latest、不删除历史 Release。
 - 不把主仓库和 pack 仓库的旧上游 URL/镜像当成生产源码。
 
@@ -126,8 +126,8 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 当前生产远端：`origin` = `git@github.com:IdleStation13/Idle13.git`。
 - 基线标签：`baseline/tianguan-2026-12-25` → `35cc6f56676d84506d31e00ad7f24023ac327ea8`。
 - 基线标签是上游参考点，不是 Release。
-- 当前 `main` 已包含 dmrun 移除（`c2c87e61`）、README 勾选（`02ab514b`）、上游审计系统（PR #2）和每日 UTC schedule（PR #3）。
-- 当前 `main` 的最新合并提交：`0a675964`（PR #3）；PR #2 合并提交 `9763ea65`。
+- 当前 `main` 已包含 dmrun 移除（`c2c87e61`）、README 勾选（`02ab514b`）、上游审计系统（PR #2）、每日 UTC schedule（PR #3）以及 v1 清理（#8–#15）。
+- 当前 `main` 最新提交：`6fb038e2`（v1 清理与文档，fast-forward 合自 `release/v1`）；此前 PR #2 合并提交 `9763ea65`、PR #3 合并提交 `0a675964`。
 - 当前仓库历史很长，本地是 shallow + partial clone + sparse-checkout。不要在没有确认网络和空间的情况下做全量 clone。
 
 ### 本地 sparse-checkout
@@ -178,7 +178,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 自动同步 workflow 已删除；**不要重新引入 `SYNC_TOKEN`/PAT 需求**。
 - 零差异镜像 `rrrrrede1/Tianguan13` 需要时在 GitHub 页面手动 **Sync fork**；不会自动同步，也不会触发构建。
 - Pack 源码是 `IdleStation13/Idle13`，不是旧的 TianGuan 镜像。
-- Pack 当前没有新的 Idle Station Release；旧 5 条 `server-*` 是历史归档，Latest 仍可能指向旧 Release。
+- Pack 当前已有首个 Idle Station Release：`idle-2026-12-27`（本地测试包；默认服务器名 `Idle Station 本地测试服`）；旧 5 条 `server-*` 是历史归档。
 - 保留 SPLURT workflow 和 `launcher_splurt/`；不要删除。
 
 ### 上游审计系统
@@ -203,19 +203,19 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 
 ---
 
-## 4. 2026-12-26 当前进展
+## 4. 2026-12-27 当前进展
 
 这些是写本文件时的状态；新 session 必须重新查询 Git 和 Todudi，不要盲信这一节。
 
 - **用户最新目标**：尽快产出能开服的版本；先移除 TianGuan 特征；lore 首版暂留，`[#28]` 延后且不再是首版 blocker。**最终必须完全切割**：彻底移除 TianGuan13 lore，Idle Station 建立自己的 lore 与规则；TianGuan13 内容按本文件选择性保留。
 
 - 生产仓库：
-  - `main` 最新合并提交 `0a675964`（PR #3）。
+  - `main` 最新提交 `6fb038e2`（v1 清理与文档，fast-forward 合自 `release/v1`）。
   - PR #2 合并提交 `9763ea65`：手动按日审计、分批、ledger、Issue。
   - PR #3：每日 UTC 00:00 schedule，日期口径改为 UTC。
   - 之前的 `c2c87e61`（删除 `modular_dmrun/`）和 `02ab514b`（README 勾选）仍在历史中。
   - `main` 当前包含 `.github/workflows/upstream-audit.yml`、`tools/upstream-audit/`、`docs/upstream-audit/`。
-  - 本地当前在 `release/v1` 集成分支（从 `main` 的 23f300b0 拉出）；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；两份 AGENTS 内容一致，README 中英文同步。
+  - 本地当前 `release/v1` 与 `main` 均已到 `6fb038e2`；任务 11 文档已提交；任务 8 已完成并验证（54c59671，pack run 51998471717）；任务 9 已完成并验证（ebeaba2d，pack run 52002253811；pack 仓库 a210887）；任务 10/54 已完成并验证（8f0c0e0f，pack run 52005265384）；任务 15 已完成并验证（cd95004a，pack run 52080262355）；首个 idle-* Release `idle-2026-12-27` 已发布（pack run 52084639792，本地测试包）；两份 AGENTS 内容一致，README 中英文同步。
 - 上游审计：
   - 历史回填已完成：2026-11-16 到 2026-12-25 共 31 个有提交的日期，277 个候选提交，31 个审计 Issue。
   - 回填分类汇总：KEEP 128 / REMOVE 47 / KEEP_FLAG 44 / REVIEW 58。
@@ -224,10 +224,8 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - 11.25 第一次运行卡住，取消后重试成功；其余运行成功。
   - 数据在 `automation/upstream-audit` 分支，不在 `main`；Issues 已开启。
 - 验证构建：
-  - Run `51830026944`，来源 commit `c2c87e61`，BYOND 516.1693。
-  - `Compile DM`、资源审计、真实启动 smoke 全部通过。
-  - Artifact：`Idle13-Server-c2c87e61`，约 1.2 GB，保留 14 天。
-  - 这是 **Artifact 验证**，没有发布 Release。
+  - 首个 Release：`idle-2026-12-27`（本地测试包，pack run 52084639792，source main / 6fb038e2）；Build tgui & tgfont、Compile DM、资源审计、真实启动 smoke 全部通过；资产含 `Idle13-Server-6fb038e2-win64.zip`、`Idle13-Source-6fb038e2.zip`、`SHA256SUMS.txt`。
+  - 更早的 Artifact 验证：Run `51830026944`，来源 commit `c2c87e61`，BYOND 516.1693；当时只做 Artifact 验证，未发布 Release。
 - Pack：
   - 仓库已改名为 `rrrrrede1/idle13-server-pack`。
   - README/launcher/docs 完成 Idle Station 迁移。
@@ -235,7 +233,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
   - 构建只手动触发；没有自动同步、没有 PAT。
 - 任务状态要点（必须重新拉取 Todudi）：
   - Todudi 已拆分项目：project 1「Idle13 v1」只保留首版任务与已完成历史；project 2「Idle13 中后期」承接中后期任务，全部不阻塞 v1。
-  - project 1：当前没有未完成的 v1 blocker；`[#27]` 为 v1 最终任务，等待用户明确要求后发布；`[#8]`、`[#9]`、`[#10]`（含子任务 #54）、`[#15]` 已完成并验证；`[#11]` 已完成；`[#6]` 已完成但仅限 runtime 移除（彻底清理见 `[#43]`）。
+  - project 1：当前没有未完成的 v1 blocker；`[#27]` 为 v1 最终任务，首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，等待用户本地测试与正式部署/手动改服名；`[#8]`、`[#9]`、`[#10]`（含子任务 #54）、`[#15]` 已完成并验证；`[#11]` 已完成；`[#6]` 已完成但仅限 runtime 移除（彻底清理见 `[#43]`）。
   - project 1 已完成：5、6、7、8、9、10、11、12、14、15、17–24、26、39–42（14/39–42 为上游审计系统；26 首次构建；11 为 NOTICE/CREDITS + README/AGENTS；10 含子任务 54）。
   - project 2：`[#13]` CI、`[#16]` 严格 SFW、`[#25]` 旧 Release、`[#28]` lore 完全切割（30–34）、`[#29]` 翻译统一（35–38）；新增 `[#43]` 彻底移除 dmrun、`[#44]` SPLURT 独立上游审计与审核回移（48–50）、`[#45]` TianGuan 13 最终快照/上游策略（51–53）、`[#46]` 本地化独立维护、`[#47]` Idle Station 自有 lore/设定/规则（子任务 55–56）。均未完成。
   - `[#25]` 已移至 project 2，仍被 `[#27]` 阻塞（等待 v1 发布后再处理）。
@@ -287,7 +285,7 @@ Todudi 目前有两个项目：
 | 15 | v1 | 处理 TianGuan Star | 已完成（cd95004a，pack run 52080262355）；职业/物种 Star 门槛与可见显示已移除；时间/经验/导师门槛保留；等级后端保留但未启用 |
 | 23 | v1 | 停用 CT124/移除自动同步 | 已完成 |
 | 26 | v1 | 首次 Idle Station 构建/启动验证 | 已完成 |
-| 27 | v1 | v1 最终任务：产出首个可开服版本 / 发布首个 `idle-*` Release | waiting，blockers 已清零；等待用户明确要求发布；lore `[#28]` 首版不再阻塞（最终仍须完全切割） |
+| 27 | v1 | v1 最终任务：产出首个可开服版本 / 发布首个 `idle-*` Release | 首个 Release `idle-2026-12-27`（本地测试包）已发布；等待用户本地测试与正式部署/手动改服名；lore `[#28]` 首版不再阻塞（最终仍须完全切割） |
 | 13 | 中后期 | 建立 stock BYOND CI 与 no-dmrun 检查 | 未开始；project 2 |
 | 16 | 中后期 | 严格 SFW 清理 | backlog；project 2 |
 | 25 | 中后期 | 处理旧 Release | waiting，被 #27 阻塞；project 2 |
@@ -311,7 +309,7 @@ Todudi 目前有两个项目：
 - 所有 Todudi 任务标题统一使用 `[#<id>]` 前缀；当前 ID 范围 5–56。引用任务时用 `[#8]`、`[#27]`、`[#44]` 这种形式。
 - 项目拆分：project 1「Idle13 v1」当前没有顶层未完成 blocker 任务；`[#27]` 是 v1 最终任务（当前是 `[#12]` 的子任务）。project 2「Idle13 中后期」显示中后期任务（#13、#16、#28、#29、#43–#47 等）。
 - 项目主列表默认只显示顶层未完成任务（`task_show_completed=false`）；已完成任务和子任务默认不显示。`[#17]`–`[#27]` 属于 `[#12]`；`[#30]`–`[#34]` 属于 `[#28]`；`[#35]`–`[#38]` 属于 `[#29]`；`[#39]`–`[#42]` 属于 `[#14]`/`[#40]`；`[#48]`–`[#50]` 属于 `[#44]`；`[#51]`–`[#53]` 属于 `[#45]`；`[#54]` 属于 `[#10]`；`[#55]`–`[#56]` 属于 `[#47]`。
-- v1 blockers：无；入口/最终任务 `[#27]` 等待用户明确要求发布；`[#28]` 首版暂缓不阻塞。project 2 的任务不阻塞 v1。
+- v1 blockers：无；首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，`[#27]` 等待用户本地测试与正式部署；`[#28]` 首版暂缓不阻塞。project 2 的任务不阻塞 v1。
 
 ---
 
@@ -434,9 +432,9 @@ Todudi 目前有两个项目：
 
 - Pack 源码：`IdleStation13/Idle13`。
 - Pack 仓库：`rrrrrede1/idle13-server-pack`；本地克隆和 working copy 分别见第 3 节。
-- 目前没有新的 Idle Station Release；旧 `server-*` 为历史归档。
+- 已有首个 Idle Station Release：`idle-2026-12-27`（本地测试包）；旧 `server-*` 为历史归档。
 - 不自动同步 `rrrrrede1/Tianguan13`；手动 Sync fork。
-- 不在任务 27 完成前发布、切换 Latest 或改写旧 Release 标题。
+- 后续正式发布、再发布、切换 Latest 或改写旧 Release 标题仍需用户明确要求。
 - 不删除旧 `server-*` Release；它们要保留为历史归档，后续在任务 25 处理。
 
 ---
@@ -444,14 +442,14 @@ Todudi 目前有两个项目：
 ## 7. 常见陷阱
 
 - **把 SPLURT-zh 当 SPLURT 父项目**：错误。SPLURT-zh 是 TianGuan13 的中文翻译分支。
-- **以为 `main` 已完全去品牌**：错误。v1 清理目前都在 `release/v1`，尚未合并进 `main`；`[#28]` 只是暂缓。
+- **以为 `main` 已完全去品牌**：错误。v1 清理已合并到 `main`，但仍保留 TianGuan13 lore、旧 `server-*` Release 与待清理模块；`[#28]` 只是暂缓，最终必须完全切割。
 - **以为 lore 清理仍是首版 blocker**：错误。用户最新决定首版可暂留 lore；`[#28]` 后续再做。**但以为暂缓等于放弃也是错误的**：最终必须完全移除 TianGuan13 lore，并建立 Idle Station 自己的 lore 与规则。
 - **以为选择性保留等于整体继承 TianGuan13**：错误。只保留经审核、符合 Idle Station 设计/内容边界/规则的玩法、修复、QoL、兼容补丁和本地化；TianGuan13 lore、身份、品牌、赞助等不保留。标准见第 6 节。
 - **以为 TianGuan Star 属于“lore 暂留”可以保留显示**：错误。`[#15]` 已完成：职业/物种门槛与玩家可见 Star 显示已移除，名单为空；后续不要恢复 TianGuan Star。
 - **以为 NOTICE/CREDITS 只是可选附件**：错误。它们是公开二进制发布与 AGPL 源码提供说明的一部分；修改许可、来源或附带上游组件时必须同步更新。
 - **把中后期任务加回 v1 项目**：错误。project 1 只保留首版任务，project 2 承接中后期；v1 最终任务是 #27。
 - **以为 #6 已完成就等于 dmrun 彻底清理完**：错误。#6 只移除 runtime 模块与 include；彻底清理见 #43（含残留 README/dmrun.json/测试/死钩子）。
-- **把 README 旧句 “No production server pack yet” 当成事实**：该旧句已在本次 README 更新中移除；Pack 仓库存在，但没有正式 Release；以 Todudi 和 pack 目录为准。
+- **把 README 旧句 “No production server pack yet” 当成事实**：该旧句已在本次 README 更新中移除；Pack 仓库已有首个 `idle-*` Release（`idle-2026-12-27`，本地测试包），但不是正式部署版；以 Todudi 和 pack 目录为准。
 - **以为 pack 有自动同步**：错误。CT124 已关闭，自动同步 workflow 已删除；零差异镜像手动 Sync fork。
 - **以为 pack 需要 PAT**：错误。只手动构建，不需要 `SYNC_TOKEN`。
 - **以为打包需要 `dmrun`**：错误。目标 stock BYOND 516.1693。
@@ -459,7 +457,7 @@ Todudi 目前有两个项目：
 - **本地 `Test-Path` 判定仓库没有某文件**：sparse checkout 可能没检出；用 `git ls-tree`/`git show`。
 - **删除 `modular_tianguan` 全部内容**：会连带删掉玩法/RQoL/修复；任务 28 要先审计。
 - **把翻译分叉机械统一**：存在同形异义和不同英文源；先术语表、后报告、后门禁。
-- **在未获确认时发布 Release**：不允许；v1 blockers 已清零，但任务 27 仍需用户明确要求后才发布。
+- **在未获确认时发布 Release**：不允许；当前已有本地测试包 `idle-2026-12-27`；后续正式发布或重新发布仍需用户明确要求。
 - **把 `git clone --no-checkout` 临时仓库留在工作区**：VS Code 会把空工作树显示成数万条“暂存删除”。审计脚本在系统临时目录运行；本地测试完必须清理，不要放在 `Idle13project\_tmp`。
 - **以为 schedule 能补历史**：schedule 只审计前一个 UTC 日；历史日期要手动按天 `workflow_dispatch`。
 - **一次排多个审计 dispatch**：concurrency 组会串行，pending run 可能被后续排队取消；要等一个完成再触发下一个。
@@ -494,10 +492,10 @@ Todudi 目前有两个项目：
 - 不使用：**dmrun、13.5、CT124、自动镜像同步、PAT**。
 - 保留：**完整历史、上游署名、SPLURT workflow、旧 Release 归档、经审核选择性保留的玩法/修复/本地化**。
 - 不直接合并：**SPLURT / SPLURT-zh**。
-- #8/#9/#10/#15（含 #54）已完成，v1 blockers 清零；`[#27]` 等待用户明确要求发布。自有 wiki/规则/SOP 内容回填见 #55/#56（project 2）。
+- #8/#9/#10/#15（含 #54）已完成，v1 blockers 清零；首个 idle-* Release `idle-2026-12-27`（本地测试包）已发布，等待用户本地测试与正式部署。自有 wiki/规则/SOP 内容回填见 #55/#56（project 2）。
 - 内容策略：**TianGuan 内容选择性保留（标准见第 6 节），不整体继承**。
 - 完全切割：**Idle Station 将拥有自己的 lore 与规则；TianGuan13 lore 最终必须完全移除。首版暂留 lore、任务 28 延后且不阻塞首版，但暂缓不等于放弃；翻译统一（29）也未设为 blocker**。
-- 发布：**`[#27]`（v1 最终任务），v1 blockers 已清零；仍需用户明确要求后才发布**。
+- 发布：**已发布首个 idle-* Release `idle-2026-12-27`（本地测试包）；`[#27]` 等待用户本地测试与正式部署，后续发布需用户明确要求**。
 - Todudi：**project 1「Idle13 v1」只保留首版任务，最终任务 `[#27]`；中后期任务在 project 2「Idle13 中后期」**。
 - dmrun：**#6 只完成 runtime 移除；彻底清理在 #43（中后期）**。
 - 上游审计：**每天 00:00 UTC 自动审计前一天；数据在 `automation/upstream-audit`；只报告不合并**。
