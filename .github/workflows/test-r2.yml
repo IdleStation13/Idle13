@@ -99,3 +99,4 @@ jobs:
           esac
 
           echo "R2 smoke test OK"
+# retrigger R2 smoke test
