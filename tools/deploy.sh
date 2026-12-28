@@ -52,3 +52,7 @@ source modular_zubbers/tools/deploy_bubber.sh
 # SPLURT EDIT ADDITION BEGIN - Call our deploy too
 source modular_zzplurt/tools/deploy_splurt.sh
 # SPLURT EDIT ADDITION END - Call our deploy too
+
+# IDLE STATION EDIT ADDITION BEGIN - Copy module runtime assets missed by upstream deploys
+source tools/deploy_runtime_extras.sh
+# IDLE STATION EDIT ADDITION END - Copy module runtime assets missed by upstream deploys
