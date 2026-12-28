@@ -59,6 +59,8 @@ It also creates or updates one daily GitHub issue:
 
 The issue has the summary table and links to the full report and ledger. The full report can be larger than the issue body; the model never reads it. Repository Issues must be enabled for issue creation; if they are disabled, the report still lands on the automation branch and the workflow does not fail.
 
+Commit subjects in the issue body and reports rewrite bare `#NNN` references to `TianguanStation/Tianguan13#NNN`, so GitHub links them to the upstream issue/PR instead of an IdleStation issue with the same number. The `/handled` command accepts any unique SHA prefix from 7 to 40 hex characters (for example `/handled ff5c6fb DONE`); a shorter ambiguous prefix is rejected.
+
 The workflow runs daily at **00:00 UTC / 08:00 Asia/Shanghai** and audits the previous UTC day. GitHub Actions cron is UTC, so the schedule is `0 0 * * *`. GitHub may delay a scheduled run by a few minutes. Manual `workflow_dispatch` remains available for historical dates and dry runs.
 
 ## Candidate scope

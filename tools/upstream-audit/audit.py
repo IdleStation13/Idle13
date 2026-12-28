@@ -42,6 +42,18 @@ MAX_PATCH_PER_COMMIT = 20_000
 MAX_ISSUE_TABLE_ROWS = 150
 
 CHERRY_PICK_RE = re.compile(r"cherry[- ]picked from commit ([0-9a-fA-F]{7,40})")
+UPSTREAM_ISSUE_REF_RE = re.compile(r"(?<![\w/])#(\d+)")
+
+
+def link_upstream_issue_refs(text: object) -> str:
+    """Rewrite bare #NNN references to the TianGuan repository.
+
+    Upstream commit subjects such as ``merge #63`` otherwise auto-link to an
+    IdleStation issue with the same number when rendered by GitHub.
+    """
+    return UPSTREAM_ISSUE_REF_RE.sub(
+        lambda match: f"{TG_REPO}#{match.group(1)}", str(text or "")
+    )
 
 SKIP_PATCH_EXTENSIONS = {
     ".dmi",
@@ -630,7 +642,7 @@ def render_report(date_text: str, entries: list[dict], data_branch: str) -> str:
         sha = entry["sha"]
         lines.extend(
             [
-                f"### [{entry.get('decision', 'REVIEW')}] {entry.get('subject', '')}",
+                f"### [{entry.get('decision', 'REVIEW')}] {link_upstream_issue_refs(entry.get('subject', ''))}",
                 "",
                 f"- Commit：[{sha[:10]}](https://github.com/{TG_REPO}/commit/{sha})",
                 f"- 作者：{entry.get('author', '')}",
@@ -702,7 +714,7 @@ def render_issue_body(date_text: str, entries: list[dict], data_branch: str) -> 
         "| --- | --- | --- | --- | --- |",
     ]
     for entry in shown:
-        subject = str(entry.get("subject", "")).replace("|", "\\|").replace("\n", " ")
+        subject = link_upstream_issue_refs(entry.get("subject", "")).replace("|", "\\|").replace("\n", " ")
         author = str(entry.get("author", "")).replace("|", "\\|")
         lines.append(
             f"| [`{entry['sha'][:10]}`](https://github.com/{TG_REPO}/commit/{entry['sha']}) "
