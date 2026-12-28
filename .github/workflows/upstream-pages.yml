@@ -6,6 +6,16 @@ on:
     # workflows, so deploy when the ledger-writing workflows complete instead.
     workflows: ["Upstream Audit", "Upstream Applied Ledger", "Upstream Audit Handled"]
     types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "strings/i18n/**"
+      - "tools/i18n/**"
+      - "tools/localization-workbench/**"
+      - "tgui/packages/tgui/**"
+      - "**/*.dm"
+      - "**/*.dme"
+      - ".github/workflows/upstream-pages.yml"
   workflow_dispatch:
   schedule:
     # Safety refresh; normal updates are driven by workflow_run above.
@@ -22,16 +32,23 @@ concurrency:
 
 jobs:
   build:
-    name: Render audit site
+    name: Render audit and localization site
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout IdleStation scripts
+      - name: Checkout IdleStation scripts and localization inputs
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            tools/upstream-audit
+            /tools/upstream-audit/**
+            /tools/localization-workbench/**
+            /tools/i18n/**
+            /strings/i18n/**
+            /tgui/packages/tgui/**
+            /**/*.dm
+            /**/*.dme
 
       - name: Fetch latest audit ledger
         env:
@@ -54,6 +71,23 @@ jobs:
             --data-dir /tmp/upstream-audit-data \
             --out "$GITHUB_WORKSPACE/site"
 
+      - name: Render localization workbench
+        run: |
+          set -euo pipefail
+          node tools/localization-workbench/build.mjs \
+            --root "$GITHUB_WORKSPACE" \
+            --out "$GITHUB_WORKSPACE/site/i18n" \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main \
+            --commit "${GITHUB_SHA:0:12}"
+
+      - name: Verify localization workbench data
+        run: |
+          set -euo pipefail
+          node tools/localization-workbench/check.mjs \
+            --root "$GITHUB_WORKSPACE" \
+            --site "$GITHUB_WORKSPACE/site/i18n"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -63,7 +97,7 @@ jobs:
           path: site
 
   deploy:
-    name: Deploy audit site
+    name: Deploy audit and localization site
     needs: build
     runs-on: ubuntu-24.04
     environment:

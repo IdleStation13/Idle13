@@ -181,6 +181,7 @@ def page_shell(
         [
             nav_link("index.html", "总览", "index"),
             nav_link("commits.html", "全部提交", "commits"),
+            nav_link("i18n/", "本地化校对台", "i18n"),
             nav_link("ledger.json", "原始台账 JSON", "ledger"),
         ]
     )

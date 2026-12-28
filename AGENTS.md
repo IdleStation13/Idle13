@@ -204,7 +204,7 @@ SPLURT 是 18+ 代码库。Idle Station 不直接合并 SPLURT，也不直接合
 - 输出：`automation/upstream-audit` 分支的 `docs/upstream-audit/ledger.json` 与 `reports/`，以及每个审计日的 GitHub Issue。Issues 已开启；如果关闭，workflow 会保留分支报告而不失败。Issue 正文/日报中的提交标题会把裸 `#NNN` 改写为 `TianguanStation/Tianguan13#NNN`，避免 GitHub 自动链接到 IdleStation 本仓库 Issue。
 - 自动任务只审计前一天 UTC，不会自动补齐历史缺口。历史日期必须手动 `workflow_dispatch` 按天触发。workflow 有 concurrency 组，多个运行会串行；不要一次性排队大量 dispatch，pending run 可能被后续排队取消。
 - 已回移自动标记：`.github/workflows/upstream-applied.yml` 在 `push main`（或手动 `workflow_dispatch`，inputs：`base`、`head`、`dry_run`）时扫描新提交，按 direct-history、`cherry-pick -x` 标记、同 subject + patch-id 识别回移，在 ledger 条目写 `applied` 对象并把 `history_status` 置为 `ALREADY_APPLIED`，同时刷新受影响日报。与每日审计共用 `upstream-audit` concurrency；只改 `automation/upstream-audit` 台账分支，不改源码、不自动合并、不调用模型。台账/审计工具、docs、AGENTS 与 workflow 改动已加入 `package-linux-server.yml` 的 `paths-ignore`，不会触发 Linux 服务端包构建。
-- 静态查看页：`.github/workflows/upstream-pages.yml` 用 `tools/upstream-audit/render_site.py` 从 ledger 生成静态站点并部署 GitHub Pages（https://idlestation13.github.io/Idle13/）：`index.html` 总览与最新台账、`days/YYYY-MM-DD.html` 每日详情与完成状态、`commits.html` 全部提交筛选、`ledger.json` 原件。触发：Upstream Audit / Upstream Applied Ledger / Upstream Audit Handled `workflow_run` 完成后、手动、每 6 小时兜底；Pages 源为 GitHub Actions。Issue 保留为历史审计快照，完成状态以 Pages/ledger 为准。总览含 Issue 自动关闭列，每日页显示当前可关闭/保持开启及原因。
+- 静态查看页：`.github/workflows/upstream-pages.yml` 用 `tools/upstream-audit/render_site.py` 从 ledger 生成静态站点并部署 GitHub Pages（https://idlestation13.github.io/Idle13/）：`index.html` 总览与最新台账、`days/YYYY-MM-DD.html` 每日详情与完成状态、`commits.html` 全部提交筛选、`ledger.json` 原件。触发：Upstream Audit / Upstream Applied Ledger / Upstream Audit Handled `workflow_run` 完成后、手动、每 6 小时兜底；Pages 源为 GitHub Actions。Issue 保留为历史审计快照，完成状态以 Pages/ledger 为准。总览含 Issue 自动关闭列，每日页显示当前可关闭/保持开启及原因。同一 Pages 还挂载 `i18n/` 本地化校对台（见第 6 节“本地化 / 翻译”）。
 - Issue 自动关闭与显式处理标记：`.github/workflows/upstream-issues.yml` 在 Upstream Audit / Upstream Applied Ledger / Upstream Audit Handled 完成后、手动、每 6 小时兜底运行；按 `tools/upstream-audit/day_status.py`。审计日 `< 2026-12-26` 为继承历史，`history_status` 启发式不能当作已处理。完成规则：显式 `handled=DONE` 标记让任意提交在所有日期/结论下最终完成（真正测试成功，重审保留）；否则 KEEP 仅 `ALREADY_APPLIED` 或 applied 记录才算完成（PARTIAL/REMOVED 不算）；KEEP_FLAG/REMOVE/REVIEW 必须显式标记，即使有 applied 记录也不算最终完成；当天全 REMOVE 即使未应用也关闭；其余需当天全部完成。显式标记：在对应 `[上游审计] YYYY-MM-DD` Issue 评论 `/handled <sha前缀> [DONE] [备注]`（sha 前缀 7–40 位唯一匹配，如 `/handled ff5c6fb DONE`；需仓库写权限），或手动运行 `.github/workflows/upstream-handled.yml`（inputs：`sha`、`note`）；写入 ledger 的 `handled` 对象并刷新日报/Pages/Issue；之前关闭的 Issue 不自动重开。
 - CI 精简（2026-12-27）：只保留 `package-linux-server.yml`、`test-r2.yml`、`upstream-audit.yml`、`upstream-applied.yml`、`upstream-pages.yml`、`upstream-issues.yml`、`upstream-handled.yml`；其余上游残留 workflow（ci_suite 及其复用/依赖、autowiki、compile_changelogs、discord、labeler、stale、test_merge_bot、tgs_test、update_tgs_dmapi、upstream_sync、generate_documentation 等）已改名为 `.yml.disabled`。不要恢复无用上游 CI；需要旧 dmdoc 时再单独评估。
 - 不使用 Pullfrog；直接调用 OpenAI-compatible API 是为了严格按批隔离上下文并避免额外 GitHub App/OIDC 依赖。
@@ -403,6 +403,8 @@ Todudi 目前有两个项目：
 - `Maraschino Liqueur` 例子：`datum.b589ede5fc156f17` → 马拉斯奇诺利口酒；`datum.e6cfdeac890da6c9` → 达尔马齐亚原味黑樱桃利口酒；现有同源检测抓不到，需要术语级审计。
 - 不要运行 `tools/i18n` 的 `verbs --revert`；当前源码本身就是中文注入状态，revert 会把仓库打回英文。
 - 玩家/管理员可见改动需要按 `html/changelogs/localization/` 的规则写更新日志；不要沿用旧 TianGuan 指令提交到 TianGuan13-splurt 或 SPLURT-zh。
+- 静态校对台：`tools/localization-workbench/`（`build.mjs`、`check.mjs`、`site/`）。读取 `strings/i18n/en`、`zh-Hans`、`scopes.json`、`tgui-scopes.json`、`tgui-contexts.json`、术语表和 `.dm`/TGUI 源码，生成静态 JSON 分片；支持中文/英文/key/DM 路径/源码文件互查，详情显示作用域、类型定义位置、译文 JSON 行号与 GitHub 链接。页面只读，修订仍走 `strings/i18n/zh-Hans/` + PR；上游 SPLURT-zh 校对台是 React + 服务端 API，本工具不依赖后端/令牌/登录。
+- 校对台地址：https://idlestation13.github.io/Idle13/i18n/ ，与上游审计站共用 Pages artifact，由 `.github/workflows/upstream-pages.yml` 构建（本地验证：`node tools/localization-workbench/build.mjs --out <dir>` 后运行 `node tools/localization-workbench/check.mjs --site <dir> --root .`）。
 
 ### 构建 / 验证
 
@@ -514,4 +516,5 @@ Todudi 目前有两个项目：
 - dmrun：**#6 只完成 runtime 移除；彻底清理在 #43（中后期）**。
 - 上游审计：**每天 00:00 UTC 自动审计前一天；数据在 `automation/upstream-audit`；只报告不合并**。
 - 审计页面/关闭：**Pages https://idlestation13.github.io/Idle13/；Issue 仅在当天全部完成或全 REMOVE 时自动关闭；继承历史（<2026-12-26）的 KEEP_FLAG/REMOVE/REVIEW 必须显式 `/handled <sha> [DONE] [备注]` 才算最终完成；已关闭 Issue 不自动重开**。
+- 本地化校对台：**`tools/localization-workbench/` 静态只读站，Pages `/Idle13/i18n/`；中英/key/DM 路径/源码互查，修订直接改 `strings/i18n/zh-Hans/` 发 PR，不走站内投稿**。
 - 跟踪：**Todudi 是任务状态唯一来源**。

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Idle Station 本地化校对台：中英文互查、词条 key、DM 路径与源码位置。静态只读工具。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a07">
+  <title>本地化校对台 · Idle Station</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="eyebrow">LOCALIZATION WORKBENCH · IDLE STATION</div>
+          <h1>游戏汉化术语与词条校对台</h1>
+          <p class="sub">同步 Idle13 词条目录、术语表与源码位置；支持中英互查、DM 路径与文件定位。纯静态只读页面。</p>
+        </div>
+        <nav class="top-links" aria-label="相关链接">
+          <a href="../">上游审计</a>
+          <a id="repo-link" href="https://github.com/IdleStation13/Idle13" target="_blank" rel="noreferrer">GitHub 仓库</a>
+        </nav>
+      </div>
+      <div class="stats" id="stats" aria-label="数据概览"></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <div class="loading-title" id="loading-title">正在加载校对台…</div>
+      <div class="loading-text" id="loading-text">读取数据清单</div>
+      <div class="loading-bar" aria-hidden="true"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+    </div>
+
+    <div id="content" hidden>
+      <nav class="tabs" id="tabs" aria-label="校对台功能"></nav>
+
+      <section id="view-entries" class="view">
+        <div class="search-row">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+              placeholder="搜中文译文、英文原文、key、DM 路径或源码文件（如 /area/… 或 space.dm）">
+          </label>
+        </div>
+        <div class="chip-row" id="category-chips" role="tablist" aria-label="词条分类"></div>
+        <div class="toolbar">
+          <label class="filter">
+            <span>命名空间</span>
+            <select id="ns-filter"></select>
+          </label>
+          <label class="filter">
+            <span>词条属性</span>
+            <select id="kind-filter">
+              <option value="all">全部属性</option>
+              <option value="name">名称 (name)</option>
+              <option value="desc">描述 (desc)</option>
+              <option value="proper">专名 (proper_name)</option>
+              <option value="proc">过程 (proc)</option>
+              <option value="other">其他属性</option>
+              <option value="none">无属性 / TGUI</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>翻译状态</span>
+            <select id="status-filter">
+              <option value="all">全部状态</option>
+              <option value="translated">已翻译</option>
+              <option value="untranslated">未翻译</option>
+              <option value="same">与英文相同</option>
+              <option value="source">有源码位置</option>
+              <option value="nosource">无源码位置</option>
+            </select>
+          </label>
+          <label class="filter">
+            <span>排序</span>
+            <select id="sort-filter">
+              <option value="default">默认顺序</option>
+              <option value="en">英文 A–Z</option>
+              <option value="zh">中文 A–Z</option>
+              <option value="source">源码路径</option>
+            </select>
+          </label>
+        </div>
+        <div class="summary-row">
+          <div id="result-summary" class="summary" role="status" aria-live="polite"></div>
+          <div class="pager" id="pager-top"></div>
+        </div>
+        <div id="entry-grid" class="grid" aria-label="词条列表"></div>
+        <div id="empty-state" class="empty" hidden>没有符合条件的词条。试试清空搜索或切换筛选条件。</div>
+        <div class="pager pager-bottom" id="pager-bottom"></div>
+      </section>
+
+      <section id="view-glossary" class="view" hidden>
+        <div class="search-row">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="glossary-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜英文术语或中文译名…">
+          </label>
+        </div>
+        <div class="summary-row">
+          <div id="glossary-summary" class="summary" role="status" aria-live="polite"></div>
+          <div class="pager" id="glossary-pager-top"></div>
+        </div>
+        <div class="glossary-wrap">
+          <table class="glossary-table">
+            <thead>
+              <tr><th>英文术语</th><th>规范中文</th><th>状态</th><th></th></tr>
+            </thead>
+            <tbody id="glossary-body"></tbody>
+          </table>
+        </div>
+        <div class="pager pager-bottom" id="glossary-pager-bottom"></div>
+      </section>
+
+      <section id="view-about" class="view" hidden>
+        <div id="about-body" class="about"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span id="footer-info">Idle Station 本地化校对台</span>
+      <span class="footer-links">
+        <a href="../">上游审计</a>
+        <a href="../ledger.json">审计台账</a>
+        <a href="data/manifest.json">数据清单</a>
+      </span>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow" id="detail-eyebrow"></div>
+        <h2 id="detail-title">词条详情</h2>
+      </div>
+      <button type="button" class="icon-btn" id="detail-close" aria-label="关闭词条详情">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

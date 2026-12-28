@@ -28,6 +28,7 @@ on:
     paths-ignore:
       - '.github/workflows/**'
       - 'tools/upstream-audit/**'
+      - 'tools/localization-workbench/**'
       - 'docs/upstream-audit/**'
       - 'AGENTS.md'
   workflow_dispatch:
