@@ -392,6 +392,12 @@
     const file = dict.files[entry[8]];
     return entry[9] > 0 ? `${file}:${entry[9]}` : file;
   }
+  function spriteUrlOf(entry) {
+    const spriteId = entry[11];
+    if (spriteId === undefined || spriteId < 0) return "";
+    const sprites = dict.sprites;
+    return sprites && sprites[spriteId] ? sprites[spriteId] : "";
+  }
   function badgesHtml(entry, extraClass = "") {
     const flags = entry[10];
     let out = "";
@@ -412,7 +418,11 @@
     els.repoLink.href = `https://github.com/${manifest.repo}`;
     const sourcePercent = stats.entries ? Math.round((stats.hasSource / stats.entries) * 100) : 0;
     const statCards = [
-      ["索引词条", stats.entries.toLocaleString(), `${stats.namespaces} 个命名空间`],
+      [
+        "索引词条",
+        stats.entries.toLocaleString(),
+        `${stats.namespaces} 个命名空间 · ${(stats.entriesWithSprites ?? 0).toLocaleString()} 条含图标`,
+      ],
       [
         "已翻译 / 未翻译",
         `${stats.translated.toLocaleString()} / ${stats.untranslated.toLocaleString()}`,
@@ -659,11 +669,15 @@
     const kindLabel = kindLabelOf(entry);
     const typeLabel = scopeSummary(entry);
     const src = sourceText(entry);
+    const spriteUrl = spriteUrlOf(entry);
     const zh = entry[10] & FLAG_UNTRANSLATED
       ? '<span class="missing">（未翻译）</span>'
       : highlight(entry[2], tokens);
+    const sprite = spriteUrl
+      ? `<div class="sprite has-sprite"><img src="./${esc(spriteUrl)}" alt="" loading="lazy" decoding="async"></div>`
+      : `<div class="sprite cat-${esc(cat.key)}" aria-hidden="true">${esc(cat.code)}</div>`;
     return `<article class="card" data-index="${index}" tabindex="0" role="button" aria-label="查看词条 ${esc(entry[0])}">
-      <div class="sprite cat-${esc(cat.key)}" aria-hidden="true">${esc(cat.code)}</div>
+      ${sprite}
       <div class="card-main">
         <div class="card-top">
           <span class="ns">${esc(ns.label)}</span>
@@ -765,6 +779,9 @@
       ["词条总数", stats.entries.toLocaleString()],
       ["已翻译 / 未翻译", `${stats.translated.toLocaleString()} / ${stats.untranslated.toLocaleString()}`],
       ["与英文原文相同", stats.sameAsEn.toLocaleString()],
+      ["含静态物品图标", `${(stats.entriesWithSprites ?? 0).toLocaleString()} 条`],
+      ["图标帧 / 图标源文件", `${(stats.sprites ?? 0).toLocaleString()} / ${(stats.spriteIconFiles ?? 0).toLocaleString()}`],
+      ["图标 PNG 体积", `${((stats.spriteBytes ?? 0) / 1024 / 1024).toFixed(1)} MiB`],
       ["有源码位置", `${stats.hasSource.toLocaleString()}（${sourcePercent}%）`],
       ["其中近似匹配", stats.approximateSource.toLocaleString()],
       ["DM / 全局过程类型", `${stats.dmTypesLocated.toLocaleString()} / ${stats.dmTypes.toLocaleString()}（${dmPercent}%）`],
@@ -790,6 +807,7 @@
           <li><strong>词条与译文：</strong>读取 <code>strings/i18n/en/*.json</code> 与 <code>strings/i18n/zh-Hans/*.json</code>。未翻译 = 中文目录缺少该 key；与英文相同 = 中文值等于英文原文（通常是保留项）。</li>
           <li><strong>DM 路径与源码：</strong>读取 <code>strings/i18n/scopes.json</code> 得到 <code>/datum/...#var</code> 作用域；扫描仓库中的 <code>.dm</code> 文件，定位类型/全局过程定义所在文件和行号。卡片上的“源码”是类型定义位置，详情里列出全部作用域与候选位置。</li>
           <li><strong>TGUI：</strong>优先使用 <code>strings/i18n/tgui-scopes.json</code> 与 <code>tgui-contexts.json</code> 解析界面组件文件；匹配不到条目时，用英文原文在 TGUI 源文件中做精确文本扫描，标记为“≈ 源码”。</li>
+          <li><strong>物品图标：</strong>构建时解析 <code>.dmi</code> 的 <code>zTXt</code> 状态网格，按类型继承链解析 <code>icon</code> / <code>icon_state</code> / <code>base_icon_state</code>，提取每个 state 的首帧并编码为独立静态 PNG（<code>sprites/</code>）。前端只加载这些静态图片，不调用服务器；无匹配的条目仍显示分类缩写占位。</li>
           <li><strong>术语表：</strong>读取 <code>tools/i18n/mt/glossary.zh-Hans.json</code>；详情中的“匹配术语”按英文原文做词边界匹配，仅用于提示。</li>
           <li><strong>源码链接：</strong>指向 <code>${esc(manifest.repo)}</code> 的 <code>${esc(manifest.ref)}</code> 分支对应文件；行号来自当前构建快照。</li>
         </ul>

@@ -65,7 +65,7 @@ function lineMap(text) {
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    console.log("Usage: node tools/localization-workbench/check.mjs [--site DIR] [--root DIR]");
+    console.log("Usage: node tools/localization-workbench/check.mjs [--site DIR] [--root DIR] [--require-icons]");
     return;
   }
   const root = path.resolve(options.root || DEFAULT_ROOT);
@@ -90,8 +90,12 @@ function main() {
   let same = 0;
   let hasSource = 0;
   let approximate = 0;
+  let withSprite = 0;
+  const sprites = Array.isArray(dict.sprites) ? dict.sprites : [];
+  assert(sprites.length === (stats.sprites ?? 0), "sprite count mismatch");
+  if (options["require-icons"] === "true") assert(sprites.length > 0, "no static icons were built (--require-icons)");
   for (const entry of entries) {
-    const [key, en, zh, nsId, catId, scopes, zhLine, enLine, srcFileId, srcLine, flags] = entry;
+    const [key, en, zh, nsId, catId, scopes, zhLine, enLine, srcFileId, srcLine, flags, spriteId] = entry;
     assert(typeof key === "string" && key.length > 0, "empty key");
     assert(typeof en === "string", "non-string en");
     assert(typeof zh === "string", "non-string zh");
@@ -126,12 +130,36 @@ function main() {
       approximate++;
       assert(flags & 4, `approximate without source for ${key}`);
     }
+    assert(Number.isInteger(spriteId) && spriteId >= -1, `bad sprite id for ${key}`);
+    if (spriteId >= 0) {
+      assert(spriteId < sprites.length, `sprite id out of range for ${key}`);
+      withSprite++;
+    }
   }
   assert(translated === stats.translated, "translated stat mismatch");
   assert(untranslated === stats.untranslated, "untranslated stat mismatch");
   assert(same === stats.sameAsEn, "same-as-en stat mismatch");
   assert(hasSource === stats.hasSource, "has-source stat mismatch");
   assert(approximate === stats.approximateSource, "approximate-source stat mismatch");
+  assert(withSprite === (stats.entriesWithSprites ?? 0), "entries-with-sprites stat mismatch");
+
+  // Verify every generated sprite file exists and is contained in the output.
+  let spriteBytes = 0;
+  for (const url of sprites) {
+    assert(typeof url === "string" && !url.startsWith("/") && !url.includes(".."), `unsafe sprite URL: ${url}`);
+    const full = path.resolve(site, url);
+    assert(full.startsWith(site + path.sep), `sprite escapes output dir: ${url}`);
+    assert(fs.existsSync(full), `sprite file missing: ${url}`);
+    spriteBytes += fs.statSync(full).size;
+  }
+  assert(spriteBytes === (stats.spriteBytes ?? 0), "sprite bytes stat mismatch");
+  if (sprites.length > 0) {
+    const pngSignature = fs.readFileSync(path.resolve(site, sprites[0])).subarray(0, 8);
+    assert(
+      pngSignature.equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+      "sprite file is not a PNG",
+    );
+  }
 
   // Verify catalog line numbers are exact for every entry.
   const lineMaps = new Map();
@@ -241,6 +269,9 @@ function main() {
         hasSource,
         approximateSource: approximate,
         sourceLinesChecked: checkedSourceLines,
+        sprites: sprites.length,
+        entriesWithSprites: withSprite,
+        spriteBytes,
         chunks: manifest.chunks.length,
         types: dict.types.length,
         files: dict.files.length,

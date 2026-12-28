@@ -13,11 +13,14 @@
  *   - strings/i18n/tgui-scopes.json / tgui-contexts.json (TGUI label scopes)
  *   - tools/i18n/mt/glossary.zh-Hans.json
  *   - .dm sources (type definition locations) and tgui/packages/tgui (TGUI files)
+ *   - *.dmi assets (first frame of the icon_state for obj/mob/area/turf types)
  */
 
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cropRgba, decodeDmiImage, dmiStates, encodePng, parseDmi } from "./dmi.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, "../..");
@@ -96,6 +99,8 @@ Options:
   --site DIR       Static front-end directory (default: tools/localization-workbench/site)
   --chunk-chars N  Approximate JSON characters per entry chunk (default: 1500000)
   --no-tgui-scan   Skip the fallback exact-text scan of TGUI files
+  --no-icons       Skip DMI static icon extraction
+  --require-icons  Fail the build if no static icon frames were extracted
   --help           Show this help
 `);
 }
@@ -293,6 +298,23 @@ function safeNumber(value, fallback) {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
+function decodeDmString(raw) {
+  if (raw === "null") return null;
+  if (raw.startsWith('"')) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return raw.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+    }
+  }
+  return raw.slice(1, -1).replace(/\\'/g, "'").replace(/\\\\/g, "\\");
+}
+
+function setTypeVar(map, type, name, value) {
+  if (!map.has(type)) map.set(type, {});
+  map.get(type)[name] = value;
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
@@ -307,6 +329,8 @@ function main() {
   const commit = options.commit || process.env.GITHUB_SHA || "local";
   const chunkChars = safeNumber(options["chunk-chars"], 1_500_000);
   const scanTgui = options["no-tgui-scan"] !== "true";
+  const iconsEnabled = options["no-icons"] !== "true";
+  const requireIcons = options["require-icons"] === "true";
 
   if (outDir === root || outDir === path.parse(outDir).root || outDir === siteDir) {
     throw new Error(`拒绝写入危险输出目录：${outDir}`);
@@ -384,26 +408,61 @@ function main() {
   const dmFiles = walkFiles(root, (name) => name.endsWith(".dm")).sort();
   const typeLocations = new Map();
   const procLocations = new Map();
+  const typeVars = new Map();
   for (const typeKey of knownTypes) typeLocations.set(typeKey, []);
   for (const file of dmFiles) {
     const rel = relativePosix(root, file);
     const text = fs.readFileSync(file, "utf8");
     if (!text.includes("/")) continue;
     const lines = text.split(/\r?\n/);
+    let currentType = null;
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      if (line.charCodeAt(0) !== 47) continue; // must start with '/'
-      const tokenMatch = /^\/[A-Za-z0-9_/]+/.exec(line);
-      if (tokenMatch) {
+      if (line.charCodeAt(0) === 47) {
+        const tokenMatch = /^\/[A-Za-z0-9_/]+/.exec(line);
+        if (!tokenMatch) {
+          currentType = null;
+          continue;
+        }
         const token = tokenMatch[0];
         const rest = line.slice(token.length);
         const boundary = rest === "" || rest.startsWith("{") || rest.startsWith("//") || /^\s+/.test(rest);
+        const isTypeDefinition =
+          boundary &&
+          !token.includes("/proc/") &&
+          !token.includes("/var/") &&
+          !token.includes("/verb/");
+        currentType = isTypeDefinition ? token : null;
         if (boundary && knownTypes.has(token)) addLocation(typeLocations, token, rel, i + 1);
         if (token.startsWith("/proc/") && rest.startsWith("(")) {
           const procName = token.slice("/proc/".length);
           if (globalProcNames.has(procName)) addLocation(procLocations, procName, rel, i + 1);
         }
+        continue;
       }
+      if (!currentType) continue;
+      if (line.length === 0) continue;
+      const indent = (/^[ \t]*/.exec(line)[0] || "").replace(/\t/g, "    ").length;
+      if (indent === 0) {
+        if (line.startsWith("//") || line.startsWith("#")) continue;
+        currentType = null;
+        continue;
+      }
+      if (indent > 4) continue;
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("//")) continue;
+      let match = /^icon\s*=\s*('(?:[^'\\]|\\.)*'|null)\s*(?:\/\/.*)?$/.exec(trimmed);
+      if (match) {
+        setTypeVar(typeVars, currentType, "icon", decodeDmString(match[1]));
+        continue;
+      }
+      match = /^icon_state\s*=\s*("(?:[^"\\]|\\.)*"|null)\s*(?:\/\/.*)?$/.exec(trimmed);
+      if (match) {
+        setTypeVar(typeVars, currentType, "icon_state", decodeDmString(match[1]));
+        continue;
+      }
+      match = /^base_icon_state\s*=\s*("(?:[^"\\]|\\.)*"|null)\s*(?:\/\/.*)?$/.exec(trimmed);
+      if (match) setTypeVar(typeVars, currentType, "base_icon_state", decodeDmString(match[1]));
     }
   }
   for (const [typeKey, procName] of pseudoProcNameByTypeKey) {
@@ -650,7 +709,126 @@ function main() {
   }
 
   // ------------------------------------------------------------------
-  // 6. Build type/suffix dictionaries and compact entries
+  // 6. Static item icons: resolve type icon vars and extract DMI frames
+  // ------------------------------------------------------------------
+  const iconNamespaces = new Set(["obj", "mob", "area", "turf"]);
+  const typeSpriteKey = new Map();
+  const spriteBuffers = new Map();
+  let dmiFilesFound = 0;
+  if (iconsEnabled) {
+    console.log("[workbench] resolving static item icons...");
+    const dmiByLower = new Map();
+    for (const full of walkFiles(root, (name) => name.toLowerCase().endsWith(".dmi")).sort()) {
+      const rel = relativePosix(root, full);
+      dmiByLower.set(rel.toLowerCase(), rel);
+    }
+    dmiFilesFound = dmiByLower.size;
+    const candidateTypes = new Set();
+    const isProcEntry = (entry) => {
+      const first = entry.scopePairs[0];
+      return !first || first.suffix.endsWith("()");
+    };
+    for (const entry of entries) {
+      if (!iconNamespaces.has(entry.nsKey) || isProcEntry(entry)) continue;
+      for (const scope of entry.scopePairs) {
+        if (scope.typeKey.startsWith("/")) candidateTypes.add(scope.typeKey);
+      }
+    }
+    const resolveTypeVar = (type, name) => {
+      let current = type;
+      while (current && current !== "/") {
+        const record = typeVars.get(current);
+        if (record && Object.prototype.hasOwnProperty.call(record, name)) return record[name];
+        const slash = current.lastIndexOf("/");
+        if (slash <= 0) break;
+        current = current.slice(0, slash);
+      }
+      return undefined;
+    };
+    const byIcon = new Map();
+    for (const type of candidateTypes) {
+      const iconRaw = resolveTypeVar(type, "icon");
+      if (typeof iconRaw !== "string" || !iconRaw || iconRaw.includes("[")) continue;
+      const iconPath = iconRaw.replace(/\\/g, "/");
+      const actualIcon = dmiByLower.get(iconPath.toLowerCase());
+      if (!actualIcon) continue;
+      const candidates = [];
+      for (const name of ["icon_state", "base_icon_state"]) {
+        const value = resolveTypeVar(type, name);
+        if (typeof value === "string" && !value.includes("[") && !candidates.includes(value)) candidates.push(value);
+      }
+      if (!candidates.includes("")) candidates.push("");
+      if (!byIcon.has(actualIcon)) byIcon.set(actualIcon, new Map());
+      byIcon.get(actualIcon).set(type, candidates);
+    }
+    let decodedFiles = 0;
+    for (const [icon, typeMap] of byIcon) {
+      let parsed;
+      let info;
+      let image;
+      try {
+        parsed = parseDmi(fs.readFileSync(path.join(root, icon)));
+        info = dmiStates(parsed);
+        if (!info) continue;
+        image = decodeDmiImage(parsed);
+        decodedFiles++;
+      } catch (error) {
+        console.warn(`[workbench] skip icon ${icon}: ${error.message}`);
+        continue;
+      }
+      const statesToBuffers = new Map();
+      for (const [type, candidates] of typeMap) {
+        let chosen = null;
+        for (const state of candidates) {
+          if (info.states.has(state)) {
+            chosen = state;
+            break;
+          }
+        }
+        if (chosen === null) continue;
+        const key = `${icon}\u0000${chosen}`;
+        if (!spriteBuffers.has(key)) {
+          if (!statesToBuffers.has(chosen)) {
+            const state = info.states.get(chosen);
+            const x = (state.index % info.cols) * info.cellWidth;
+            const y = Math.floor(state.index / info.cols) * info.cellHeight;
+            const cell = cropRgba(image, x, y, info.cellWidth, info.cellHeight);
+            statesToBuffers.set(chosen, encodePng(info.cellWidth, info.cellHeight, cell));
+          }
+          spriteBuffers.set(key, statesToBuffers.get(chosen));
+        }
+        typeSpriteKey.set(type, key);
+      }
+    }
+    for (const entry of entries) {
+      if (!iconNamespaces.has(entry.nsKey) || isProcEntry(entry)) continue;
+      for (const scope of entry.scopePairs) {
+        const key = typeSpriteKey.get(scope.typeKey);
+        if (key) {
+          entry.spriteKey = key;
+          break;
+        }
+      }
+    }
+    console.log(
+      `[workbench] DMI files=${dmiByLower.size}, candidate types=${candidateTypes.size}, decoded=${decodedFiles}, sprite frames=${spriteBuffers.size}`,
+    );
+    if (requireIcons && spriteBuffers.size === 0) {
+      throw new Error("未提取到任何静态图标：请确认 checkout 包含 *.dmi 文件（--require-icons）");
+    }
+  } else if (requireIcons) {
+    throw new Error("--require-icons 不能与 --no-icons 同时使用");
+  }
+
+  const spriteKeys = [...spriteBuffers.keys()].sort();
+  const spriteIdByKey = new Map(spriteKeys.map((key, index) => [key, index]));
+  const spriteUrls = spriteKeys.map((key) => {
+    const hash = createHash("sha1").update(key).digest("hex").slice(0, 20);
+    return `sprites/${hash.slice(0, 2)}/${hash}.png`;
+  });
+
+  // ------------------------------------------------------------------
+  // 7. Build type/suffix dictionaries and compact entries
   // ------------------------------------------------------------------
   const referencedTypeKeys = new Set();
   const suffixSet = new Set([""]);
@@ -690,6 +868,7 @@ function main() {
   let sameAsEnCount = 0;
   let hasSourceCount = 0;
   let approximateSourceCount = 0;
+  let entriesWithSprites = 0;
   const compactEntries = [];
 
   for (const entry of entries) {
@@ -725,6 +904,14 @@ function main() {
         approximateSourceCount++;
       }
     }
+    let spriteId = -1;
+    if (entry.spriteKey) {
+      const found = spriteIdByKey.get(entry.spriteKey);
+      if (found !== undefined) {
+        spriteId = found;
+        entriesWithSprites++;
+      }
+    }
     const namespace = namespaces[entry.nsId];
     compactEntries.push([
       entry.key,
@@ -738,6 +925,7 @@ function main() {
       fileId,
       line,
       flags,
+      spriteId,
     ]);
     void namespace;
   }
@@ -749,6 +937,11 @@ function main() {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   fs.cpSync(siteDir, outDir, { recursive: true });
+  for (let index = 0; index < spriteKeys.length; index++) {
+    const target = path.join(outDir, spriteUrls[index]);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, spriteBuffers.get(spriteKeys[index]));
+  }
   const dataDir = path.join(outDir, "data");
   fs.mkdirSync(dataDir, { recursive: true });
 
@@ -784,6 +977,7 @@ function main() {
     types,
     suffixes: suffixKeys,
     kindLabels: KIND_LABELS,
+    sprites: spriteUrls,
   };
   fs.writeFileSync(path.join(dataDir, "dict.json"), JSON.stringify(dict));
 
@@ -828,6 +1022,11 @@ function main() {
     missingZhFiles,
     extraZhKeys,
     chunks: chunks.length,
+    sprites: spriteKeys.length,
+    entriesWithSprites,
+    spriteIconFiles: new Set(spriteKeys.map((key) => key.split("\u0000")[0])).size,
+    spriteBytes: [...spriteBuffers.values()].reduce((sum, buffer) => sum + buffer.length, 0),
+    dmiFiles: dmiFilesFound,
   };
   const manifest = {
     schema: 1,
@@ -849,7 +1048,8 @@ function main() {
 
   console.log(
     `[workbench] wrote ${compactEntries.length} entries in ${chunkNames.length} chunks (${(entriesJsonBytes / 1024 / 1024).toFixed(1)} MiB JSON); ` +
-      `${hasSourceCount} with source (${approximateSourceCount} approximate); ${types.length} types (${stats.dmTypesLocated}/${stats.dmTypes} DM located, ${tguiLocatedTypes}/${tguiTypeCount} TGUI located)`,
+      `${hasSourceCount} with source (${approximateSourceCount} approximate); ${types.length} types (${stats.dmTypesLocated}/${stats.dmTypes} DM located, ${tguiLocatedTypes}/${tguiTypeCount} TGUI located); ` +
+      `${entriesWithSprites} entries with static icons (${spriteKeys.length} frames, ${stats.spriteIconFiles} DMI files)`,
   );
   console.log(`[workbench] output: ${outDir}`);
   console.log(`[workbench] stats: ${JSON.stringify({ ...stats, enBytes: undefined, zhBytes: undefined })}`);

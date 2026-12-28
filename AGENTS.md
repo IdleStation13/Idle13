@@ -403,8 +403,8 @@ Todudi 目前有两个项目：
 - `Maraschino Liqueur` 例子：`datum.b589ede5fc156f17` → 马拉斯奇诺利口酒；`datum.e6cfdeac890da6c9` → 达尔马齐亚原味黑樱桃利口酒；现有同源检测抓不到，需要术语级审计。
 - 不要运行 `tools/i18n` 的 `verbs --revert`；当前源码本身就是中文注入状态，revert 会把仓库打回英文。
 - 玩家/管理员可见改动需要按 `html/changelogs/localization/` 的规则写更新日志；不要沿用旧 TianGuan 指令提交到 TianGuan13-splurt 或 SPLURT-zh。
-- 静态校对台：`tools/localization-workbench/`（`build.mjs`、`check.mjs`、`site/`）。读取 `strings/i18n/en`、`zh-Hans`、`scopes.json`、`tgui-scopes.json`、`tgui-contexts.json`、术语表和 `.dm`/TGUI 源码，生成静态 JSON 分片；支持中文/英文/key/DM 路径/源码文件互查，详情显示作用域、类型定义位置、译文 JSON 行号与 GitHub 链接。页面只读，修订仍走 `strings/i18n/zh-Hans/` + PR；上游 SPLURT-zh 校对台是 React + 服务端 API，本工具不依赖后端/令牌/登录。
-- 校对台地址：https://idlestation13.github.io/Idle13/i18n/ ，与上游审计站共用 Pages artifact，由 `.github/workflows/upstream-pages.yml` 构建（本地验证：`node tools/localization-workbench/build.mjs --out <dir>` 后运行 `node tools/localization-workbench/check.mjs --site <dir> --root .`）。
+- 静态校对台：`tools/localization-workbench/`（`build.mjs`、`dmi.mjs`、`check.mjs`、`site/`）。读取 `strings/i18n/en`、`zh-Hans`、`scopes.json`、`tgui-scopes.json`、`tgui-contexts.json`、术语表、`.dm`/TGUI 源码与 `.dmi` 图标，生成静态 JSON 分片和图标首帧 PNG（`sprites/`）；支持中文/英文/key/DM 路径/源码文件互查，详情显示作用域、类型定义位置、译文 JSON 行号与 GitHub 链接，卡片显示 `obj`/`mob`/`area`/`turf` 非过程词条的静态物品图标。页面只读，修订仍走 `strings/i18n/zh-Hans/` + PR；上游 SPLURT-zh 校对台是 React + 服务端 API，本工具不依赖后端/令牌/登录。
+- 校对台地址：https://idlestation13.github.io/Idle13/i18n/ ，与上游审计站共用 Pages artifact，由 `.github/workflows/upstream-pages.yml` 构建（本地验证：`node tools/localization-workbench/build.mjs --out <dir>` 后运行 `node tools/localization-workbench/check.mjs --site <dir> --root .`；CI 使用 `--require-icons` 并 checkout `/**/*.dmi`）。
 
 ### 构建 / 验证
 

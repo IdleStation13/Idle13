@@ -49,7 +49,7 @@
 | 源码文件位置 | 扫描所有 `.dm` 文件，定位类型/全局过程定义；主源码位置显示在卡片，全部作用域位置显示在详情 |
 | 术语表 | 读取 `glossary.zh-Hans.json`，支持搜索、保留英文标记、点击“查词条”跳回词条搜索 |
 | TGUI 界面文本 | 优先使用 `tgui-scopes.json` / `tgui-contexts.json` 映射到组件文件；未覆盖的条目再用英文原文在 TGUI 源文件中做精确扫描（标记 `≈` 近似匹配） |
-| 物品图标 | **未实现**；卡片使用分类缩写占位（上游是服务端 `.dmi` 贴图索引） |
+| 物品图标 | **构建时静态提取**：扫描 `.dmi` 的 zTXt 状态网格，按类型继承链解析 `icon` / `icon_state` / `base_icon_state`，把每个 state 的首帧编码为独立 PNG 写入 `sprites/`；前端只加载这些静态图片，不调用服务器。仅 `obj` / `mob` / `area` / `turf` 的非过程词条，未匹配的条目显示分类缩写占位 |
 | 修正建议 / 审阅队列 / 修订历史 / 自动 PR | **未实现**；页面只读，改动走 GitHub PR |
 | 登录与权限 | 不需要 |
 
@@ -59,7 +59,8 @@
 - 规范术语 2,608 条。
 - 有源码位置 121,749 条（86.2%）；其中 981 条为 TGUI 英文原文近似匹配。
 - DM / 全局过程类型 44,796 / 45,494 定位到定义（98.5%）；TGUI 组件 816 / 816 解析到文件。
-- 词条 JSON 共 13 个分片、约 21.1 MiB（GitHub Pages 会对 JSON 做 gzip；本地 HTTP 服务可能未压缩）。
+- 静态物品图标：38,437 条词条（`obj` / `mob` / `area` / `turf` 的非过程词条）；13,306 个独立 PNG 帧，来自 1,593 个 `.dmi` 文件，PNG 合计约 4.6 MiB。
+- 词条 JSON 共 13 个分片、约 21.6 MiB（GitHub Pages 会对 JSON 做 gzip；本地 HTTP 服务可能未压缩）。
 
 “源码位置”说明：
 
@@ -67,11 +68,20 @@
 - TGUI 词条在组件文件中精确命中英文时给出组件文件及行号；只解析到组件文件时行号为 0（链接不带行号）；`≈` 表示英文原文在 TGUI 文件中出现、但未必是该 key 的权威来源。
 - 找不到源码的条目（地图文本、手写词条、宏生成的类型等）会明确显示没有定位，而不是编造位置。
 
+“物品图标”说明：
+
+- 图标解析按 DM 类型的父路径逐级继承 `icon` 与 `icon_state`（必要时回退 `base_icon_state`），并在 DMI 元数据里确认 state 存在；只取该 state 的第一帧和第一方向，输出普通 PNG。
+- 过程（`proc()` 后缀）词条、地图/手写文本以及运行时动态计算 `icon_state` 的变体可能没有图标或只显示代表图标；卡片会回退为分类缩写占位。
+- 图标帧是构建时从仓库 `.dmi` 生成的静态文件（`sprites/<hash前两位>/<hash>.png`），不依赖运行时 API 或服务器。
+
 ## 本地使用
 
 在本仓库根目录（`Idle13`）执行：
 
 ```bash
+# 本地 sparse-checkout 若没有图标素材，先补齐 DMI 文件：
+# git sparse-checkout add '/**/*.dmi'
+
 # 生成到 tools/localization-workbench/dist/（默认，已在 .gitignore 中忽略）
 node tools/localization-workbench/build.mjs --commit "$(git rev-parse --short HEAD)" --ref main
 
@@ -101,23 +111,27 @@ npx serve tools/localization-workbench/dist
 - `--commit SHA`：页面显示的 commit（GitHub Actions 传 `GITHUB_SHA`）。
 - `--chunk-chars N`：分片 JSON 字符数上限（默认 1,500,000）。
 - `--no-tgui-scan`：跳过低覆盖率的 TGUI 英文原文扫描。
+- `--no-icons`：跳过 DMI 静态图标提取（只生成无图标版本）。
+- `--require-icons`：若没有成功提取任何图标帧则构建失败（Pages CI 使用，防止漏 checkout `.dmi`）。
+- 自检：`node tools/localization-workbench/check.mjs --site <dir> --root . [--require-icons]`；会校验每个图标 PNG 文件存在且统计一致。
 
 ## 部署与集成
 
 `.github/workflows/upstream-pages.yml` 已把本工具接入现有 Pages 部署：
 
-1. checkout 仓库的 i18n 数据、工具、DM/TGUI 源码；
+1. checkout 仓库的 i18n 数据、工具、DM/TGUI 源码与 `.dmi` 图标素材；
 2. 用 `tools/upstream-audit/render_site.py` 渲染上游审计站到 `site/`；
-3. 用 `tools/localization-workbench/build.mjs` 渲染校对台到 `site/i18n/`；
+3. 用 `tools/localization-workbench/build.mjs --require-icons` 渲染校对台到 `site/i18n/`，并由 `check.mjs --require-icons` 校验；
 4. 上传并部署同一个 Pages artifact。
 
-触发：上游审计 workflow 完成（`workflow_run`）、手动 `workflow_dispatch`、每 6 小时定时兜底；此外 `main` 上 `strings/i18n/**`、`tools/i18n/**`、`tools/localization-workbench/**`、`tgui/packages/tgui/**`、`**/*.dm`、`**/*.dme` 变更时自动重建。上游审计站导航中新增“本地化校对台”入口。
+触发：上游审计 workflow 完成（`workflow_run`）、手动 `workflow_dispatch`、每 6 小时定时兜底；此外 `main` 上 `strings/i18n/**`、`tools/i18n/**`、`tools/localization-workbench/**`、`tgui/packages/tgui/**`、`**/*.dm`、`**/*.dme`、`**/*.dmi` 变更时自动重建。上游审计站导航中新增“本地化校对台”入口。
 
 ## 关键文件
 
 - `tools/localization-workbench/build.mjs`：构建脚本（无 npm 依赖）。
+- `tools/localization-workbench/dmi.mjs`：纯 Node 的 DMI/PNG 解析与首帧 PNG 编码模块。
 - `tools/localization-workbench/site/`：页面源码（`index.html`、`style.css`、`app.js`、`favicon.svg`）。
-- `tools/localization-workbench/check.mjs`：对构建结果做自检（统计、搜索、示例词条）。
+- `tools/localization-workbench/check.mjs`：对构建结果做自检（统计、搜索、示例词条、图标文件）。
 - `tools/localization-workbench/.gitignore`：忽略 `dist/`。
 - `strings/i18n/en/*.json`、`strings/i18n/zh-Hans/*.json`：词条数据入口。
 - `strings/i18n/scopes.json`、`tgui-scopes.json`、`tgui-contexts.json`：作用域元数据。

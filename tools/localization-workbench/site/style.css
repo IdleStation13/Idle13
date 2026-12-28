@@ -166,6 +166,8 @@ h1 { margin: 0.1rem 0 0.35rem; font-size: 1.6rem; font-weight: 700; line-height:
 .sprite.cat-area { background: #ddf4ff; color: #0969da; }
 .sprite.cat-tgui { background: #ddf4ff; color: #0969da; }
 .sprite.cat-system { background: #eaeef2; color: #57606a; }
+.sprite.has-sprite { padding: 3px; background: #fff; }
+.sprite.has-sprite img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .card-main { flex: 1; min-width: 0; }
 .card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.55rem; font-size: 0.7rem; }
 .ns { color: #57606a; font-family: var(--mono); }

@@ -15,6 +15,7 @@ on:
       - "tgui/packages/tgui/**"
       - "**/*.dm"
       - "**/*.dme"
+      - "**/*.dmi"
       - ".github/workflows/upstream-pages.yml"
   workflow_dispatch:
   schedule:
@@ -49,6 +50,7 @@ jobs:
             /tgui/packages/tgui/**
             /**/*.dm
             /**/*.dme
+            /**/*.dmi
 
       - name: Fetch latest audit ledger
         env:
@@ -79,14 +81,16 @@ jobs:
             --out "$GITHUB_WORKSPACE/site/i18n" \
             --repo "$GITHUB_REPOSITORY" \
             --ref main \
-            --commit "${GITHUB_SHA:0:12}"
+            --commit "${GITHUB_SHA:0:12}" \
+            --require-icons
 
       - name: Verify localization workbench data
         run: |
           set -euo pipefail
           node tools/localization-workbench/check.mjs \
             --root "$GITHUB_WORKSPACE" \
-            --site "$GITHUB_WORKSPACE/site/i18n"
+            --site "$GITHUB_WORKSPACE/site/i18n" \
+            --require-icons
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
