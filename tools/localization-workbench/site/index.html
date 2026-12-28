@@ -4,30 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Idle Station 本地化校对台：中英文互查、词条 key、DM 路径与源码位置。静态只读工具。">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070a07">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#24292f">
   <title>本地化校对台 · Idle Station</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="top">
+  <header class="site">
     <div class="wrap">
-      <div class="brand-row">
-        <div class="brand">
-          <div class="eyebrow">LOCALIZATION WORKBENCH · IDLE STATION</div>
-          <h1>游戏汉化术语与词条校对台</h1>
-          <p class="sub">同步 Idle13 词条目录、术语表与源码位置；支持中英互查、DM 路径与文件定位。纯静态只读页面。</p>
-        </div>
-        <nav class="top-links" aria-label="相关链接">
-          <a href="../">上游审计</a>
-          <a id="repo-link" href="https://github.com/IdleStation13/Idle13" target="_blank" rel="noreferrer">GitHub 仓库</a>
-        </nav>
-      </div>
-      <div class="stats" id="stats" aria-label="数据概览"></div>
+      <a class="brand" href="../index.html">Idle Station · 本地化校对台</a>
+      <nav class="site-nav" aria-label="相关链接">
+        <a href="../index.html">总览</a>
+        <a href="../commits.html">全部提交</a>
+        <a href="./" class="active">本地化校对台</a>
+        <a href="../ledger.json">原始台账 JSON</a>
+        <a id="repo-link" href="https://github.com/IdleStation13/Idle13" target="_blank" rel="noreferrer">GitHub 仓库</a>
+      </nav>
     </div>
   </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">LOCALIZATION WORKBENCH · IDLE STATION</div>
+      <h1>游戏汉化术语与词条校对台</h1>
+      <p class="sub">同步 Idle13 词条目录、术语表与源码位置；支持中英互查、DM 路径与文件定位。纯静态只读页面。</p>
+      <div class="stats" id="stats" aria-label="数据概览"></div>
+    </div>
+  </section>
 
   <main class="wrap" id="main">
     <div id="loading" class="loading" role="status" aria-live="polite">
