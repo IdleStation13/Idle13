@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-28",
+  "last_audited_date": "2026-12-29",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -23480,6 +23480,492 @@
       "audited_at": "2026-12-29T06:29:37.852560+00:00",
       "batch": 5,
       "diff_truncated": true
+    },
+    "ade576afdd757e44d2980c87a0272c47e23005ec": {
+      "sha": "ade576afdd757e44d2980c87a0272c47e23005ec",
+      "short_sha": "ade576afdd",
+      "author": "sernseek",
+      "committer_date": "2026-12-29T11:34:01+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "fix(feedback): resolve fb-332, fb-333, fb-334 and fb-165 i18n",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交内容为通用 bug fix 与中文翻译修正：cursor_catcher 鼠标透明度、OpposingForcePanel 窗口高度、mutant bodypart/taur 器官清理与 qdel 防护、Salbutamol 与 Scaled Appearance 翻译，以及对应回归测试；未发现 TianGuan lore、赞助或品牌内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/game/objects/effects/cursor_catcher.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 鼠标事件修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增通用回归测试 include。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_332_333_334_fixes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回归测试；diff 截断但内容为 mutant/taur 修复测试。"
+        },
+        {
+          "path": "i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Salbutamol 中文翻译规范化。"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/client/preferences.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 mutant bodypart 器官清理修复。"
+        },
+        {
+          "path": "modular_zubbers/code/modules/taur_mechanics/serpentine_taur.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 qdel 防护修复。"
+        },
+        {
+          "path": "modular_zubbers/modules/taur_mechanics/serpentine_taur.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 qdel/空引用防护修复。"
+        },
+        {
+          "path": "modular_zubbers/modules/taur_mechanics/taur_body.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 qdel 防护修复。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Salbutamol 中文翻译规范化。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Salbutamol 中文翻译规范化。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Salbutamol 与 Scaled Appearance 翻译修正。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译修正。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/OpposingForcePanel.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用窗口高度修复。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:22.319293+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "867ada0f350772a5a430a0bccb1089230d8b0fcc": {
+      "sha": "867ada0f350772a5a430a0bccb1089230d8b0fcc",
+      "short_sha": "867ada0f35",
+      "author": "sernseek",
+      "committer_date": "2026-12-29T14:58:42+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "fix(factions,drone): fix exact faction_check_atom and FAST_FACTION_CHECK breaking drone-to-drone chat (fb-316)",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "修复上游 faction 重构导致的 exact faction_check_atom / FAST_FACTION_CHECK 逻辑错误，恢复 drone-to-drone 聊天；属于通用 SS13 阵营检查 bug fix，并附带回归测试，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/__DEFINES/mobfactions.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 FAST_FACTION_CHECK 精确匹配逻辑。"
+        },
+        {
+          "path": "code/game/atoms_movable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修复 faction_check_atom 与 has_faction/has_ally 匹配逻辑。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增通用回归测试 include。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_316_drone_chat_faction.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 faction/drone 聊天回归测试；diff 截断但内容为通用测试。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:22.319314+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "248c4615c4cc6edd74deee9e8a2acc794f5194d5": {
+      "sha": "248c4615c4cc6edd74deee9e8a2acc794f5194d5",
+      "short_sha": "248c4615c4",
+      "author": "sernseek",
+      "committer_date": "2026-12-29T23:23:09+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "i18n: Wave-3 targeted localization for prod misses (TGUI panels, chat/examine, dynamic names, catalog fixes)",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "提交主题与可见 diff 均为通用 i18n/本地化修复：TGUI 面板、聊天/检查文本、动态名称、目录与 changelog；涉及文件如 code/__HELPERS/names.dm、code/__HELPERS/priority_announce.dm、code/_onclick/hud/screen_objects/alert.dm、code/datums/emotes.dm、code/game/machinery/requests_console.dm、code/modules/NTNet/relays.dm 等，均为上游通用内容的中文显示修复，未见 UAR/Heliostatic/天关 lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留。该提交为纯本地化与显示修复，可整体合入；若后续发现个别字符串属于 TianGuan 独有 lore，再单独剔除对应条目。",
+      "files": [
+        {
+          "path": "code/__HELPERS/names.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为通用动态器官名称增加本地化辅助函数。"
+        },
+        {
+          "path": "code/__HELPERS/priority_announce.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化公告标题与新闻作者标签，通用内容。"
+        },
+        {
+          "path": "code/_onclick/hud/screen_objects/alert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化电池/充电站提示文本。"
+        },
+        {
+          "path": "code/datums/brain_damage/brain_trauma.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化脑创伤失去文本。"
+        },
+        {
+          "path": "code/datums/components/religious_tool.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化宗教工具所需物品名称。"
+        },
+        {
+          "path": "code/datums/emotes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化表情文本。"
+        },
+        {
+          "path": "code/datums/mutations/_mutations.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化突变获得/失去提示。"
+        },
+        {
+          "path": "code/game/machinery/announcement_system.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化公告系统 tooltip 显示文本。"
+        },
+        {
+          "path": "code/game/machinery/civilian_bounty/bounty_machinery.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化民用赏金机器状态文本。"
+        },
+        {
+          "path": "code/game/machinery/dna_infuser/organ_sets/fly_organs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "为通用飞行器官增加本地化显示名。"
+        },
+        {
+          "path": "code/game/machinery/requests_console.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化请求控制台名称与部门公告。"
+        },
+        {
+          "path": "code/game/objects/effects/decals/cleanable/blood.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化血迹描述，保留英文匹配逻辑。"
+        },
+        {
+          "path": "code/modules/NTNet/relays.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 NTNet 中继日志与错误文本。"
+        },
+        {
+          "path": "code/modules/admin/sql_ban_system.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化封禁时长文本。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化回归测试。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 记录。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回退逻辑修复。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时修复。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译目录更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译更新。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AutomatedAnnouncement.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 面板本地化修复。"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/JobSelection.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 面板本地化修复。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:28.037669+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "fa6017e5c1a6c94d44f303ce9a562932c3a1de50": {
+      "sha": "fa6017e5c1a6c94d44f303ce9a562932c3a1de50",
+      "short_sha": "fa6017e5c1",
+      "author": "sernseek",
+      "committer_date": "2026-12-29T23:23:44+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "i18n: TianGuan Wave-3 alert-level fix, UAR/SolFed/lunchbox terms, and DMRun catalog refresh",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "混合提交：latejoin_menu.dm 的警戒等级 i18n 修复是通用 QoL，但大量新增词条绑定 TianGuan 专属阵营（UAR/团结联盟、SolFed 审计员、HC 检查员、Interdyne 旗帜）以及 DMRun 静态词典刷新，属于 lore/品牌相关翻译。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 latejoin_menu.dm 的 lang_state_words() 修复及通用词条（如 mrbones、sheetifier、plantbgone、crop_jacket 等）；移除或人工拆分 UAR/团结联盟、SolFed Auditor、HC Inspector、Interdyne 旗帜、Alliance Inspector (uar inspector) 等 TianGuan 专属词条，并评估 DMRun 词典刷新是否保留。",
+      "files": [
+        {
+          "path": "modular_skyrat/master_files/code/modules/mob/dead/new_player/latejoin_menu.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 i18n 修复，解决警戒等级英文泄漏"
+        },
+        {
+          "path": "i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "含通用词条与 DMRun 词典刷新，需拆分"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 UAR/SolFed Auditor/HC/Interdyne 等 TianGuan 专属词条"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 Alliance Inspector (uar inspector)、Interdyne 旗帜等 lore 词条"
+        },
+        {
+          "path": "strings/i18n/job_titles.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 Union of Allied Republics/UAR、SolFed Auditor、HC 职位译名"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR/SolFed/HC/Interdyne 中文词条"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR、团结联盟审查官、Interdyne 旗帜等 lore 词条"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "UAR、团结联盟审查官、Interdyne 旗帜等 lore 词条"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "changelog 同时记录通用修复与 TianGuan 专属译名"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:35.273787+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "d5bf9ab87a2f578870254f7396bff9d09380aa33": {
+      "sha": "d5bf9ab87a2f578870254f7396bff9d09380aa33",
+      "short_sha": "d5bf9ab87a",
+      "author": "mohu19",
+      "committer_date": "2026-12-30T00:31:25+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "合并 #71：round_logs_archive 改为纯 DM 文本包并限制单局目录",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.8,
+      "reason": "round_logs_archive 是 TianGuan 自研的管理员日志打包工具，改为纯 DM 文本包并限制单局目录，属于管理员工具/性能与安全改进，不绑定 lore；但模块位于 modular_tianguan 且为天关自研功能。",
+      "keep_flag_reason": "",
+      "suggested_action": "打 KEEP_FLAG 标记保留；后续可评估是否作为通用管理员工具保留。注意 unit_tests 中同时引用了 uar_marine_footsteps.dm 等既有 TianGuan 测试，不在本提交处理范围。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/round_logs_archive/code/round_logs_archive.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员日志打包工具，纯 DM 文本包实现"
+        },
+        {
+          "path": "modular_tianguan/modules/round_logs_archive/readme.md",
+          "lore_related": false,
+          "action": "keep",
+          "note": "模块说明文档"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/round_logs_archive.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "该模块的回归测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增 include 行"
+        },
+        {
+          "path": "strings/i18n/en/_downstream.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员工具提示文案更新"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员工具提示文案更新"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "移除不再使用的 key 作用域"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 记录"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:35.273808+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "bda8e6512cab3cd27e0a83c03d0c345a4c03e763": {
+      "sha": "bda8e6512cab3cd27e0a83c03d0c345a4c03e763",
+      "short_sha": "bda8e6512c",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-30T00:32:15+08:00",
+      "audit_date": "2026-12-29",
+      "subject": "合并 #72：削弱电击长棍格挡与自击风险",
+      "decision": "KEEP_FLAG",
+      "confidence": 0.78,
+      "reason": "电击长棍（stun staff）格挡与自击概率的 balance 调整，属于通用 gameplay 数值修改，不绑定 TianGuan lore；但改动位于 modular_zubbers 且附带 TianGuan 自研单元测试。",
+      "keep_flag_reason": "",
+      "suggested_action": "打 KEEP_FLAG 标记保留；保留 baton.dm 的 balance 改动与 stun_staff.dm 测试。",
+      "files": [
+        {
+          "path": "modular_zubbers/code/game/objects/items/weaponry/melee/baton.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电击长棍 balance 调整，通用 gameplay"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/stun_staff.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "该 balance 改动的回归测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增 include 行"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changelog 记录"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-30T05:35:35.273813+00:00",
+      "batch": 3,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -24059,6 +24545,23 @@
         "prompt_tokens": 76703,
         "completion_tokens": 6317,
         "total_tokens": 83020
+      }
+    },
+    "2026-12-29": {
+      "total": 6,
+      "decisions": {
+        "KEEP": 3,
+        "REMOVE": 0,
+        "KEEP_FLAG": 2,
+        "REVIEW": 1
+      },
+      "report": "docs/upstream-audit/reports/2026-12-29.md",
+      "audited_at": "2026-12-30T05:35:35.274360+00:00",
+      "batches": 3,
+      "usage": {
+        "prompt_tokens": 43429,
+        "completion_tokens": 3474,
+        "total_tokens": 46903
       }
     }
   },
