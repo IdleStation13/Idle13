@@ -8,7 +8,7 @@
 
 [English](README.md) | **简体中文**
 
-> **状态：预发布。** 本仓库正在清理和补充文档，暂时不要用于生产环境。
+> **状态：已有可本地测试的发布包。** 首个 Idle Station 发布包已发布并通过本地测试。正式生产部署尚未宣布；lore 切割、严格 SFW 清理和后续本地化工作仍在进行中。
 
 ## 项目概览
 
@@ -22,7 +22,13 @@
 | 内容 | **游戏内 ERP-free**；仍有上游代码/资源残留；严格 SFW 清理列入后续待办 |
 | 许可 | 代码 AGPL-3.0；资源 CC-BY-SA 3.0（部分为 CC-BY-NC-SA 3.0） |
 | 隶属 | 由社区独立维护的 /tg/station 分支；与天关13 完全切割；不是天关官方项目 |
-| 状态 | 预发布 / 清理阶段 |
+| 状态 | 已有本地测试发布包；正式生产部署待定 |
+
+## 项目资源
+
+- **Wiki（中文）：** [Idle Station Wiki](https://wiki.infiniteblack.dev) —— 目前是 TGStation 中文 Wiki 的内容快照；Idle Station 自己的 lore、设定与规则仍在编写中。
+- **上游审计：** [总览与每日报告](https://idlestation13.github.io/Idle13/) · [原始台账](https://github.com/IdleStation13/Idle13/blob/automation/upstream-audit/docs/upstream-audit/ledger.json) · [日报](https://github.com/IdleStation13/Idle13/tree/automation/upstream-audit/docs/upstream-audit/reports) · [工作方式](docs/upstream-audit/README.md)
+- **本地化校对台：** [i18n 工作台](https://idlestation13.github.io/Idle13/i18n/) —— 只读的中英互查，带源码位置和静态物品图标；翻译修订仍通过 `strings/i18n/zh-Hans/` 和 PR 提交。说明见 [tools/localization-workbench/README.md](tools/localization-workbench/README.md)。
 
 ## Idle Station 是什么？
 
@@ -78,7 +84,7 @@ SPLURT 是 18+ 代码库，包含显式成人内容。Idle Station **不直接�
 
 ## 本分支的改动
 
-以下概括 v0.1 的清理目标和更长期的完全切割。清理工作仍在进行。
+以下概括 v0.1 的清理工作和更长期的完全切割。初始清理已产出首个可本地测试的发布包；lore 切割和严格 SFW 清理仍在进行中。
 
 | 方面 | Idle Station 的决定 |
 |---|---|
@@ -129,6 +135,9 @@ Git 历史也包含上游的成人内容提交。历史会保留，我们不计�
 
 ### v0.3 — 社区维护
 
+- [x] 发布每日上游审计台账和静态审计总览。
+- [x] 发布本地化校对台。
+- [x] 发布 Idle Station Wiki（TGStation 中文 Wiki 内容快照）。
 - [ ] 选择性回移经过审核的上游修复。
 - [ ] 持续更新中文翻译和 i18n 工具。
 - [ ] 发布稳定的服务器配置指南。
@@ -203,7 +212,7 @@ Idle Station 建立在许多上游项目和贡献者的工作之上：
 
 ## 参与贡献
 
-本项目处于清理阶段。大改动请先开 issue。
+参与贡献前请先阅读 [AGENTS.md](AGENTS.md)。大改动请先开 issue。
 
 - `main` 保持在原版 BYOND 上；不要加入 dmrun 或 13.5 专用代码。
 - 不要新增成人内容。
@@ -218,6 +227,10 @@ Idle Station 建立在许多上游项目和贡献者的工作之上：
 
 - [仓库](https://github.com/IdleStation13/Idle13)
 - [Issues](https://github.com/IdleStation13/Idle13/issues)
+- [Wiki：Idle Station Wiki（中文）](https://wiki.infiniteblack.dev)
+- [上游审计总览](https://idlestation13.github.io/Idle13/)
+- [上游审计原始台账](https://github.com/IdleStation13/Idle13/blob/automation/upstream-audit/docs/upstream-audit/ledger.json)
+- [本地化校对台](https://idlestation13.github.io/Idle13/i18n/)
 - [English README](README.md)
 - [项目指南与保留标准（AGENTS.md）](AGENTS.md)
 - [许可与源码提供说明（NOTICE.md）](NOTICE.md)

@@ -8,7 +8,7 @@
 
 **English** | [简体中文](README.zh-Hans.md)
 
-> **Status: pre-release.** This repository is being cleaned up and documented. Do not deploy it to production yet.
+> **Status: local-testing release available.** The first Idle Station release package has been published and verified in local testing. Formal production deployment has not been announced; the lore split, strict SFW cleanup, and further localization work remain in progress.
 
 ## At a glance
 
@@ -22,7 +22,13 @@
 | Content | **ERP-free gameplay**; residual upstream code/assets remain; strict SFW cleanup is backlog |
 | License | AGPL-3.0 code; CC-BY-SA 3.0 assets (some CC-BY-NC-SA 3.0) |
 | Affiliation | Independently community-maintained /tg/station branch; complete split from TianGuan13; not an official TianGuan project |
-| Status | Pre-release / cleanup in progress |
+| Status | Local-testing release available; formal production deployment pending |
+
+## Project resources
+
+- **Wiki (Chinese):** [Idle Station Wiki](https://wiki.infiniteblack.dev) — currently a Chinese TGStation Wiki content snapshot; Idle Station-specific lore, setting, and rules are still being written.
+- **Upstream audit:** [overview and per-day reports](https://idlestation13.github.io/Idle13/) · [raw ledger](https://github.com/IdleStation13/Idle13/blob/automation/upstream-audit/docs/upstream-audit/ledger.json) · [reports](https://github.com/IdleStation13/Idle13/tree/automation/upstream-audit/docs/upstream-audit/reports) · [how it works](docs/upstream-audit/README.md)
+- **Localization workbench:** [i18n workbench](https://idlestation13.github.io/Idle13/i18n/) — read-only Chinese/English lookup with source locations and static item icons; translation changes still go through `strings/i18n/zh-Hans/` and pull requests. See [tools/localization-workbench/README.md](tools/localization-workbench/README.md).
 
 ## What is Idle Station?
 
@@ -78,7 +84,7 @@ The complete upstream Git history is preserved for attribution and synchronizati
 
 ## What this branch changes
 
-The following summarizes the v0.1 cleanup target and the longer-term full split. Cleanup is still in progress.
+The following summarizes the v0.1 cleanup work and the longer-term full split. The initial cleanup has produced the first local-testing release; the lore split and strict SFW cleanup remain in progress.
 
 | Area | Idle Station |
 |---|---|
@@ -129,6 +135,9 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 
 ### v0.3 — community maintenance
 
+- [x] Publish the daily upstream audit ledger and the static audit overview.
+- [x] Publish the static localization workbench.
+- [x] Publish the Idle Station Wiki (Chinese TGStation Wiki content snapshot).
 - [ ] Selectively backport reviewed upstream fixes.
 - [ ] Keep Chinese translations and i18n tooling up to date.
 - [ ] Publish stable server configuration guidance.
@@ -203,7 +212,7 @@ Upstream names and logos remain the property of their respective owners and are 
 
 ## Contributing
 
-This project is in its cleanup phase. For large changes, please open an issue first.
+Before contributing, please read [AGENTS.md](AGENTS.md). For large changes, open an issue first.
 
 - Keep `main` on stock BYOND. Do not add dmrun or 13.5-only code.
 - Do not add new adult content.
@@ -218,6 +227,10 @@ This project is in its cleanup phase. For large changes, please open an issue fi
 
 - [Repository](https://github.com/IdleStation13/Idle13)
 - [Issues](https://github.com/IdleStation13/Idle13/issues)
+- [Wiki: Idle Station Wiki (Chinese)](https://wiki.infiniteblack.dev)
+- [Upstream audit overview](https://idlestation13.github.io/Idle13/)
+- [Raw upstream audit ledger](https://github.com/IdleStation13/Idle13/blob/automation/upstream-audit/docs/upstream-audit/ledger.json)
+- [Localization workbench](https://idlestation13.github.io/Idle13/i18n/)
 - [简体中文 README](README.zh-Hans.md)
 - [Project guidelines and retention policy (AGENTS.md)](AGENTS.md)
 - [Licensing notice and source offer (NOTICE.md)](NOTICE.md)
