@@ -25,12 +25,44 @@ name: Package Linux server (Idle Station)
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '.github/workflows/**'
-      - 'tools/upstream-audit/**'
-      - 'tools/localization-workbench/**'
-      - 'docs/upstream-audit/**'
-      - 'AGENTS.md'
+    # Positive allowlist: package only when game content or a build/runtime input changes.
+    # GitHub does not allow paths and paths-ignore on the same event, so this replaces
+    # the old paths-ignore list. Docs, README files, CI files, audit tooling and other
+    # non-runtime tooling intentionally do not trigger auto-packaging.
+    # If a new runtime or build-input directory is added, add it here.
+    paths:
+      # Service definition and root-level DM files
+      - '*.dme'
+      - '*.dm'
+      # Game code and module trees (modular_dmrun is not compiled)
+      - 'code/**'
+      - 'modular_*/**'
+      # Maps, compiled/runtime resources and player-visible content
+      - '_maps/**'
+      - 'icons/**'
+      - 'sound/**'
+      - 'html/**'
+      - 'interface/**'
+      - 'strings/**'
+      - 'config/**'
+      - 'SQL/**'
+      - 'goon/**'
+      - 'lua/**'
+      - 'build/**'
+      - 'tgui/**'
+      # Build and packaging inputs
+      - 'dependencies.sh'
+      - 'tools/build/**'
+      - 'tools/build_bt.py'
+      - 'tools/bootstrap/**'
+      - 'tools/deploy*.sh'
+      - 'tools/i18n/tgui-catalog.mjs'
+      - 'tools/i18n/dm_labels.json'
+      - 'cutter_templates/**'
+      # Non-game files excluded even if they sit inside an above directory
+      - '!modular_dmrun/**'
+      - '!*.md'
+      - '!**/*.md'
   workflow_dispatch:
 
 permissions:
