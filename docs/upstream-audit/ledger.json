@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-29",
+  "last_audited_date": "2026-12-30",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -23966,6 +23966,1269 @@
       "audited_at": "2026-12-30T05:35:35.273813+00:00",
       "batch": 3,
       "diff_truncated": true
+    },
+    "6597fdf795fffd170019c0c130730c037a0610bc": {
+      "sha": "6597fdf795fffd170019c0c130730c037a0610bc",
+      "short_sha": "6597fdf795",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T09:34:34+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(i18n): remove duplicate 'solfed chest rig' in _downstream_reverse and unify _ui_misc",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯 i18n 修正：删除 _downstream_reverse 中重复的 'solfed chest rig' 条目并统一 _ui_misc 译名。SolFed 是上游已有概念，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除重复的 solfed chest rig 条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "删除重复的 solfed chest rig 条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "统一 solfed chest rig 中文译名"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:36:58.351034+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "dc80baa037fd580c5d462c3449e6bde48f078667": {
+      "sha": "dc80baa037fd580c5d462c3449e6bde48f078667",
+      "short_sha": "dc80baa037",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T14:53:44+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "Fix feedback #229, #336, #337, #338, #339, #341",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交主体是通用 bug fix（span 宏参数加括号、autolathe/limbgrower 空指针防护、storage 像素重置、chatmessage 颜色、tased 状态效果、自定义饮料文本、电路板命名与 i18n），但包含 TianGuan 自研的反馈系统测试文件 code/modules/unit_tests/~zh/feedback_336_337_338_339_341_fixes.dm 及 _unit_tests.dm 中的 ~zh 引用，且 diff 被截断（modular_zh/modules/i18n/code/runtime.dm、modular_skyrat 等文件无 patch），无法确认是否夹带 lore 或 dmrun 相关内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留通用修复文件（span.dm 系列、chatmessage.dm、storage.dm、autolathe.dm、limbgrower.dm、cards_ids.dm、machine_circuitboards.dm、mob.dm、stun.dm、drinks.dm、i18n 目录）；单独审查 ~zh 反馈测试文件与 modular_zh/modules/i18n/code/runtime.dm 是否属于可保留的天关自研工具，并确认无 lore/dmrun 依赖。",
+      "files": [
+        {
+          "path": "code/__DEFINES/span.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宏参数加括号修复"
+        },
+        {
+          "path": "code/__DEFINES/~skyrat_defines/span.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宏参数加括号修复"
+        },
+        {
+          "path": "code/__DEFINES/~~bubber_defines/span.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宏参数加括号修复"
+        },
+        {
+          "path": "code/__DEFINES/~~~splurt_defines/span.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用宏参数加括号修复"
+        },
+        {
+          "path": "code/datums/chatmessage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用聊天颜色与 Destroy 空指针修复"
+        },
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用存储像素重置修复"
+        },
+        {
+          "path": "code/game/machinery/autolathe.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 autolathe 空指针与 busy 修复"
+        },
+        {
+          "path": "code/game/machinery/limbgrower.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用空指针防护"
+        },
+        {
+          "path": "code/game/objects/items/cards_ids.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "合并重复 dropped() 定义"
+        },
+        {
+          "path": "code/game/objects/items/circuitboards/machines/machine_circuitboards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用电路板命名与颜色"
+        },
+        {
+          "path": "code/modules/mob/mob.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用聊天颜色键修复"
+        },
+        {
+          "path": "code/modules/projectiles/projectile/energy/stun.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tased 状态效果修复"
+        },
+        {
+          "path": "code/modules/reagents/reagent_containers/cups/drinks.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用自定义饮料文本修复"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ~zh 反馈测试 include，需确认是否保留"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_336_337_338_339_341_fixes.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "天关自研反馈回归测试，需确认是否保留"
+        },
+        {
+          "path": "i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用中文翻译修正"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/client/preferences.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被截断，无法确认改动内容"
+        },
+        {
+          "path": "modular_skyrat/modules/chat_colors/code/chat_color.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，无法确认改动内容"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需确认是否含 lore 或 dmrun 依赖"
+        },
+        {
+          "path": "modular_zubbers/code/modules/autolathe_components_adv/advpartdisks.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需确认设计盘 typepath 改动"
+        },
+        {
+          "path": "strings/i18n/en/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略"
+        },
+        {
+          "path": "strings/i18n/scopes.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略"
+        },
+        {
+          "path": "strings/i18n/type_vars.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:36:58.351057+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "45ce132b99f287bac852f035278a5fdb3ed5e54b": {
+      "sha": "45ce132b99f287bac852f035278a5fdb3ed5e54b",
+      "short_sha": "45ce132b99",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T18:34:50+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "i18n: Wave-4 targeted localization for prod misses (TGUI panels, DM payloads/chat, runtime hardening, catalog fill)",
+      "decision": "KEEP",
+      "confidence": 0.72,
+      "reason": "提交主题与可见 diff 均为中文 i18n 本地化：TGUI 面板、DM 聊天/提示文本、翻译目录与回归测试，属于通用翻译/QoL 工作，未见 UAR/Heliostatic/天关大星云等 lore 或赞助内容。部分文件（如 strings/i18n/zh-Hans/_map_descs.json、map_override_labels.json、policy.json）因 patch 被省略无法逐条核对，但提交说明指向通用界面与地图标签翻译。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。合并前抽查 strings/i18n/zh-Hans/_map_descs.json、strings/i18n/map_override_labels.json、strings/i18n/policy.json 与 strings/i18n/zh-Hans/tgui.json 中是否混入 TianGuan 专属 lore 文本；若发现则仅删除对应条目。",
+      "files": [
+        {
+          "path": "code/datums/achievements/_awards.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "成就解锁提示本地化，通用 UI 文本"
+        },
+        {
+          "path": "code/datums/mutations/body.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "突变获得提示本地化"
+        },
+        {
+          "path": "code/datums/status_effects/debuffs/hallucination.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "幻觉扫描提示本地化"
+        },
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通讯控制台授权人职位后缀本地化"
+        },
+        {
+          "path": "code/game/machinery/doors/airlock.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "气闸提示本地化修正"
+        },
+        {
+          "path": "code/game/machinery/medical_kiosk.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗终端幻觉状态文本本地化"
+        },
+        {
+          "path": "code/game/objects/effects/posters/poster.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "海报描述本地化"
+        },
+        {
+          "path": "code/game/objects/items/devices/scanners/health_analyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "健康分析仪血液提示本地化"
+        },
+        {
+          "path": "code/game/objects/items/weaponry/melee/baton.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "电棍冷却提示本地化"
+        },
+        {
+          "path": "code/game/objects/structures/safe.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "保险箱内容物名称本地化"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/atmosmachinery.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管道名称本地化"
+        },
+        {
+          "path": "code/modules/clothing/shoes/_shoes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "鞋带系/解提示本地化"
+        },
+        {
+          "path": "code/modules/explorer_drone/exodrone.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "探索无人机状态文本本地化"
+        },
+        {
+          "path": "code/modules/hydroponics/plant_genes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "植物基因名称本地化"
+        },
+        {
+          "path": "code/modules/mining/machine_silo.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "矿石仓日志显示本地化"
+        },
+        {
+          "path": "code/modules/mob/living/basic/drone/_drone.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "无人机规则文本本地化"
+        },
+        {
+          "path": "code/modules/mob/living/basic/drone/extra_drone_types.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "无人机类型本地化键"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/examine.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "嵌入物检查文本本地化"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/fallback.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回退逻辑，通用翻译基础设施"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 运行时加固"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译缺失日志保护"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回归测试"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 中文翻译目录"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "手动翻译条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_map_descs.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需抽查是否含 TianGuan 地图 lore 描述"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需抽查地图标签是否绑定 TianGuan 世界观"
+        },
+        {
+          "path": "strings/i18n/policy.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "patch 被省略，需确认策略文本非 TianGuan lore"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Achievements.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 成就界面本地化"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/AmmoWorkbench.jsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "弹药工作台界面本地化"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/OreSilo.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "矿石仓界面本地化"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/MedicalRecords/RecordView.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "医疗记录界面本地化"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/SecurityRecords/CrimeWatcher.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "安全记录界面本地化"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:05.885688+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "bf4acc116a7871c4a94213fd6b1a0d9241f61c2c": {
+      "sha": "bf4acc116a7871c4a94213fd6b1a0d9241f61c2c",
+      "short_sha": "bf4acc116a",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T18:36:08+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "i18n(tianguan): Wave-4 TianGuan-only lunchbox TGUI translations and DMRun catalog refresh",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交混合了通用中文翻译修正（i18n/zh-Hans.json 中 .310 Strilka 标点、顾问数据磁盘等）与 TianGuan 专属午餐盒偏好翻译、DMRun 原生词表刷新及 tianguan changelog；且多个 i18n 文件 diff 被截断，无法确认 21 项午餐盒名称是否绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 i18n/zh-Hans.json 中通用条目修正与通用 TGUI 翻译；移除或单独审查 lunchbox 偏好相关条目、DMRun 词表刷新及 html/changelogs/tianguan/archive/2026-12.yml 中的天关条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": true,
+          "action": "review",
+          "note": "天关 changelog 条目，需确认是否保留"
+        },
+        {
+          "path": "i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "含通用标点修正与新增条目，但 diff 截断，需确认是否混入天关专属名称"
+        },
+        {
+          "path": "strings/i18n/en/tgui.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 21 项午餐盒偏好英文名，需确认是否绑定天关 lore"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/tgui.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "对应中文翻译，需确认午餐盒名称是否天关专属"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "review",
+          "note": "TGUI 中文 bundle 同步，需确认午餐盒条目归属"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:11.982857+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "9a1e3fc68bd84bcb8522f3eed349e3fa96ef9ded": {
+      "sha": "9a1e3fc68bd84bcb8522f3eed349e3fa96ef9ded",
+      "short_sha": "9a1e3fc68b",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T19:37:25+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(layering): put railings on GAME_PLANE with dir-aware layers and use pixel_z for positive item Y offsets (FB-349)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "主体是通用渲染层级修复（railings 层级、pixel_z 偏移、storage/inventory 重置、回归测试），但包含 modular_dmrun/code/hooks_structures_combat.dm 的 dmrun 相关改动，按策略 dmrun 代码应移除；且 diff 截断，无法确认是否还有其他 dmrun 依赖。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/game/objects/structures/railings.dm、code/game/objects/items.dm、code/datums/storage/storage.dm、code/datums/storage/subtypes/others/rped.dm、code/game/objects/structures/bonfire.dm、code/modules/mob/inventory.dm 及通用回归测试；移除 modular_dmrun/code/hooks_structures_combat.dm 的 dmrun 改动，并确认 unit_tests 中 ~zh 测试是否依赖 dmrun。",
+      "files": [
+        {
+          "path": "code/datums/storage/storage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 pixel offset 重置逻辑"
+        },
+        {
+          "path": "code/datums/storage/subtypes/others/rped.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 RPED 掉落偏移修复"
+        },
+        {
+          "path": "code/game/objects/items.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 pixel_z 偏移与 mapload 归一化"
+        },
+        {
+          "path": "code/game/objects/structures/bonfire.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用篝火物品偏移修复"
+        },
+        {
+          "path": "code/game/objects/structures/railings.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用栏杆层级修复"
+        },
+        {
+          "path": "code/modules/mob/inventory.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用装备/掉落偏移重置"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ~zh 测试 include，需确认测试是否依赖 dmrun"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_349_layering_fixes.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "回归测试，需确认是否引用 dmrun 路径"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_structures_combat.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 模块改动，按策略移除"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:11.982880+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "07bb934e435008bce8f7387ed1f160308ce18949": {
+      "sha": "07bb934e435008bce8f7387ed1f160308ce18949",
+      "short_sha": "07bb934e43",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T19:38:35+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "i18n: localize right-pane skin buttons, tgui-panel chat UI, and statpanel verbs",
+      "decision": "KEEP",
+      "confidence": 0.86,
+      "reason": "纯 i18n 本地化：右侧皮肤按钮、状态栏页签/verb 显示名、tgui-panel 聊天面板文案的中文翻译，保留底层命令名与 OOC/LOOC/Wiki 等专有名词；未涉及 TianGuan lore、赞助或 dmrun 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/modules/client/client_procs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅添加 lang_apply_skin_labels 调用与 verb_labels 下发，属通用 i18n 接入。"
+        },
+        {
+          "path": "code/modules/tgui_panel/tgui_panel.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "在 ready payload 中附加 i18n 标签表。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增本地化单元测试断言。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志。"
+        },
+        {
+          "path": "html/statbrowser.js",
+          "lore_related": false,
+          "action": "keep",
+          "note": "verb 显示名映射，onclick 命令保持不变。"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 scoped 标签表读取与 winset 覆写逻辑。"
+        },
+        {
+          "path": "strings/i18n/catalog-domains.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "注册新的 scoped 翻译表。"
+        },
+        {
+          "path": "strings/i18n/skin_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "皮肤按钮中文译名，Wiki/OOC 故意不译。"
+        },
+        {
+          "path": "strings/i18n/statpanel_tabs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 Ghost/Taur/Lycan 页签译名，属通用种族/页签翻译。"
+        },
+        {
+          "path": "strings/i18n/statpanel_verbs.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "状态栏 verb 显示译名。"
+        },
+        {
+          "path": "strings/i18n/tgui_panel_labels.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "聊天面板通用 UI 文案译名。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/Panel.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "接入 usePanelT 翻译工具提示与通知文案。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/audio/NowPlayingWidget.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音乐播放器 UI 文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/chat/ChatPageSettings.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "聊天页设置文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/chat/ChatPanel.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "聊天面板文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/chat/ChatTabs.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "标签页文案本地化（patch 省略，但属同一 i18n 主题）。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/chat/renderer.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "渲染器文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/i18n.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增前端 i18n 单元测试。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/i18n.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 tgui-panel 翻译查表模块。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/reconnect.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "重连按钮文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/settings/SettingsGeneral.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "设置面板文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/settings/SettingsPanel.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "设置面板标题本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/settings/SettingsStatPanel.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "状态栏设置文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/settings/SettingsWebsocket.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Websocket 设置文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/settings/TextHighlight.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "文本高亮设置文案本地化。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/styles/components/Chat.scss",
+          "lore_related": false,
+          "action": "keep",
+          "note": "配合本地化文案的样式微调。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/telemetry/handlers.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "遥测/文案相关小改动。"
+        },
+        {
+          "path": "tgui/packages/tgui-panel/verbs/CommandBar.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "CommandBar 模式切换文案本地化。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:19.397160+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "28ef46a6a1a0fe57321287a919eb856c87967485": {
+      "sha": "28ef46a6a1a0fe57321287a919eb856c87967485",
+      "short_sha": "28ef46a6a1",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T19:39:37+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "i18n(tianguan): align DMRun native verb catalog with right-pane localization",
+      "decision": "KEEP",
+      "confidence": 0.8,
+      "reason": "仅同步 DMRun 原生中文词表中的通用 verb 译名（切换全屏、切换线路、发起投票），属翻译/词表维护，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留；若后续决定移除 dmrun 相关工具链，可一并移除 tools/i18n/build-dmrun-catalog.py 与 i18n/zh-Hans.json 中的对应条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "翻译变更日志。"
+        },
+        {
+          "path": "i18n/zh-Hans.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "补充通用 verb 中文译名。"
+        },
+        {
+          "path": "tools/i18n/build-dmrun-catalog.py",
+          "lore_related": false,
+          "action": "keep",
+          "note": "词表生成脚本同步新增译名。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:19.397180+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "d3082c225b66ff49d58e97639657fa0a1c840d88": {
+      "sha": "d3082c225b66ff49d58e97639657fa0a1c840d88",
+      "short_sha": "d3082c225b",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T19:46:31+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(admin): raise ban reason limit to 2000 chars using length_char and cap ban note length",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用管理员封禁系统修复：提高封禁理由长度上限并改用 length_char 按字符计数，同时限制封禁备注长度，属通用 bug fix/健壮性改进。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体保留。",
+      "files": [
+        {
+          "path": "code/modules/admin/sql_ban_system.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "MAX_REASON_LENGTH 提升至 2000、length_char 计数与 note_reason 截断。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:19.397184+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "3a9d986c82cbb4da83d8bb81b26aef1658798dcc": {
+      "sha": "3a9d986c82cbb4da83d8bb81b26aef1658798dcc",
+      "short_sha": "3a9d986c82",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-30T20:03:41+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "feat(ballistics)：重做实弹弹道、命中反馈与多款枪声音效 (#73)",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "提交主体是通用弹道/命中反馈/音效重做（living_defense 格挡修复、projectile 命中音效钩子、ballistic 弹速与 C-20r 音效、hellgun 音效），但新增的 modular_tianguan/modules/ballistics/code/ballistics.dm 是 TianGuan 自研弹道模块，且同时改动了 modular_dmrun/code/hooks_core.dm（dmrun 路径）与 ~tianguan 单元测试；diff 被截断，无法确认 ballistics.dm 是否含 lore 绑定内容，也无法确认 dmrun 改动是否可独立剥离。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 living_defense.dm、projectile.dm、gun.dm、ballistic.dm、revolver.dm、laser.dm、bows/_bow.dm、syndicate.dm、black_mesa human_mobs.dm 及 sound/ 资源与 attributions.txt；modular_tianguan/modules/ballistics 与 ~tianguan/ballistics.dm 需逐段审查是否含 lore 依赖后再决定 KEEP_FLAG 或 REMOVE；modular_dmrun/code/hooks_core.dm 的 on_projectile_path_segment 钩子与 dmrun 测试改动按 dmrun 策略处理。",
+      "files": [
+        {
+          "path": "code/modules/mob/living/living_defense.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用修复：100% 格挡返回 BULLET_ACT_BLOCK，阻止过穿"
+        },
+        {
+          "path": "code/modules/projectiles/projectile.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用命中音效钩子与 BULLET_ACT_BLOCK 停止穿透逻辑"
+        },
+        {
+          "path": "code/modules/projectiles/guns/ballistic.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用弹速倍率与 C-20r 音效选择"
+        },
+        {
+          "path": "code/modules/projectiles/guns/ballistic/revolver.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用音效调用改为 get_unsuppressed_fire_sound()"
+        },
+        {
+          "path": "code/modules/projectiles/guns/energy/laser.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "hellgun 专用射击音效，非 lore"
+        },
+        {
+          "path": "code/modules/projectiles/guns/ballistic/bows/_bow.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "弓不应用枪械弹速倍率"
+        },
+        {
+          "path": "code/modules/projectiles/ammunition/_firing.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "实弹弹速倍率应用，注释提及 TianGuan 但逻辑通用"
+        },
+        {
+          "path": "code/modules/mob/living/basic/trooper/syndicate.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "C-20r 音效替换"
+        },
+        {
+          "path": "modular_skyrat/modules/black_mesa/code/mobs/human_mobs/human_mobs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "C-20r 音效替换"
+        },
+        {
+          "path": "modular_tianguan/modules/ballistics/code/ballistics.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "TianGuan 自研弹道模块，diff 截断，需确认是否含 lore 绑定内容"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/ballistics.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "对应自研模块的回归测试，随模块一起决定"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ~tianguan/ballistics.dm include，随模块决定"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_core.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "dmrun 路径段回调，按 dmrun 移除策略处理"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/dmrun_ss14_25d_collision.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "dmrun 测试，按 dmrun 策略处理"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/dmrun_throw_bump_semantics.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "dmrun 测试，按 dmrun 策略处理"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "changelog 条目，随最终保留/移除决定同步"
+        },
+        {
+          "path": "sound/items/weapons/attributions.txt",
+          "lore_related": false,
+          "action": "keep",
+          "note": "音效来源与许可说明"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 include，随模块决定"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:29.156591+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "81b997116d346d365cb9a600381bef4827ad6dd4": {
+      "sha": "81b997116d346d365cb9a600381bef4827ad6dd4",
+      "short_sha": "81b997116d",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T20:04:40+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(orbit): center orbiters on target visual center, scale radius with size, and sync pixel steps",
+      "decision": "REVIEW",
+      "confidence": 0.5,
+      "reason": "orbiter 视觉中心/尺寸缩放/像素步进同步属于通用 QoL 修复（orbiter.dm、observer.dm、~zh/orbit_centering.dm），但同一提交大量改动 modular_dmrun/code/hooks_movement_elevation.dm 与 modular_dmrun/code/pixel_movement.dm，属于 dmrun 路径，按策略应移除；两者耦合，需拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/datums/components/orbiter.dm、code/modules/mob/dead/observer/observer.dm、code/modules/unit_tests/~zh/orbit_centering.dm 及 _unit_tests.dm 的 include；移除 modular_dmrun/code/hooks_movement_elevation.dm 与 modular_dmrun/code/pixel_movement.dm 中的 dmrun 相关 hunk，并检查 orbiter.dm 是否依赖 dmrun 钩子（dmrun_bind_orbit_anchor 等）后再决定是否保留。",
+      "files": [
+        {
+          "path": "code/datums/components/orbiter.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "通用 orbiter 修复，但可能引用 dmrun 钩子，需确认依赖"
+        },
+        {
+          "path": "code/modules/mob/dead/observer/observer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用修复：icon 为空时的尺寸回退与 stop_orbit 像素复位"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/orbit_centering.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回归测试"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 ~zh/orbit_centering.dm include"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_movement_elevation.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动钩子，按 dmrun 移除策略处理"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素步进同步，按 dmrun 移除策略处理"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:29.156611+00:00",
+      "batch": 5,
+      "diff_truncated": true
+    },
+    "ed66622d5bdfc607c8e48770754c94362900bb52": {
+      "sha": "ed66622d5bdfc607c8e48770754c94362900bb52",
+      "short_sha": "ed66622d5b",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-30T20:06:32+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "feat(command)：新增便携指挥平台电脑 (#69)",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "该提交新增“便携指挥平台电脑”功能，主体是 TianGuan 自研的通用指挥通讯终端（可视为 KEEP_FLAG 候选），但同时修改了 faction_communications.dm，把 UAR 行政委员会、世界社会主义共和国、大辛迪加国第一独立旅等 TianGuan lore 联系人抽成全局列表并供便携终端复用；此外还包含一个通用警戒等级参数校验修复。混合了通用修复、TianGuan 功能与 lore 依赖，需人工拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "拆分处理：保留 communications.dm 中 isnum(new_sec_level) 的通用崩溃修复；command_platform 模块本身可打 KEEP_FLAG 标记后保留；faction_communications.dm 中 UAR/世界社会主义共和国/大辛迪加国联系人列表属于 lore，应移除或改为不依赖 TianGuan 阵营的通用联系人；changelog 中对应条目随功能决定。",
+      "files": [
+        {
+          "path": "code/game/machinery/computer/communications.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用参数校验修复，防止非法警戒等级导致崩溃"
+        },
+        {
+          "path": "modular_tianguan/modules/faction_communications/code/faction_communications.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "将 UAR 行政委员会、世界社会主义共和国、大辛迪加国第一独立旅等 TianGuan lore 联系人抽为全局列表，需拆分/移除 lore 部分"
+        },
+        {
+          "path": "modular_tianguan/modules/command_platform/code/command_platform.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "TianGuan 自研便携指挥终端，功能本身不绑定 lore，但依赖 faction_communications 联系人"
+        },
+        {
+          "path": "code/datums/communications.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "向便携终端分发消息的钩子，随 command_platform 模块决定"
+        },
+        {
+          "path": "code/game/objects/structures/crates_lockers/closets/secure/security.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "舰长柜新增便携终端，随模块决定"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/command_platform.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "便携终端单元测试，随模块决定"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "测试 include，随模块决定"
+        },
+        {
+          "path": "tgstation.dme",
+          "lore_related": false,
+          "action": "review",
+          "note": "模块 include，随模块决定"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/Main.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "便携终端 UI 限制，随模块决定"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/index.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "便携终端电池/提示 UI，随模块决定"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/NoConnectionModal.tsx",
+          "lore_related": false,
+          "action": "review",
+          "note": "通用化提示消息参数，随模块决定"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/CommunicationsConsole/types.ts",
+          "lore_related": false,
+          "action": "review",
+          "note": "便携终端数据类型，随模块决定"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "review",
+          "note": "changelog 条目随功能决定"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:37.488942+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "ca6969fdeb745b1c079559a61b9b263a810c5175": {
+      "sha": "ca6969fdeb745b1c079559a61b9b263a810c5175",
+      "short_sha": "ca6969fdeb",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T20:10:29+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(orbit): keep orbiter tracking state in existing orbiter_params for zero-new-var hot-reload safety",
+      "decision": "REVIEW",
+      "confidence": 0.7,
+      "reason": "提交主体是 orbiter 组件的通用重构（把 visual_anchor/center_offsets/effective_radii 合并进 orbiter_params 以支持热重载），属于通用修复；但同时修改了 modular_dmrun/code/hooks_movement_elevation.dm 和 modular_dmrun/code/pixel_movement.dm，涉及 dmrun 像素移动钩子，而 dmrun 属于需移除的内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留 code/datums/components/orbiter.dm 与 code/modules/unit_tests/~zh/orbit_centering.dm 的通用重构；移除或回退 modular_dmrun 下的两处 dmrun 钩子改动，并确认 orbiter.dm 中 #ifdef DMRUN 分支不引入对 dmrun 的硬依赖。",
+      "files": [
+        {
+          "path": "code/datums/components/orbiter.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 orbiter 状态合并与热重载安全重构"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/orbit_centering.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "随重构更新的通用单元测试"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_movement_elevation.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动钩子，属于需移除的 dmrun 内容"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动代码，属于需移除的 dmrun 内容"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:37.488962+00:00",
+      "batch": 6,
+      "diff_truncated": true
+    },
+    "7340a907964c877d3431998645ffc0ea1302da02": {
+      "sha": "7340a907964c877d3431998645ffc0ea1302da02",
+      "short_sha": "7340a90796",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T20:11:19+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(orbit): pass override=TRUE when re-registering visual anchor signals after hot-reload",
+      "decision": "KEEP",
+      "confidence": 0.85,
+      "reason": "仅修改 code/datums/components/orbiter.dm，在重新注册 visual anchor 信号时加 override=TRUE，修复热重载后信号重复注册问题，属于通用 bug fix，不涉及 TianGuan lore 或 dmrun 逻辑。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "code/datums/components/orbiter.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用信号重注册修复"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:37.488965+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "a7dec99870969cd7cc8f792bda74e0060dba3bd7": {
+      "sha": "a7dec99870969cd7cc8f792bda74e0060dba3bd7",
+      "short_sha": "a7dec99870",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T20:13:53+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(orbit): skip null or qdeleted entries in get_all_orbiters()",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "仅修改 code/game/atom/atom_orbit.dm，在 get_all_orbiters() 中跳过 null/QDELETED 条目，属于通用健壮性修复，与 TianGuan lore 无关。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交。",
+      "files": [
+        {
+          "path": "code/game/atom/atom_orbit.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用空引用/已删除对象防护"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:37.488969+00:00",
+      "batch": 6,
+      "diff_truncated": false
+    },
+    "f150548488802b453f5d1d8e31a53eb53574cd87": {
+      "sha": "f150548488802b453f5d1d8e31a53eb53574cd87",
+      "short_sha": "f150548488",
+      "author": "sernseek",
+      "committer_date": "2026-12-30T22:50:49+08:00",
+      "audit_date": "2026-12-30",
+      "subject": "fix(mecha,gags): resolve diagonal mecha stall, GAGS fallback, and surplus/chameleon worn icons (fb-351, fb-352, fb-353)",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "混合提交：包含通用 GAGS/IconForge 回退与图标修复（greyscale.dm、atom_greyscale.dm、items.dm、_chameleon_action.dm、mecha_movement.dm、surplus_armor.dm），但也修改了 TianGuan 自研的 dmrun 模块（modular_dmrun/code/hooks_vehicles.dm）并新增 ~zh 回归测试；dmrun 属于需移除的 13.5 相关代码，需拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留通用 GAGS 回退、图标空值保护、chameleon 类型路径修复、mecha 对角朝向修复及 surplus_armor.dmi 修正；移除或单独处理 modular_dmrun/code/hooks_vehicles.dm 的 dmrun 相关 hunk；测试文件需拆分出 dmrun 相关断言后再决定保留。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/processing/greyscale.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 GAGS/IconForge 失败回退与重试修复。"
+        },
+        {
+          "path": "code/game/atom/atom_greyscale.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "防止空图标覆盖有效图标，通用修复。"
+        },
+        {
+          "path": "code/game/objects/items.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "GAGS worn 图标空值保护，通用修复。"
+        },
+        {
+          "path": "code/modules/clothing/chameleon/_chameleon_action.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "chameleon 类型路径与空值回退修复，通用。"
+        },
+        {
+          "path": "code/modules/vehicles/mecha/mecha_movement.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "mecha 对角移动朝向归一化，通用 gameplay 修复。"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_vehicles.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 模块属于需移除的 13.5 相关代码；其中 dmrun_mech_stride/dmrun_face_step 改动应随 dmrun 一并移除。"
+        },
+        {
+          "path": "modular_skyrat/modules/novaya_ert/code/surplus_armor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正 CIN surplus 物品 worn_icon 指向 surplus_armor.dmi，通用图标修复。"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ~zh 测试 include；需确认测试文件拆分后是否保留。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/feedback_351_352_353_fixes.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "回归测试同时覆盖通用修复与 dmrun 行为，需拆分 dmrun 相关断言。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2026-12-31T05:37:42.018036+00:00",
+      "batch": 7,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -24562,6 +25825,23 @@
         "prompt_tokens": 43429,
         "completion_tokens": 3474,
         "total_tokens": 46903
+      }
+    },
+    "2026-12-30": {
+      "total": 15,
+      "decisions": {
+        "KEEP": 7,
+        "REMOVE": 0,
+        "KEEP_FLAG": 0,
+        "REVIEW": 8
+      },
+      "report": "docs/upstream-audit/reports/2026-12-30.md",
+      "audited_at": "2026-12-31T05:37:42.018718+00:00",
+      "batches": 7,
+      "usage": {
+        "prompt_tokens": 89166,
+        "completion_tokens": 9606,
+        "total_tokens": 98772
       }
     }
   },
