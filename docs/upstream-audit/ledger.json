@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-30",
+  "last_audited_date": "2026-12-31",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -25229,6 +25229,351 @@
       "audited_at": "2026-12-31T05:37:42.018036+00:00",
       "batch": 7,
       "diff_truncated": true
+    },
+    "4a0dc9512439fa507a6dd9137772bc9f94a36d5f": {
+      "sha": "4a0dc9512439fa507a6dd9137772bc9f94a36d5f",
+      "short_sha": "4a0dc95124",
+      "author": "sernseek",
+      "committer_date": "2026-12-31T11:30:53+08:00",
+      "audit_date": "2026-12-31",
+      "subject": "fix(zombie,ai): block Romero infection on non-organics and fix AI tracking for Acting Captain (fb-355, fb-354)",
+      "decision": "KEEP",
+      "confidence": 0.82,
+      "reason": "提交主体是通用 gameplay 修复：僵尸感染对非有机体的免疫检查（zombie_can_be_infected 及各处入口）、AI 追踪链接与本地化显示名解耦（track= 使用未本地化规范名，并加可见身份回退）。这些都不绑定 TianGuan lore，属于通用 bug fix。新增单元测试位于 ~tianguan 目录，但测试内容本身是通用行为回归验证，不涉及 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。~tianguan 下的测试文件可保留（仅测试通用行为），若后续统一整理测试目录可迁移，但不影响功能。",
+      "files": [
+        {
+          "path": "code/modules/zombie/organs.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 zombie_can_be_infected 并用于感染处理/排期/尸变，通用修复"
+        },
+        {
+          "path": "code/modules/zombie/items.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "僵尸爪感染入口加非有机体拦截"
+        },
+        {
+          "path": "code/modules/reagents/chemistry/reagents/other_reagents.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "Romerol can_infect 加非有机体拦截"
+        },
+        {
+          "path": "code/modules/surgery/operations/operation_zombie.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "bionecrosis 手术状态检查加非有机体拦截"
+        },
+        {
+          "path": "code/modules/admin/verbs/adminfun.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "mass_zombie_infection 跳过不可感染目标"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/species_types/zombies.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "zombie 状态效果 on_apply 要求 MOB_ORGANIC"
+        },
+        {
+          "path": "code/game/machinery/camera/trackable.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "track_name 增加可见身份前缀/后缀回退，保持 can_track 校验"
+        },
+        {
+          "path": "code/game/say.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "track= href 使用未本地化规范名，显示仍走本地化"
+        },
+        {
+          "path": "code/modules/mob/living/carbon/human/human_say.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "get_message_voice 增加 localize 参数"
+        },
+        {
+          "path": "code/modules/mob/living/silicon/ai/ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "AI 中继语音 track= 使用未本地化名"
+        },
+        {
+          "path": "modular_tianguan/modules/zombie_infection_stage/code/zombie_infection_stage.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "zombie_infection_is_active 改用 zombie_can_be_infected，通用逻辑"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增测试 include"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/ai_tracking_acting_captain.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "AI 追踪回归测试，测试通用行为"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/zombie_outbreak.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增非有机体免疫测试，测试通用行为"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-01T05:56:22.524742+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "5ac3b3f584d98c5521ea2405f044a470eb19ce97": {
+      "sha": "5ac3b3f584d98c5521ea2405f044a470eb19ce97",
+      "short_sha": "5ac3b3f584",
+      "author": "sernseek",
+      "committer_date": "2026-12-31T15:39:20+08:00",
+      "audit_date": "2026-12-31",
+      "subject": "fix(window,map,gateway): restore fulltile window Alt-Click, Charlie food processor offset, and gateway entry (fb-358, fb-359)",
+      "decision": "REVIEW",
+      "confidence": 0.6,
+      "reason": "提交混合了通用修复与 dmrun 相关改动：window.dm 的 fulltile 窗口 Alt-Click 修复、gateway.dm 的传送门 bumper 修复属于通用 bug fix；但 modular_dmrun/code/hooks_movement_elevation.dm 的改动属于 dmrun 像素移动系统，按策略 dmrun 应移除；oldstation.dmm 地图补丁被省略（binary/asset/map patch omitted），无法确认是否含 TianGuan 地图/lore 内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/game/objects/structures/window.dm 与 code/modules/awaymissions/gateway.dm 的通用修复及对应测试；移除 modular_dmrun/code/hooks_movement_elevation.dm 的改动（dmrun 相关）；检查 _maps/RandomRuins/SpaceRuins/oldstation.dmm 的 pixel_y 改动是否可独立保留，若地图含 TianGuan 内容则一并移除。",
+      "files": [
+        {
+          "path": "code/game/objects/structures/window.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "fulltile 窗口不再注册 simple_rotation，通用 Alt-Click 修复"
+        },
+        {
+          "path": "code/modules/awaymissions/gateway.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "gateway portal bumper 层级/Bumped/Destroy 修复，通用"
+        },
+        {
+          "path": "modular_dmrun/code/hooks_movement_elevation.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 像素移动系统改动，按策略 dmrun 应移除"
+        },
+        {
+          "path": "_maps/RandomRuins/SpaceRuins/oldstation.dmm",
+          "lore_related": false,
+          "action": "review",
+          "note": "地图补丁被省略，无法确认是否含 TianGuan 地图/lore 内容"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "仅新增测试 include"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/feedback_358_359_fixes.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用回归测试，测试窗口与 gateway 行为"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-01T05:56:22.524764+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "083171c56d3efdb107b78df653797f51b03da841": {
+      "sha": "083171c56d3efdb107b78df653797f51b03da841",
+      "short_sha": "083171c56d",
+      "author": "lanhongqiu",
+      "committer_date": "2026-12-31T17:30:19+08:00",
+      "audit_date": "2026-12-31",
+      "subject": "fix(i18n)：管理员PM弹窗效果改用中文翻译 (#77)",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "纯 i18n 修复：管理员 PM 弹窗 maptext 改用 LANG() 目录，并新增对应本地化测试与 changelog。文案是通用管理员提示，不涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/datums/components/admin_popup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "弹窗文本改用 LANG()，通用 i18n 修复"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增本地化测试 include"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_admin_pm_popup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "管理员 PM 弹窗本地化回归测试"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2026-12.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-01T05:56:22.524773+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "216ee1626f8ff2eca8c70c00f070be74ba388b79": {
+      "sha": "216ee1626f8ff2eca8c70c00f070be74ba388b79",
+      "short_sha": "216ee1626f",
+      "author": "sernseek",
+      "committer_date": "2026-12-31T20:25:36+08:00",
+      "audit_date": "2026-12-31",
+      "subject": "fix(tram,synth,window,techweb): fix tram floor layering, synth eye color, pipes under windows, and Techweb static_data race (fb-366, fb-368, fb-370, fb-371)",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "提交主体是通用 bug fix（tram 图层/平面、合成人眼睛颜色、窗户下管道可点击、Techweb static_data 竞态），但新增了 TianGuan 专属回归测试文件 code/modules/unit_tests/~tianguan/feedback_366_370_371_fixes.dm 并在 _unit_tests.dm 中引入，且 click.dm 的改动位于 DMRUN 条件编译附近。测试文件本身不绑定 lore，但属于 TianGuan 自研测试基础设施，需人工决定是否保留。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留通用修复文件（layers.dm、_globalvars/layers.dm、click.dm、computer_ui.dm、tram_floors.dm、transport_module.dm、robot_bodyparts.dm、Techweb 前端文件）；对 code/modules/unit_tests/~tianguan/feedback_366_370_371_fixes.dm 与 _unit_tests.dm 的 include 行人工决定保留或移除（若移除测试需同步删除 include）。",
+      "files": [
+        {
+          "path": "code/__DEFINES/layers.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用图层常量调整，tram 图层移入 topdown 范围"
+        },
+        {
+          "path": "code/_globalvars/layers.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "admin_readable_layers 同步调整"
+        },
+        {
+          "path": "code/_onclick/click.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用交互修复：窗户下管道可 Alt-Click；含 DMRUN 条件块但未新增 dmrun 逻辑"
+        },
+        {
+          "path": "code/modules/modular_computers/computers/item/computer_ui.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 UI 竞态修复"
+        },
+        {
+          "path": "code/modules/transport/tram/tram_floors.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tram 平面修复"
+        },
+        {
+          "path": "code/modules/transport/transport_module.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tram 平面修复"
+        },
+        {
+          "path": "code/modules/unit_tests/_unit_tests.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "新增 ~tianguan 测试 include，需与测试文件一并决定"
+        },
+        {
+          "path": "code/modules/unit_tests/~tianguan/feedback_366_370_371_fixes.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "TianGuan 自研回归测试，内容为通用 bug 测试，不绑定 lore，但属 TianGuan 测试目录"
+        },
+        {
+          "path": "modular_skyrat/modules/tesh_augments/code/robot_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用合成人眼睛颜色修复"
+        },
+        {
+          "path": "modular_zzplurt/code/modules/surgery/bodyparts/species_parts/robot_bodyparts.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用合成人眼睛颜色修复"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Techweb/Start.test.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用前端测试"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Techweb/Start.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用加载态修复"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/Techweb/helpers.ts",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 static_data 竞态修复"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-01T05:56:27.011398+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "a5ae3c88f1421cb7909235cd1d47ed2866fb1a00": {
+      "sha": "a5ae3c88f1421cb7909235cd1d47ed2866fb1a00",
+      "short_sha": "a5ae3c88f1",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T00:01:09+08:00",
+      "audit_date": "2026-12-31",
+      "subject": "perf(modular_dmrun): invert generic floor-trigger scan to O(|listeners|), share per-tick bridge cache, and relax inanimate conveyor step interval",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "全部改动位于 modular_dmrun/ 目录，属于 TianGuan 的 dmrun 性能优化（floor-trigger 扫描反转、per-tick bridge 缓存、传送带步进间隔），按策略 dmrun 相关代码应移除。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 modular_dmrun/code/hooks_components_combat.dm、modular_dmrun/code/pixel_geometry.dm、modular_dmrun/code/pixel_movement.dm 中的全部改动。",
+      "files": [
+        {
+          "path": "modular_dmrun/code/hooks_components_combat.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 传送带步进间隔调整"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_geometry.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 通用触发器组件扫描优化"
+        },
+        {
+          "path": "modular_dmrun/code/pixel_movement.dm",
+          "lore_related": false,
+          "action": "remove",
+          "note": "dmrun 地板触发器 O(|listeners|) 扫描优化"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-01T05:56:27.011419+00:00",
+      "batch": 2,
+      "diff_truncated": true
     }
   },
   "audited_dates": {
@@ -25842,6 +26187,23 @@
         "prompt_tokens": 89166,
         "completion_tokens": 9606,
         "total_tokens": 98772
+      }
+    },
+    "2026-12-31": {
+      "total": 5,
+      "decisions": {
+        "KEEP": 2,
+        "REMOVE": 1,
+        "KEEP_FLAG": 0,
+        "REVIEW": 2
+      },
+      "report": "docs/upstream-audit/reports/2026-12-31.md",
+      "audited_at": "2027-01-01T05:56:27.011933+00:00",
+      "batches": 2,
+      "usage": {
+        "prompt_tokens": 21755,
+        "completion_tokens": 2755,
+        "total_tokens": 24510
       }
     }
   },
