@@ -8,7 +8,7 @@
 
 **English** | [简体中文](README.zh-Hans.md)
 
-> **Status: local-testing release available.** The first Idle Station release package has been published and verified in local testing. Formal production deployment has not been announced; the lore split, strict SFW cleanup, and further localization work remain in progress.
+This is the project's long-term entry point: what Idle Station is, how to use it, and the limits that still apply. Available packages and their source commits are listed in the pack repository's [Releases](https://github.com/rrrrrede1/idle13-server-pack/releases); this README does not track task progress or deployment status.
 
 ## At a glance
 
@@ -19,14 +19,13 @@
 | Base | TianGuan13's Space Station 13 codebase (code lineage only) |
 | Setting | Idle Station's own lore and rules; TianGuan13's lore will be removed completely |
 | Runtime | Stock BYOND (target: 516.1693); **no dmrun** |
-| Content | **ERP-free gameplay**; residual upstream code/assets remain; strict SFW cleanup is backlog |
+| Content | **ERP-free gameplay**; residual upstream code/assets remain inactive; the source tree is not guaranteed SFW-clean |
 | License | AGPL-3.0 code; CC-BY-SA 3.0 assets (some CC-BY-NC-SA 3.0) |
 | Affiliation | Independently community-maintained /tg/station branch; complete split from TianGuan13; not an official TianGuan project |
-| Status | Local-testing release available; formal production deployment pending |
 
 ## Project resources
 
-- **Wiki (Chinese):** [Idle Station Wiki](https://wiki.infiniteblack.dev) — currently a Chinese TGStation Wiki content snapshot; Idle Station-specific lore, setting, and rules are still being written.
+- **Wiki (Chinese):** [Idle Station Wiki](https://wiki.infiniteblack.dev) — Chinese-language reference for Idle Station. Upstream reference material does not define this project's own lore and rules.
 - **Upstream audit:** [overview and per-day reports](https://idlestation13.github.io/Idle13/) · [raw ledger](https://github.com/IdleStation13/Idle13/blob/automation/upstream-audit/docs/upstream-audit/ledger.json) · [reports](https://github.com/IdleStation13/Idle13/tree/automation/upstream-audit/docs/upstream-audit/reports) · [how it works](docs/upstream-audit/README.md)
 - **Localization workbench:** [i18n workbench](https://idlestation13.github.io/Idle13/i18n/) — read-only Chinese/English lookup with source locations and static item icons; translation changes still go through `strings/i18n/zh-Hans/` and pull requests. See [tools/localization-workbench/README.md](tools/localization-workbench/README.md).
 
@@ -74,7 +73,7 @@ The upstream projects are not responsible for this branch. Please report Idle St
 | [Bubberstation](https://github.com/Bubberstation/Bubberstation) | A TG-derived codebase; the parent codebase of SPLURT. |
 | [SPLURT-Station/S.P.L.U.R.T-tg](https://github.com/SPLURT-Station/S.P.L.U.R.T-tg) | 18+ downstream of Bubberstation; the direct upstream of TianGuan13 and the source of much of the code, content, and systems found in later forks. |
 | [TianguanStation/Tianguan13](https://github.com/TianguanStation/Tianguan13) | TianGuan13, a Chinese downstream of SPLURT. It removes explicit ERP and adds TianGuan modular content. It is the direct **code base** of Idle Station; its lore, setting, and identity are not carried forward. |
-| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | This repository: a community-maintained /tg/station branch that selectively retains reviewed TianGuan13-derived gameplay and localization work and is completing a full split from TianGuan13's lore, identity, and rules. |
+| [IdleStation13/Idle13](https://github.com/IdleStation13/Idle13) | This repository: a community-maintained /tg/station branch that selectively retains reviewed TianGuan13-derived gameplay and localization work and develops under its own lore, identity, and rules. |
 
 SPLURT and SPLURT-zh are different projects: **SPLURT is the upstream codebase, while SPLURT-zh is TianGuan13's dedicated Chinese translation branch**. SPLURT-zh is not the parent of TianGuan13 and not an ancestor of Idle Station. It also ports Chinese runtime, tools, and translations from `sernseek/Bubberstation`.
 
@@ -82,9 +81,9 @@ SPLURT is an 18+ codebase and contains explicit adult content. Idle Station does
 
 The complete upstream Git history is preserved for attribution and synchronization. History is not rewritten.
 
-## What this branch changes
+## Project direction
 
-The following summarizes the v0.1 cleanup work and the longer-term full split. The initial cleanup has produced the first local-testing release; the lore split and strict SFW cleanup remain in progress.
+Idle Station is being developed as an independent project rather than a renamed continuation. The following are its durable boundaries, not a record of what was completed on a particular branch or release.
 
 | Area | Idle Station |
 |---|---|
@@ -92,70 +91,21 @@ The following summarizes the v0.1 cleanup work and the longer-term full split. T
 | Gameplay and localization | Selectively retain TianGuan13-derived gameplay changes, fixes, and Chinese localization that meet the retention criteria in [AGENTS.md](AGENTS.md). Do not carry over TianGuan13 content wholesale. |
 | Lore and rules | Idle Station will have its own lore and rules. TianGuan13's lore will be removed completely as part of the full split. |
 | Branding and identity | Use Idle Station branding. Remove TianGuan sponsor-only loadout restrictions (eligible items become available to everyone), remove TianGuan-exclusive plushies, the Lanhongqiu private pet, and event prizes, and remove TianGuan Star display, title-page wiki/Afdian links, TianGuan logo, and guide-browser links. |
-| Content | Keep the current ERP-free gameplay boundary. Clean up residual upstream code/assets later. |
+| Content | Keep the ERP-free gameplay boundary. Residual upstream code/assets remain inactive, not enabled gameplay. |
 | Upstream | Selective, reviewed backports. No direct SPLURT merge. |
 | License | AGPL-3.0 code; CC-BY-SA/CC-BY-NC-SA assets. No relicensing. |
 
-TianGuan13-derived content is retained selectively, not wholesale. The authoritative rules for what is kept, removed, or flagged for review are in [AGENTS.md](AGENTS.md): reviewed gameplay fixes, QoL, compatibility work, and Chinese localization are eligible to remain; TianGuan13 lore, identity, branding, sponsorship promotion, sponsor-only loadout restrictions, external links, server allowlists, and 13.5/dmrun integration are not. Removal of TianGuan13 lore and the creation of Idle Station's own lore and rules are still planned work.
+TianGuan13-derived content is retained selectively, not wholesale. The authoritative rules for what is kept, removed, or flagged for review are in [AGENTS.md](AGENTS.md): reviewed gameplay fixes, QoL, compatibility work, and Chinese localization are eligible to remain; TianGuan13 lore, identity, branding, sponsorship promotion, sponsor-only loadout restrictions, external links, server allowlists, and 13.5/dmrun integration are not. Removing upstream lore references does not by itself establish Idle Station's own setting; that is a separate creative goal.
 
 ## Content notice
 
 Idle Station keeps an **ERP-free gameplay boundary**. The current tree still contains some upstream mature/fetish code and assets as **inactive residue**, including vore and carrier references. These are not active player-facing systems in game; they are leftovers in the source tree.
 
-The Git history also contains upstream adult commits. History is preserved; we do not plan to rewrite it. Strict SFW cleanup is a separate later milestone and will apply to the maintained tree unless a clean-history project is created. The current source tree is not fully SFW-clean yet.
+The Git history also contains upstream adult commits. History is preserved; we do not plan to rewrite it. Strict SFW cleanup of the maintained tree is not complete, and a strictly SFW-clean project would require separate work. The current source tree is not fully SFW-clean yet.
 
 Do not add new adult content. If you need a strictly SFW project today, this repository is not it.
 
-## Roadmap
-
-No dates. This is a volunteer project, and the order may change. Idle Station is primarily a maintenance and community project, but completing the split and establishing its own lore and rules are part of its long-term direction.
-
-### Phase 0 — repository and history
-
-- [x] Create an independent organization and repository.
-- [x] Fork TianGuan13's 13 line with full upstream history.
-
-### v0.1 — clean 13 core
-
-- [x] Remove `modular_dmrun/` and the dmrun includes from `tgstation.dme`.
-- [x] Keep a stock BYOND 516.1693 build working.
-- [x] Remove TianGuan sponsor-only loadout restrictions (eligible items become public), remove TianGuan-exclusive plushies, the Lanhongqiu pet, and event prizes, and remove TianGuan Star display.
-- [x] Remove TianGuan logo, title-page wiki/Afdian links, and guide-browser links.
-- [x] Clear legacy admin, mentor, veteran, and Star player lists, and blank external wiki/rules/Discord/GitHub server links.
-- [ ] Selectively retain and review TianGuan13-derived gameplay changes and fixes under the retention policy in [AGENTS.md](AGENTS.md).
-- [x] Compile, boot, and smoke-test the resulting server.
-
-### v0.2 — self-hostable
-
-- [x] Publish a server pack repository (manual builds only); first idle-* release package (idle-2026-12-27) published and verified in local testing.
-- [x] Add consolidated AGPL notices, credits, and a source-offer link ([NOTICE.md](NOTICE.md), [CREDITS.md](CREDITS.md)).
-- [ ] Add CI for stock BYOND compilation, no-dmrun checks, unit tests, and boot smoke tests.
-- [x] Add `baseline/` tags and an upstream sync ledger.
-- [x] Publish build and packaging documentation.
-
-### v0.3 — community maintenance
-
-- [x] Publish the daily upstream audit ledger and the static audit overview.
-- [x] Publish the static localization workbench.
-- [x] Publish the Idle Station Wiki (Chinese TGStation Wiki content snapshot).
-- [ ] Selectively backport reviewed upstream fixes.
-- [ ] Keep Chinese translations and i18n tooling up to date.
-- [ ] Publish stable server configuration guidance.
-- [ ] Establish an issue and pull-request process.
-
-### Later — complete setting split
-
-- [ ] Remove TianGuan13's lore completely.
-- [ ] Write Idle Station's own lore, setting, and server rules.
-- [ ] Review remaining TianGuan13-specific content against the retention policy in [AGENTS.md](AGENTS.md).
-
-### Backlog
-
-- [ ] Strict SFW cleanup: remove residual vore, carriers, lewd assets, and related references.
-- [ ] Optional internal naming cleanup for TianGuan-prefixed modules.
-- [ ] Optional removal of legacy donor/Star infrastructure.
-
-### Out of scope
+## Out of scope
 
 - 13.5 / dmrun runtime or launcher support.
 - Continuing TianGuan13's lore, setting, identity, or branding, or claiming to be its official successor.
@@ -168,7 +118,7 @@ No dates. This is a volunteer project, and the order may change. Idle Station is
 - **Entry point:** `tgstation.dme`.
 - **Build toolchain:** stock DreamMaker / the project build scripts. dmrun is not required and is not supported.
 - **Chinese localization:** runtime in `modular_zh/modules/i18n/`, translations in `strings/i18n/`, tooling in `tools/i18n/`.
-- **Server packaging:** manual GitHub Actions builds in [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack); the first Idle Station release package (`idle-2026-12-27`) is published and has passed local testing. Formal production deployment and server naming are pending. Artifact builds are used for validation.
+- **Server packaging:** manual GitHub Actions builds in [`rrrrrede1/idle13-server-pack`](https://github.com/rrrrrede1/idle13-server-pack). Artifact builds are used for validation without publishing a release; published packages and their matching source commits are listed in the pack repository's [Releases](https://github.com/rrrrrede1/idle13-server-pack/releases). Packaging a server or passing a smoke test does not itself announce a public deployment.
 
 The server runtime is Chinese-first; code identifiers remain English. Translation changes should follow the existing i18n tooling and tests.
 
