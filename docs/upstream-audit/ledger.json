@@ -1,7 +1,7 @@
 {
   "version": 1,
   "start_date": "2026-11-16",
-  "last_audited_date": "2026-12-31",
+  "last_audited_date": "2027-01-01",
   "commits": {
     "ce22bb8866f8218300f948db68a56198ba737f77": {
       "sha": "ce22bb8866f8218300f948db68a56198ba737f77",
@@ -25574,6 +25574,783 @@
       "audited_at": "2027-01-01T05:56:27.011419+00:00",
       "batch": 2,
       "diff_truncated": true
+    },
+    "a728251f71d4968b5af4c4ff481ede1ba1d820f9": {
+      "sha": "a728251f71d4968b5af4c4ff481ede1ba1d820f9",
+      "short_sha": "a728251f71",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T17:10:32+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "fix(atmos,honorbound,ai,food,tram,taur): resolve feedback bugs #385, #375, #380, #386, #373, #378",
+      "decision": "REVIEW",
+      "confidence": 0.72,
+      "reason": "该提交是多个反馈 bug 的合集，大部分为通用修复（atmos 空指针/注销、食物油炸、AI 预览、tram 掉落物、taur 偏移），但其中 honorbound_trauma.dm 属于 TianGuan 特有的 Honorbound 宗教/荣誉准则内容，且 taur 部分 diff 被截断，无法确认是否含 lore 绑定。混合提交需人工拆分。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留通用修复文件（air.dm、_machinery.dm、electrolyzer.dm、machine_connector.dm、ingredients_holder.dm、fried_item.dm、deep_fryer.dm、ai.dm、preferences_setup.dm、transport_module.dm、constrict.dm 中非 lore 部分）；对 honorbound_trauma.dm 单独评估是否移除 Honorbound 模块；补全 constrict.dm 截断 diff 后再确认。",
+      "files": [
+        {
+          "path": "code/controllers/subsystem/air.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 atmos 空指针与注销修复"
+        },
+        {
+          "path": "code/game/machinery/_machinery.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 Destroy 注销 atmos 处理"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 Destroy 注销修复"
+        },
+        {
+          "path": "code/modules/atmospherics/machinery/components/unary_devices/machine_connector.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用空指针与顺序修复"
+        },
+        {
+          "path": "code/datums/components/ingredients_holder.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用食物组件修复"
+        },
+        {
+          "path": "code/datums/elements/food/fried_item.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用油炸前缀修复"
+        },
+        {
+          "path": "code/modules/food_and_drinks/machinery/deep_fryer.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用油炸交互修复（含中文 balloon_alert）"
+        },
+        {
+          "path": "code/modules/mob/living/silicon/ai/ai.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 AI 预览修复"
+        },
+        {
+          "path": "modular_skyrat/master_files/code/modules/mob/dead/new_player/preferences_setup.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用预览参数修复"
+        },
+        {
+          "path": "code/modules/religion/honorbound/honorbound_trauma.dm",
+          "lore_related": true,
+          "action": "review",
+          "note": "Honorbound 荣誉准则为 TianGuan 特有内容，需确认是否移除该模块"
+        },
+        {
+          "path": "code/modules/transport/transport_module.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tram 掉落物修复"
+        },
+        {
+          "path": "modular_zubbers/modules/taur_mechanics/constrict.dm",
+          "lore_related": false,
+          "action": "review",
+          "note": "taur 偏移修复，但 diff 被截断，需补全确认无 lore 依赖"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:35.041547+00:00",
+      "batch": 1,
+      "diff_truncated": true
+    },
+    "69b163f885a06920f25babc789843b7282a3aba4": {
+      "sha": "69b163f885a06920f25babc789843b7282a3aba4",
+      "short_sha": "69b163f885",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T17:59:48+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "perf(liquids): place liquid shine overlay on its own sub-layer to prevent per-tile batch breaks (#387)",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯性能优化：将液体 shine overlay 放到独立子层以避免逐 tile 批处理中断，属于通用渲染性能改进，不涉及 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该文件改动。",
+      "files": [
+        {
+          "path": "modular_skyrat/modules/liquids/code/liquid_systems/liquid_effect.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用液体渲染性能优化"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:35.041567+00:00",
+      "batch": 1,
+      "diff_truncated": false
+    },
+    "e4a29df89eb8cb7ab7239fd75b14e266b88eb3d5": {
+      "sha": "e4a29df89eb8cb7ab7239fd75b14e266b88eb3d5",
+      "short_sha": "e4a29df89e",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:12:02+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n: localize pre-written papers, fix miss_log blind spots & SI noise, and Wave-5 TGUI/catalog fixes",
+      "decision": "REVIEW",
+      "confidence": 0.55,
+      "reason": "混合提交：主体是通用 i18n 基础设施（纸张本地化、miss_log 采集修复、TGUI 拼接修复、词表与测试），但 changelog 与 missLog.ts 明确涉及 TianGuan 自研调试面板 TianGuanVVEditor 的 payload_skip_interfaces 处理，且 diff 被截断（paper_texts.json 等未提供 patch），无法确认词表内容是否含 TianGuan lore 文本。",
+      "keep_flag_reason": "",
+      "suggested_action": "人工拆分：保留 code/modules/paperwork/paper.dm、code/modules/library/book.dm、modular_zh/modules/i18n/code/miss_log.dm、runtime.dm、tools/i18n/miss-scan.mjs、tgui/packages/tgui/i18n/missLog.ts 及 19 个 TGUI 接口的通用修复与测试；逐条审查 strings/i18n/paper_texts.json、manual.json、_ui_misc.json、map_override_labels.json 中是否含 TianGuan lore 纸张文本，并确认 TianGuanVVEditor 相关跳过逻辑是否需保留。",
+      "files": [
+        {
+          "path": "code/modules/paperwork/paper.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用纸张本地化入口"
+        },
+        {
+          "path": "code/modules/library/book.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用书籍漏翻采集"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/miss_log.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用漏翻采集修复"
+        },
+        {
+          "path": "modular_zh/modules/i18n/code/runtime.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用纸张译表作用域"
+        },
+        {
+          "path": "tools/i18n/miss-scan.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用扫描工具"
+        },
+        {
+          "path": "tgui/packages/tgui/i18n/missLog.ts",
+          "lore_related": true,
+          "action": "review",
+          "note": "含 TianGuanVVEditor 跳过逻辑，需确认是否保留"
+        },
+        {
+          "path": "strings/i18n/paper_texts.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "新增 199 条纸张译文，patch 不可用，需逐条确认是否含 TianGuan lore"
+        },
+        {
+          "path": "strings/i18n/map_override_labels.json",
+          "lore_related": true,
+          "action": "review",
+          "note": "地图覆写标签，可能含 TianGuan 地图文本"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2027-01.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用本地化 changelog"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:40.975309+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "92605b3c67465d17b4484b77b0a17a523dbf7bc9": {
+      "sha": "92605b3c67465d17b4484b77b0a17a523dbf7bc9",
+      "short_sha": "92605b3c67",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:13:06+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n(tianguan): translate TianGuan-only hc_document papers, map paper, and SolFed mech terms",
+      "decision": "REMOVE",
+      "confidence": 0.85,
+      "reason": "提交明确针对 TianGuan 专属内容：静日联盟国内务部（hc_document）长篇 lore 文件、TianGuan 专属地图纸张，以及 SolFed 机甲（Prometheus/Hermes）装备与技能词条；changelog 也标注为 tianguan 归档。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除 strings/i18n/zh-Hans/obj.json 中 3 条 hc_document 译文、strings/i18n/paper_texts.json 中新增的 TianGuan 地图纸张条目、strings/i18n/{en,zh-Hans}/_downstream_reverse.json 中 8 条 SolFed 机甲词条，以及 html/changelogs/tianguan/archive/2027-01.yml。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "静日联盟国内务部 hc_document lore 文本"
+        },
+        {
+          "path": "strings/i18n/paper_texts.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 专属地图纸张"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed 机甲装备/技能词条"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "SolFed 机甲装备/技能词条"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2027-01.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 归档 changelog"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:40.975328+00:00",
+      "batch": 2,
+      "diff_truncated": true
+    },
+    "7b24e511acbc4d5f90fbf5012176cfe44f1d92af": {
+      "sha": "7b24e511acbc4d5f90fbf5012176cfe44f1d92af",
+      "short_sha": "7b24e511ac",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:35:55+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n: localize antagonist objectives across DM and TGUI panels",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "纯 i18n 本地化：将 antagonist objective 文本改为 LANG()/get_localized_explanation_text()，覆盖通用 SS13 目标与 TGUI 面板，未涉及 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；如后续发现个别目标文本属于 TianGuan 独有 lore，再单独处理对应字符串。",
+      "files": [
+        {
+          "path": "code/__HELPERS/roundend.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "objective 文本本地化调用"
+        },
+        {
+          "path": "code/datums/components/uplink.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "uplink directive 文本本地化"
+        },
+        {
+          "path": "code/datums/mind/antag.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "antag objective 提示本地化"
+        },
+        {
+          "path": "code/datums/proximity_monitor/fields/heretic_arena.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "heretic arena 目标文本本地化"
+        },
+        {
+          "path": "code/game/gamemodes/objective.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 get_localized_explanation_text 并本地化通用目标"
+        },
+        {
+          "path": "code/modules/antagonists/_common/antag_datum.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "antag UI 目标数据本地化"
+        },
+        {
+          "path": "code/modules/antagonists/_common/antag_team.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "team 报告目标文本本地化"
+        },
+        {
+          "path": "code/modules/antagonists/abductor/abductee/abductee_objectives.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "abductee 目标文本本地化"
+        },
+        {
+          "path": "code/modules/antagonists/abductor/abductor.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "abductor 实验目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/blood_worm/blood_worm_objectives.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "blood worm 目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/blood_worm/blood_worm_team.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "blood worm 报告本地化"
+        },
+        {
+          "path": "code/modules/antagonists/changeling/changeling.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "changeling 目标文本本地化"
+        },
+        {
+          "path": "code/modules/antagonists/changeling/powers/absorb.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "absorb 记忆目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/cult/cult_objectives.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cult 目标文本本地化"
+        },
+        {
+          "path": "code/modules/antagonists/cult/datums/cult_team.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "cult 报告本地化"
+        },
+        {
+          "path": "code/modules/antagonists/ert/ert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ERT 任务文本本地化"
+        },
+        {
+          "path": "code/modules/antagonists/evil_clone/evil_clone.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "evil clone 目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/fugitive/fugitive.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "fugitive 目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/fugitive/hunters/hunter.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "fugitive hunter 目标本地化"
+        },
+        {
+          "path": "code/modules/antagonists/heretic/heretic_antag.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "heretic 目标文本本地化"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "目标文本翻译条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "中文目标文本翻译条目"
+        },
+        {
+          "path": "tgui/packages/tgui/interfaces/common/Objectives.tsx",
+          "lore_related": false,
+          "action": "keep",
+          "note": "TGUI 目标面板本地化"
+        },
+        {
+          "path": "tools/i18n/tgui-catalog.mjs",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 工具链更新"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:46.116968+00:00",
+      "batch": 3,
+      "diff_truncated": true
+    },
+    "e60b3c18c926c307e4150310e7c41b4c3dc9b79a": {
+      "sha": "e60b3c18c926c307e4150310e7c41b4c3dc9b79a",
+      "short_sha": "e60b3c18c9",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:37:55+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n(tianguan): localize faction_heliostatic objectives and fill empty datum entries",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "该提交仅将 TianGuan 专属的 faction_heliostatic（静日联盟国督察队）目标文本改为 LANG 模板并补充中文翻译，属于与 TianGuan lore 绑定的内容，不是通用翻译。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交；若需保留 i18n 框架改动，可单独拆分，但当前 diff 中的 tg_hc_* 模板与 faction_heliostatic 目标文本均应删除。",
+      "files": [
+        {
+          "path": "modular_tianguan/modules/faction_heliostatic/code/antag_datum.dm",
+          "lore_related": true,
+          "action": "remove",
+          "note": "faction_heliostatic 目标说明文本，绑定 TianGuan lore。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 manual.tg_hc_* 模板，专用于 faction_heliostatic。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 manual.tg_hc_* 中文译文，专用于 faction_heliostatic。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "补全 faction_heliostatic 目标 datum 译文。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2027-01.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 专属 changelog 条目。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:51.364738+00:00",
+      "batch": 4,
+      "diff_truncated": false
+    },
+    "b002bd7e434c8dd8017100bfb6f63b0b6a6f043c": {
+      "sha": "b002bd7e434c8dd8017100bfb6f63b0b6a6f043c",
+      "short_sha": "b002bd7e43",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:40:42+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n: localize dynamic and missing static ghost spawner descriptions",
+      "decision": "KEEP",
+      "confidence": 0.9,
+      "reason": "该提交将通用幽灵角色刷新点（hermit、prisoner_transport、venus_human_trap、primitive_catgirl）的硬编码英文说明改为 LANG 模板并补充中英文翻译，属于通用 i18n/QoL，不绑定 TianGuan lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留该提交；其中 _ui_misc.json 的翻译条目也属于通用幽灵角色文本，可一并保留。",
+      "files": [
+        {
+          "path": "code/modules/mob_spawn/ghost_roles/mining_roles.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 hermit 幽灵角色背景文本本地化。"
+        },
+        {
+          "path": "code/modules/mob_spawn/ghost_roles/unused_roles.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 prisoner_transport 幽灵角色文本本地化。"
+        },
+        {
+          "path": "code/modules/mob_spawn/ghost_roles/venus_human_trap.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 venus human trap 突变说明本地化。"
+        },
+        {
+          "path": "modular_skyrat/modules/primitive_catgirls/code/spawner.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 primitive catgirl 政策链接文本本地化。"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用幽灵角色 manual 模板。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增通用幽灵角色中文译文。"
+        },
+        {
+          "path": "strings/i18n/en/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用幽灵角色/突变文本英文条目。"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_ui_misc.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用幽灵角色/突变文本中文译文。"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 i18n 测试覆盖。"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2027-01.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化 changelog 条目。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:51.364756+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "fca5e41727bfe6536e33e3d1edafb228db3e9759": {
+      "sha": "fca5e41727bfe6536e33e3d1edafb228db3e9759",
+      "short_sha": "fca5e41727",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T19:40:50+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n(tianguan): translate faction_heliostatic ghost spawner descriptions",
+      "decision": "REMOVE",
+      "confidence": 0.95,
+      "reason": "该提交翻译的是 TianGuan 专属 faction_heliostatic 远征巡逻队幽灵角色刷新点及其外勤术语表，内容明确绑定静日联盟国 lore。",
+      "keep_flag_reason": "",
+      "suggested_action": "整体移除该提交；faction_heliostatic 幽灵角色刷新点及其 obj.json 译文不应保留。",
+      "files": [
+        {
+          "path": "strings/i18n/zh-Hans/obj.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增静日联盟国远征巡逻队外勤术语表等 TianGuan lore 文本译文。"
+        },
+        {
+          "path": "html/changelogs/tianguan/archive/2027-01.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "TianGuan 专属 changelog 条目。"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:51.364761+00:00",
+      "batch": 4,
+      "diff_truncated": true
+    },
+    "620a466f594aeba2a00e48044c859f07e91c98ed": {
+      "sha": "620a466f594aeba2a00e48044c859f07e91c98ed",
+      "short_sha": "620a466f59",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T21:24:05+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n: localize ERT polldesc and remaining ghost role recruitment polls",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "纯 i18n 提交：为 ERT 及各类幽灵角色招募投票提示增加本地化模板与中文翻译，涉及 ERT、异端怪物、圣诞老人、巫师、战列巡洋舰、海盗、假想朋友等通用 SS13 内容，不绑定 TianGuan lore 或赞助内容。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动；新增的 manual.poll_* 与 _poll.json 条目均为通用投票文案翻译。",
+      "files": [
+        {
+          "path": "code/datums/ert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "新增 get_localized_polldesc 本地化 ERT 投票描述，通用内容"
+        },
+        {
+          "path": "code/modules/admin/smites/imaginary_friend_special.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "假想朋友投票提示本地化"
+        },
+        {
+          "path": "code/modules/admin/verbs/ert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ERT 投票问题本地化"
+        },
+        {
+          "path": "code/modules/admin/verbs/secrets.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "应急无人机投票提示本地化"
+        },
+        {
+          "path": "code/modules/antagonists/heretic/structures/lock_final.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "异端怪物投票提示本地化"
+        },
+        {
+          "path": "code/modules/events/holiday/xmas.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "圣诞老人投票提示本地化"
+        },
+        {
+          "path": "code/modules/events/wizard/imposter.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "冒牌巫师投票提示本地化"
+        },
+        {
+          "path": "code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "战列巡洋舰船员投票提示本地化"
+        },
+        {
+          "path": "code/modules/shuttle/shuttle_events/player_controlled.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "穿梭机撞击事件投票提示本地化"
+        },
+        {
+          "path": "code/modules/unit_tests/~zh/i18n_prod_misses.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "i18n 回归测试，通用"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2027-01.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志"
+        },
+        {
+          "path": "modular_zubbers/code/modules/antagonists/ert/make_ert.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "ERT 投票问题本地化"
+        },
+        {
+          "path": "modular_zubbers/code/modules/storyteller/event_defines/major/pirates.dm",
+          "lore_related": false,
+          "action": "keep",
+          "note": "海盗船员投票提示本地化"
+        },
+        {
+          "path": "strings/i18n/en/_poll.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ERT 投票描述英文条目"
+        },
+        {
+          "path": "strings/i18n/en/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用投票模板英文条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_poll.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 ERT 投票描述中文翻译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/datum.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "修正穿梭机发射事件误译"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/manual.json",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用投票模板中文翻译"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:56.706880+00:00",
+      "batch": 5,
+      "diff_truncated": false
+    },
+    "93abedec8664f30f2104d9cdf067f49ab3ba95b5": {
+      "sha": "93abedec8664f30f2104d9cdf067f49ab3ba95b5",
+      "short_sha": "93abedec86",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T21:24:14+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "i18n(tianguan): translate SolFed ERT ghost poll descriptions",
+      "decision": "REMOVE",
+      "confidence": 0.9,
+      "reason": "提交明确为天关专属太阳联邦 ERT（官员、太空陆战队员、创伤小组、步枪手、大型应急陆战队员）幽灵招募投票描述翻译，属于 TianGuan 新增 SolFed 阵营模块的 lore 文本；变更日志也标注为天关专属。",
+      "keep_flag_reason": "",
+      "suggested_action": "移除该提交全部改动：删除 _downstream_reverse.json 中新增的 5 条 Sol Federation 投票描述及对应中文翻译，并移除 tianguan 变更日志条目。",
+      "files": [
+        {
+          "path": "html/changelogs/tianguan/archive/2027-01.yml",
+          "lore_related": true,
+          "action": "remove",
+          "note": "天关专属 SolFed ERT 翻译变更日志"
+        },
+        {
+          "path": "strings/i18n/en/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 Sol Federation ERT 投票描述英文条目"
+        },
+        {
+          "path": "strings/i18n/zh-Hans/_downstream_reverse.json",
+          "lore_related": true,
+          "action": "remove",
+          "note": "新增 Sol Federation ERT 投票描述中文翻译"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:56.706899+00:00",
+      "batch": 5,
+      "diff_truncated": false
+    },
+    "e79062dc7eb9771a05a05e2d53b0a709325d0942": {
+      "sha": "e79062dc7eb9771a05a05e2d53b0a709325d0942",
+      "short_sha": "e79062dc7e",
+      "author": "sernseek",
+      "committer_date": "2027-01-01T21:47:08+08:00",
+      "audit_date": "2027-01-01",
+      "subject": "fix(tooltip): prevent narrow width ratchet under async browser winset",
+      "decision": "KEEP",
+      "confidence": 0.95,
+      "reason": "通用 tooltip UI bug 修复：解决异步 browser winset 下悬浮提示框宽度被锁死为窄条的问题，并补齐边界防裁切，与 TianGuan lore 无关。",
+      "keep_flag_reason": "",
+      "suggested_action": "保留全部改动。",
+      "files": [
+        {
+          "path": "code/modules/tooltip/tooltip.html",
+          "lore_related": false,
+          "action": "keep",
+          "note": "通用 tooltip 宽度与边界修复"
+        },
+        {
+          "path": "html/changelogs/localization/archive/2027-01.yml",
+          "lore_related": false,
+          "action": "keep",
+          "note": "本地化变更日志记录该 bugfix"
+        }
+      ],
+      "history_status": "NOT_APPLIED",
+      "history_status_method": "commit is not reachable from IdleStation main",
+      "model": "deepseek-v4.1-flash",
+      "audited_at": "2027-01-02T05:26:56.706904+00:00",
+      "batch": 5,
+      "diff_truncated": false
     }
   },
   "audited_dates": {
@@ -26204,6 +26981,23 @@
         "prompt_tokens": 21755,
         "completion_tokens": 2755,
         "total_tokens": 24510
+      }
+    },
+    "2027-01-01": {
+      "total": 11,
+      "decisions": {
+        "KEEP": 5,
+        "REMOVE": 4,
+        "KEEP_FLAG": 0,
+        "REVIEW": 2
+      },
+      "report": "docs/upstream-audit/reports/2027-01-01.md",
+      "audited_at": "2027-01-02T05:26:56.707498+00:00",
+      "batches": 5,
+      "usage": {
+        "prompt_tokens": 65063,
+        "completion_tokens": 5492,
+        "total_tokens": 70555
       }
     }
   },
